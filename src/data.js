@@ -8,7 +8,17 @@
 import { milesBetween, RADIUS_MI } from './geo.js';
 import { occurrences } from './recurrence.js';
 
-const RB = 'https://all.api.radio-browser.info/json';
+// Radio Browser runs several mirror servers; try them in turn so one being
+// down doesn't break station lookups.
+const RB_SERVERS = ['https://de1.api.radio-browser.info/json', 'https://nl1.api.radio-browser.info/json', 'https://at1.api.radio-browser.info/json'];
+
+async function rbJSON(path) {
+  let lastErr;
+  for (const base of RB_SERVERS) {
+    try { return await fetchJSON(`${base}${path}`); } catch (e) { lastErr = e; }
+  }
+  throw lastErr;
+}
 const cache = new Map();
 
 async function fetchJSON(url, timeout = 8000) {
@@ -87,8 +97,8 @@ const playable = (r) => (r.url_resolved || '').startsWith('https://');
 
 export async function nearbyStations(loc, limit = 40) {
   const meters = Math.round(RADIUS_MI * 1609);
-  const url = `${RB}/stations/search?geo_lat=${loc.lat}&geo_long=${loc.lng}&geo_distance=${meters}&hidebroken=true&order=clickcount&reverse=true&limit=${limit}`;
-  const rows = await once(`rb:${loc.lat},${loc.lng}`, () => fetchJSON(url));
+  const path = `/stations/search?geo_lat=${loc.lat}&geo_long=${loc.lng}&geo_distance=${meters}&hidebroken=true&order=clickcount&reverse=true&limit=${limit}`;
+  const rows = await once(`rb:${loc.lat},${loc.lng}`, () => rbJSON(path));
   return rows.filter(playable).map(rbToStation);
 }
 
@@ -96,9 +106,10 @@ export async function nearbyStations(loc, limit = 40) {
 // match in North Carolina so we never play a same-named station elsewhere.
 export async function resolveStream(station) {
   if (station.streamUrl) return station.streamUrl;
+  if (station.httpOnly) throw new Error(`${station.name} only has an http stream`);
   const name = station.radioBrowserName || station.name;
   const rows = await once(`rbname:${name}`, () =>
-    fetchJSON(`${RB}/stations/byname/${encodeURIComponent(name)}?hidebroken=true&order=clickcount&reverse=true&limit=20`));
+    rbJSON(`/stations/byname/${encodeURIComponent(name)}?hidebroken=true&order=clickcount&reverse=true&limit=20`));
   const match = rows.find((r) => playable(r) && /north carolina|^nc$/i.test(r.state || ''));
   if (!match) throw new Error(`No verified stream for ${name}`);
   station.rbUuid = match.stationuuid;
@@ -107,7 +118,7 @@ export async function resolveStream(station) {
 
 // Radio Browser asks apps to report plays so popular stations rank higher.
 export function reportPlay(uuid) {
-  if (uuid) fetch(`${RB}/url/${uuid}`).catch(() => {});
+  if (uuid) fetch(`${RB_SERVERS[0]}/url/${uuid}`).catch(() => {});
 }
 
 /* ---------- Podcasts ---------- */

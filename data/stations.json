@@ -11,23 +11,8 @@
     "tags": ["Community radio", "Volunteer-run"],
     "languages": ["en", "es"],
     "homepage": "https://wcomfm.org",
-    "streamUrl": "",
-    "_todo": "TEST ONLY: get the station's permission and its official https stream URL before launch."
-  },
-  {
-    "id": "little-raleigh-radio",
-    "name": "Little Raleigh Radio",
-    "radioBrowserName": "Little Raleigh Radio",
-    "frequency": "Online",
-    "city": "Raleigh",
-    "lat": 35.7959,
-    "lng": -78.6563,
-    "tagline": "Community radio serving downtown Raleigh",
-    "tags": ["Community radio", "Downtown Raleigh"],
-    "languages": ["en"],
-    "homepage": "https://littleraleighradio.org",
-    "streamUrl": "",
-    "_todo": "TEST ONLY: get the station's permission and its official https stream URL before launch."
+    "streamUrl": "https://audio-mp3.ibiblio.org/wcom-hifi.mp3",
+    "_todo": "TEST ONLY: official stream hosted by ibiblio. Get the station's permission before launch."
   },
   {
     "id": "whup",
@@ -41,8 +26,25 @@
     "tags": ["Community radio", "Hillsborough"],
     "languages": ["en"],
     "homepage": "",
+    "streamUrl": "https://audio-mp3.ibiblio.org/whup-128k",
+    "_todo": "TEST ONLY: official stream hosted by ibiblio. Get the station's permission before launch."
+  },
+  {
+    "id": "little-raleigh-radio",
+    "name": "Little Raleigh Radio",
+    "radioBrowserName": "Little Raleigh Radio",
+    "frequency": "Online",
+    "city": "Raleigh",
+    "lat": 35.7959,
+    "lng": -78.6563,
+    "tagline": "Community radio serving downtown Raleigh",
+    "tags": ["Community radio", "Downtown Raleigh"],
+    "languages": ["en"],
+    "homepage": "http://www.littleraleighradio.org/",
     "streamUrl": "",
-    "_todo": "TEST ONLY: get the station's permission and its official https stream URL before launch."
+    "httpOnly": true,
+    "webPlayer": "https://tunein.com/radio/Little-Raleigh-Radio-s230827/",
+    "_todo": "Its stream (listen.littleraleighradio.org:8000/lrr.mp3) is http only, which browsers block inside an https app. Ask the station for an https stream, then put it in streamUrl and remove httpOnly."
   },
   {
     "id": "oak-935",
@@ -55,8 +57,10 @@
     "tagline": "Community low-power radio in Raleigh",
     "tags": ["Community radio", "Raleigh"],
     "languages": ["en"],
-    "homepage": "",
+    "homepage": "http://www.oak935.org/",
     "streamUrl": "",
-    "_todo": "TEST ONLY: its published stream is http, which browsers block on https sites. Ask the station for an https stream."
+    "httpOnly": true,
+    "webPlayer": "http://www.oak935.org/",
+    "_todo": "Its stream (stream.oak935.org:8000) is http only. Ask the station for an https stream, then put it in streamUrl and remove httpOnly."
   }
 ]

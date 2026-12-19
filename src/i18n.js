@@ -27,6 +27,7 @@ const STRINGS = {
     submitEvent: 'Hosting something local?', submitEventSub: 'Submit your event to be listed',
     postDeal: 'Own a local business?', postDealSub: 'Post a deal on Hyper Local',
     stations: 'Stations', episodes: 'Episodes', promoted: 'Promoted', via: 'via', onSpotify: 'on Spotify',
+    listenOnWebsite: 'Listen on website', playsOnWebsite: "Plays on the station's website for now",
     miAway: '{d} mi', error: 'Something went wrong loading this page.', retry: 'Try again',
   },
   es: {
@@ -54,6 +55,7 @@ const STRINGS = {
     submitEvent: '¿Organizas algo local?', submitEventSub: 'Envía tu evento para publicarlo',
     postDeal: '¿Tienes un negocio local?', postDealSub: 'Publica una oferta en Hyper Local',
     stations: 'Estaciones', episodes: 'Episodios', promoted: 'Promocionado', via: 'vía', onSpotify: 'en Spotify',
+    listenOnWebsite: 'Escuchar en su sitio web', playsOnWebsite: 'Por ahora se escucha en el sitio de la estación',
     miAway: '{d} mi', error: 'Algo salió mal al cargar esta página.', retry: 'Intentar de nuevo',
   },
 };

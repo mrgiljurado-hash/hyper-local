@@ -13,7 +13,7 @@ export async function home(ctx) {
     podcasts().catch(() => []),
   ]);
 
-  const lead = byLanguage(stations, lang)[0];
+  const lead = byLanguage(stations.filter((s) => s.streamUrl || !s.httpOnly), lang)[0];
   const episode = pods.flatMap((p) => (p.episodes || []).slice(0, 1).map((ep) => ({ p, ep })))[0];
   const spotifyPod = pods.find((p) => p.spotifyShowId);
   const upcoming = byLanguage(evs.slice(0, 12), lang).slice(0, 3)

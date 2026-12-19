@@ -71,7 +71,8 @@ def main():
             page.goto(base + "#/listen")
             expect(page.locator("#h-st")).to_be_visible()
             expect(page.locator("#view .note").first).to_be_visible()  # directory offline note
-            assert page.locator("[data-action=play]").count() >= 4, "featured stations have play buttons"
+            assert page.locator("[data-action=play]").count() >= 2, "stations with https streams have play buttons"
+            expect(page.locator("a.round[target=_blank]")).to_have_count(2)  # http-only stations link to their website
             shot("listen")
 
             # Events: Spanish filter shows only Spanish-language events

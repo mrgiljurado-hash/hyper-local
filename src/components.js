@@ -98,10 +98,13 @@ export function stationCard(st) {
       <span class="grow">
         <span class="title">${st.name}</span>
         ${sub ? html`<span class="meta">${sub}</span>` : ''}
+        ${st.httpOnly && !st.streamUrl ? html`<span class="meta">${t('playsOnWebsite')}</span>` : ''}
         ${st.tags?.length ? html`<span class="tags">${st.tags.map((x) => html`<span class="tag">${x}</span>`)}</span>` : ''}
       </span>
       ${heartButton(key, st.name)}
-      ${playButton(key, st.name)}
+      ${st.httpOnly && !st.streamUrl
+        ? html`<a class="round" href="${safeUrl(st.webPlayer || st.homepage)}" target="_blank" rel="noopener" aria-label="${t('listenOnWebsite')}: ${st.name}" title="${t('listenOnWebsite')}">${icon('ext', 18)}</a>`
+        : playButton(key, st.name)}
     </div>`;
 }
 
