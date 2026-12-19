@@ -109,6 +109,24 @@ export function t(key, vars = {}) {
 export const locale = () => (lang === 'es' ? 'es-US' : 'en-US');
 
 // Content fields can be plain text or { en, es }; pick the user's language.
+// Tag words used in content (event, station and deal tags) -> Spanish.
+// Tags not listed here are shown as written.
+const TAGS_ES = {
+  'Art': 'Arte', 'Arts & Theatre': 'Arte y teatro', 'Books': 'Libros', 'Community': 'Comunidad',
+  'Community radio': 'Radio comunitaria', 'Crafts': 'Manualidades', 'Dance': 'Baile',
+  'Downtown Raleigh': 'Centro de Raleigh', 'Family': 'Familia', 'Family-friendly': 'Para toda la familia',
+  'Fitness': 'Ejercicio', 'Food': 'Comida', 'Food & drink': 'Comida y bebida', 'Games': 'Juegos',
+  'Holiday': 'Fiestas', 'Karaoke': 'Karaoke', 'Kids': 'Niños', 'Latin': 'Latino', 'Library': 'Biblioteca',
+  'Market': 'Mercado', 'Monthly': 'Mensual', 'Music': 'Música', 'Radio': 'Radio', 'Sports': 'Deportes',
+  'Talk': 'Charla', 'Theater': 'Teatro', 'Trivia': 'Trivia', 'Volunteer-run': 'Hecha por voluntarios',
+  'Weekly': 'Semanal', 'Wellness': 'Bienestar',
+};
+
+export function tagText(x) {
+  if (x && typeof x === 'object') return pick(x);
+  return lang === 'es' ? (TAGS_ES[x] ?? x) : x;
+}
+
 export function pick(v) {
   if (v && typeof v === 'object') return v[lang] ?? v.en ?? v.es ?? '';
   return v ?? '';

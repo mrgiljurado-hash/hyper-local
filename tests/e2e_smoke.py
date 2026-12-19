@@ -64,6 +64,7 @@ def main():
                 expect(page.locator(sid)).to_be_visible()
             expect(page.locator("#h-up")).to_contain_text("Upcoming events" if lang == "en" else "Próximos eventos")
             expect(page.locator(".pod-tile")).to_have_count(3)
+            expect(page.locator(".live .sub").first).to_contain_text("Volunteer-powered" if lang == "en" else "hecha por voluntarios")
             shot("home")
 
             # Live radio with the directory down: player shows a clear error, no crash.

@@ -2,7 +2,7 @@
 // are put in `registry` so the click handler in app.js can find them by key.
 
 import { html, icon, playIcon, pauseIcon, heartFill, safeUrl, logo } from './ui.js';
-import { t, getLang, locale, pick } from './i18n.js';
+import { t, getLang, locale, pick, tagText } from './i18n.js';
 import { isHearted } from './store.js';
 import { getPlayer } from './player.js';
 import { resolveStream, sameDay } from './data.js';
@@ -97,18 +97,18 @@ export function registerStation(st) {
   registry.set(key, {
     play: {
       key, kind: 'live', title: st.name,
-      subtitle: [st.frequency, st.city].filter(Boolean).join(' · '),
+      subtitle: [pick(st.frequency), st.city].filter(Boolean).join(' · '),
       url: st.streamUrl || null, rbUuid: st.rbUuid,
       resolve: () => resolveStream(st).then((u) => { registry.get(key).play.rbUuid = st.rbUuid; return u; }),
     },
-    heart: { type: 'station', id: st.id, title: st.name, sub: [st.frequency, st.city].filter(Boolean).join(' · '), href: '#/radio' },
+    heart: { type: 'station', id: st.id, title: st.name, sub: [pick(st.frequency), st.city].filter(Boolean).join(' · '), href: '#/radio' },
   });
   return key;
 }
 
 export function stationCard(st) {
   const key = registerStation(st);
-  const sub = [st.frequency, st.city].filter(Boolean).join(' · ');
+  const sub = [pick(st.frequency), st.city].filter(Boolean).join(' · ');
   return html`
     <div class="card station">
       <span class="tile">${st.favicon ? html`<img src="${safeUrl(st.favicon)}" alt="" loading="lazy">` : icon('radio', 24)}</span>
@@ -116,7 +116,7 @@ export function stationCard(st) {
         <span class="title">${st.name}</span>
         <span class="meta"><span class="live-dot" aria-hidden="true"></span>${t('live')}${sub ? ` · ${sub}` : ''}</span>
         ${st.httpOnly && !st.streamUrl ? html`<span class="meta">${t('playsOnWebsite')}</span>` : ''}
-        ${st.tags?.length ? html`<span class="tags">${st.tags.map((x) => html`<span class="tag">${x}</span>`)}</span>` : ''}
+        ${st.tags?.length ? html`<span class="tags">${st.tags.map((x) => html`<span class="tag">${tagText(x)}</span>`)}</span>` : ''}
       </span>
       ${heartButton(key, st.name)}
       ${st.httpOnly && !st.streamUrl
@@ -131,9 +131,9 @@ export function liveCard(st) {
   const on = current && current.key === key && status === 'playing';
   return html`
     <section class="live" aria-label="${t('liveNow')}">
-      <span class="kicker"><span class="dot"></span><b>${t('liveNow').toUpperCase()}</b> ${[st.frequency, st.city].filter(Boolean).join(' · ')}</span>
+      <span class="kicker"><span class="dot"></span><b>${t('liveNow').toUpperCase()}</b> ${[pick(st.frequency), st.city].filter(Boolean).join(' · ')}</span>
       <span class="name">${st.name}</span>
-      ${st.tagline ? html`<span class="sub">${st.tagline}</span>` : ''}
+      ${pick(st.tagline) ? html`<span class="sub">${pick(st.tagline)}</span>` : ''}
       <div class="row">
         <span class="sub">${on ? t('nowPlaying') : t('tapToListen')}</span>
         ${playButton(key, st.name, true)}
@@ -261,7 +261,7 @@ export function eventCard(ev) {
       <span class="title">${ev.title} ${sampleBadge(ev)}</span>
       <span class="meta">${ev.allDay ? t('allDay') : ev.timeTbd ? t('timeTbd') : timeText(ev.start)} · ${where}${ev.miles != null ? ` · ${milesText(ev.miles)}` : ''}</span>
       <span class="tags">
-        ${(ev.tags || []).slice(0, 3).map((x) => html`<span class="tag">${x}</span>`)}
+        ${(ev.tags || []).slice(0, 3).map((x) => html`<span class="tag">${tagText(x)}</span>`)}
         ${ev.source === 'ticketmaster' ? html`<span class="tag">${t('via')} Ticketmaster</span>` : ''}
         ${ev.sourceLabel ? html`<span class="tag">${t('via')} ${ev.sourceLabel}</span>` : ''}
       </span>
@@ -292,7 +292,7 @@ export function dealCard(d, isEndingToday) {
       <span class="tags">
         ${d.students ? html`<span class="badge ink">${icon('cap', 13)}${t('studentId')}</span>` : ''}
         ${isEndingToday ? html`<span class="badge accent">${t('endsToday')}</span>` : ''}
-        ${(d.tags || []).slice(0, 2).map((x) => html`<span class="tag">${x}</span>`)}
+        ${(d.tags || []).slice(0, 2).map((x) => html`<span class="tag">${tagText(x)}</span>`)}
       </span>
       <span class="redeem"><span><b>${t('howToRedeem')}:</b> ${getLang() === 'es' && d.redeem_es ? d.redeem_es : d.redeem}</span>${d.code ? html`<span class="code" aria-label="${t('code')}">${d.code}</span>` : ''}</span>
     </div>`;

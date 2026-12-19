@@ -7,9 +7,18 @@
     "city": "Carrboro",
     "lat": 35.9112,
     "lng": -79.0717,
-    "tagline": "Volunteer-powered community radio for Chapel Hill and Carrboro",
-    "tags": ["Community radio", "Volunteer-run"],
-    "languages": ["en", "es"],
+    "tagline": {
+      "en": "Volunteer-powered community radio for Chapel Hill and Carrboro",
+      "es": "Radio comunitaria hecha por voluntarios para Chapel Hill y Carrboro"
+    },
+    "tags": [
+      "Community radio",
+      "Volunteer-run"
+    ],
+    "languages": [
+      "en",
+      "es"
+    ],
     "homepage": "https://wcomfm.org",
     "streamUrl": "https://audio-mp3.ibiblio.org/wcom-hifi.mp3",
     "_todo": "TEST ONLY: official stream hosted by ibiblio. Get the station's permission before launch."
@@ -22,9 +31,17 @@
     "city": "Hillsborough",
     "lat": 36.0757,
     "lng": -79.0997,
-    "tagline": "Community radio from downtown Hillsborough",
-    "tags": ["Community radio", "Hillsborough"],
-    "languages": ["en"],
+    "tagline": {
+      "en": "Community radio from downtown Hillsborough",
+      "es": "Radio comunitaria desde el centro de Hillsborough"
+    },
+    "tags": [
+      "Community radio",
+      "Hillsborough"
+    ],
+    "languages": [
+      "en"
+    ],
     "homepage": "",
     "streamUrl": "https://audio-mp3.ibiblio.org/whup-128k",
     "_todo": "TEST ONLY: official stream hosted by ibiblio. Get the station's permission before launch."
@@ -33,13 +50,24 @@
     "id": "little-raleigh-radio",
     "name": "Little Raleigh Radio",
     "radioBrowserName": "Little Raleigh Radio",
-    "frequency": "Online",
+    "frequency": {
+      "en": "Online",
+      "es": "En línea"
+    },
     "city": "Raleigh",
     "lat": 35.7959,
     "lng": -78.6563,
-    "tagline": "Community radio serving downtown Raleigh",
-    "tags": ["Community radio", "Downtown Raleigh"],
-    "languages": ["en"],
+    "tagline": {
+      "en": "Community radio serving downtown Raleigh",
+      "es": "Radio comunitaria al servicio del centro de Raleigh"
+    },
+    "tags": [
+      "Community radio",
+      "Downtown Raleigh"
+    ],
+    "languages": [
+      "en"
+    ],
     "homepage": "http://www.littleraleighradio.org/",
     "streamUrl": "",
     "httpOnly": true,
@@ -54,9 +82,17 @@
     "city": "Raleigh",
     "lat": 35.8701,
     "lng": -78.5815,
-    "tagline": "Community low-power radio in Raleigh",
-    "tags": ["Community radio", "Raleigh"],
-    "languages": ["en"],
+    "tagline": {
+      "en": "Community low-power radio in Raleigh",
+      "es": "Radio comunitaria de baja potencia en Raleigh"
+    },
+    "tags": [
+      "Community radio",
+      "Raleigh"
+    ],
+    "languages": [
+      "en"
+    ],
     "homepage": "http://www.oak935.org/",
     "streamUrl": "",
     "httpOnly": true,
