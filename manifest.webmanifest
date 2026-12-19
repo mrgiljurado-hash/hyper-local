@@ -1,7 +1,7 @@
 {
   "name": "Hyper Local",
   "short_name": "Hyper Local",
-  "description": "Local radio, podcasts, events and deals near you, in English and Spanish.",
+  "description": "Only local. Only here. Community radio, local podcasts, events and deals from locally owned businesses in the Triangle, in English and Spanish.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

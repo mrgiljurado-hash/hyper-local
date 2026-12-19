@@ -55,7 +55,8 @@ def main():
 
             # Home
             page.goto(base + "#/")
-            expect(page.locator("h1")).to_have_text("What's on near you" if lang == "en" else "Qué hay cerca de ti")
+            expect(page.locator("h1")).to_have_text("Only local. Only here." if lang == "en" else "Solo local. Solo aquí.")
+            expect(page.locator(".hero-sub")).to_contain_text("locally owned" if lang == "en" else "negocios locales")
             expect(page.locator(".live")).to_be_visible()
             expect(page.locator(".tabs a")).to_have_count(5)
             # Home has one clearly labeled section per kind of content
@@ -127,7 +128,7 @@ def main():
             other = "es" if lang == "en" else "en"
             page.goto(base + "#/")
             page.locator(f"[data-action=lang][data-lang={other}]").click()
-            expect(page.locator("h1")).to_have_text("Qué hay cerca de ti" if other == "es" else "What's on near you")
+            expect(page.locator("h1")).to_have_text("Solo local. Solo aquí." if other == "es" else "Only local. Only here.")
             ctx.close()
         # "Load more" with longer lists: 12 nearby stations and 9 podcasts (stubbed)
         ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)

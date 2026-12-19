@@ -24,7 +24,10 @@ export async function home(ctx) {
   registry.clear();
   return html`
     ${topbar(ctx)}
-    <h1>${t('tagline')}</h1>
+    <header class="hero">
+      <h1 class="hero-title"><span class="hl">${t('taglineA')}</span> ${t('taglineB')}</h1>
+      <p class="hero-sub">${t('taglineSub')}</p>
+    </header>
     <nav class="pills" aria-label="${t('home')}">
       <a class="pill" href="#/radio">${icon('radio', 16)} ${t('radio')}</a>
       <a class="pill" href="#/podcasts">${icon('mic', 16)} ${t('podcasts')}</a>

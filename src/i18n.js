@@ -3,7 +3,8 @@
 
 const STRINGS = {
   en: {
-    tagline: "What's on near you",
+    tagline: 'Only local. Only here.', taglineA: 'Only local.', taglineB: 'Only here.',
+    taglineSub: 'Community radio, local podcasts, events and deals from locally owned businesses in the Triangle.',
     home: 'Home', listen: 'Listen', events: 'Events', deals: 'Deals', saved: 'Saved',
     language: 'Language',
     near: 'within {r} mi', useLocation: 'Use my location', nearYou: 'Near you',
@@ -43,7 +44,8 @@ const STRINGS = {
     miAway: '{d} mi', error: 'Something went wrong loading this page.', retry: 'Try again',
   },
   es: {
-    tagline: 'Qué hay cerca de ti',
+    tagline: 'Solo local. Solo aquí.', taglineA: 'Solo local.', taglineB: 'Solo aquí.',
+    taglineSub: 'Radio comunitaria, podcasts locales, eventos y ofertas de negocios locales del Triángulo.',
     home: 'Inicio', listen: 'Escuchar', events: 'Eventos', deals: 'Ofertas', saved: 'Guardado',
     language: 'Idioma',
     near: 'a {r} mi', useLocation: 'Usar mi ubicación', nearYou: 'Cerca de ti',

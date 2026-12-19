@@ -1,5 +1,7 @@
 # Hyper Local
 
+**Only local. Only here.** / *Solo local. Solo aquí.*
+
 Local radio, podcasts, events and deals near you, in English and Spanish.
 Starting in the Triangle (Raleigh, Durham, Chapel Hill, Carrboro, Cary).
 

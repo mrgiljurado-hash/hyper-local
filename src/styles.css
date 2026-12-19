@@ -197,3 +197,9 @@ h2 { font-family: var(--display); font-size: 19px; font-weight: 600; margin: 0; 
 /* Section color cues on cards */
 .card.deal { border-left: 4px solid var(--deal); }
 .pod-grid-item .cover.square { background: var(--pod-tint); color: var(--pod); }
+
+/* Home: the app's promise, front and center */
+.hero { margin: 18px 0 16px; }
+.hero-title { font-size: 34px; line-height: 1.08; letter-spacing: -1px; margin: 0 0 10px; }
+.hero-title .hl { color: var(--accent-text); }
+.hero-sub { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.45; max-width: 34ch; }
