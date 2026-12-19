@@ -1,0 +1,87 @@
+# Hyper Local
+
+Local radio, podcasts, events and deals near you, in English and Spanish.
+Starting in the Triangle (Raleigh, Durham, Chapel Hill, Carrboro, Cary).
+
+This is **Phase 1**: a web app that works in any phone browser and can be
+installed to the home screen. There is no build step and no dependencies to install.
+
+## What's in Phase 1
+
+| Screen | What it does |
+| --- | --- |
+| Home | Live station, latest local podcast episode, upcoming events, deals |
+| Listen | Featured local stations, more stations nearby (Radio Browser), local podcast episodes |
+| Events | Next two weeks; filters: Free, Family-friendly, In Spanish |
+| Deals | Filters: Students, Ends today, Food, In Spanish |
+| Saved | Everything the user hearted (stored on their device) |
+
+Also included: an English/Spanish switch, "Use my location", a player that keeps playing
+while you move between screens (with lock-screen controls), and offline support for
+the app shell.
+
+## Run it on your computer
+
+```bash
+npm start                 # http://localhost:5173 (no live podcasts/events)
+npx vercel dev            # full app, including /api functions
+npm test                  # unit tests for the server functions
+npm run test:e2e          # browser smoke test (needs: pip install playwright && playwright install chromium)
+```
+
+## Put it online (free, about 10 minutes)
+
+1. Create a free account at vercel.com and choose **Add New → Project**.
+2. Import this GitHub repository. Leave every setting at its default.
+3. Optional: in **Settings → Environment Variables**, add `TICKETMASTER_API_KEY`
+   (free key from developer.ticketmaster.com) to show ticketed events.
+4. Deploy. Every push to `main` redeploys automatically.
+
+## Edit the content
+
+All curated content is in `data/`. Edit the JSON and push; the site updates in about a minute.
+
+| File | Holds | Notes |
+| --- | --- | --- |
+| `data/stations.json` | Featured stations | Put the official **https** stream in `streamUrl`. If empty, the app looks the station up in Radio Browser and only accepts a North Carolina match |
+| `data/podcasts.json` | Local podcasts | Add the RSS feed in `feedUrl`; episodes load automatically |
+| `data/events.json` | Curated events | Use `"start": "2027-01-15T19:00:00-05:00"` for real events (`dayOffset` is only for samples) |
+| `data/deals.json` | Deals | `students: true` puts a deal under the Students filter; use `endsAt` for real deals |
+
+Mark nothing as `"sample": true` in real content. Sample items show a "Sample" badge on purpose.
+
+## Before launch checklist
+
+- [ ] Replace every item marked `"sample": true` in `data/`.
+- [ ] Confirm each station's frequency and **https** stream URL, and get the station's OK to feature it.
+- [ ] Add Brain Wealth's podcast RSS feed to `data/podcasts.json`.
+- [ ] Set a real inbox in `src/config.js` (`contactEmail`).
+- [ ] Publish a privacy policy (location is used only on the device and never stored on a server).
+- [ ] Get your employer's outside-business approval.
+- [ ] Never post drink deals that break NC ABC rules (no happy hours, no 2-for-1 drinks).
+
+## Project layout
+
+```
+index.html            app shell
+src/app.js            routing, state, player bar, click handling
+src/views/            one file per screen
+src/components.js     shared cards and buttons
+src/data.js           all data loading (curated JSON + live sources)
+src/player.js         audio player
+src/i18n.js           English/Spanish UI strings
+api/podcasts.js       GET /api/podcasts — reads RSS feeds
+api/events.js         GET /api/events — Ticketmaster events near a point
+api/_lib/             server helpers (RSS parser, Ticketmaster, fetch)
+data/                 curated content
+tests/                unit tests and browser smoke test
+```
+
+## Roadmap
+
+- **Phase 2:** Jobs from partner businesses, business accounts and self-serve deal posting
+  (Supabase for the database and sign-in, Stripe for payments), server-side heart counts,
+  verified "Would you go back?" ratings and community tags.
+- **Phase 3:** Verified reviews by category, a smoothed score and reviewer weighting; App Store
+  and Google Play apps built from this same code with Capacitor; partner publishers
+  (for example, a Carrboro channel).

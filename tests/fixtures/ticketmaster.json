@@ -1,0 +1,36 @@
+{
+  "_embedded": {
+    "events": [
+      {
+        "id": "G5v",
+        "name": "Hurricanes vs. Lightning",
+        "url": "https://www.ticketmaster.com/event/G5v",
+        "dates": { "start": { "localDate": "2026-12-20", "localTime": "19:00:00", "dateTime": "2026-12-21T00:00:00Z" } },
+        "classifications": [{ "segment": { "name": "Sports" }, "genre": { "name": "Hockey" } }],
+        "priceRanges": [{ "min": 35.5, "max": 210 }],
+        "_embedded": { "venues": [{ "name": "Lenovo Center", "city": { "name": "Raleigh" }, "location": { "latitude": "35.8033", "longitude": "-78.7219" } }] }
+      },
+      {
+        "id": "G5v-dup",
+        "name": "Hurricanes vs. Lightning",
+        "url": "https://www.ticketmaster.com/event/G5v-dup",
+        "dates": { "start": { "localDate": "2026-12-20", "localTime": "19:00:00", "dateTime": "2026-12-21T00:00:00Z" } },
+        "_embedded": { "venues": [{ "name": "Lenovo Center", "city": { "name": "Raleigh" } }] }
+      },
+      {
+        "id": "K1",
+        "name": "Holiday Puppet Show",
+        "url": "https://www.ticketmaster.com/event/K1",
+        "dates": { "start": { "localDate": "2026-12-19" } },
+        "classifications": [{ "segment": { "name": "Family" }, "genre": { "name": "Undefined" } }],
+        "_embedded": { "venues": [{ "name": "Durham Arts Council", "city": { "name": "Durham" } }] }
+      },
+      {
+        "id": "P1",
+        "name": "PARKING: Hurricanes vs. Lightning",
+        "dates": { "start": { "localDate": "2026-12-20" } },
+        "_embedded": { "venues": [{ "name": "Lenovo Center Lot" }] }
+      }
+    ]
+  }
+}

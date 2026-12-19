@@ -1,0 +1,81 @@
+// UI strings in English and Spanish. Content (events, deals, episodes) stays in
+// the language it was published in and is tagged with `languages`.
+
+const STRINGS = {
+  en: {
+    tagline: "What's on near you",
+    home: 'Home', listen: 'Listen', events: 'Events', deals: 'Deals', saved: 'Saved',
+    language: 'Language',
+    near: 'within {r} mi', useLocation: 'Use my location', nearYou: 'Near you',
+    locating: 'Finding you…', locationDenied: "We couldn't get your location, so we're showing the whole Triangle.",
+    liveNow: 'Live now', nowPlaying: 'Now playing', play: 'Play', pause: 'Pause', stop: 'Stop',
+    tapToListen: 'Tap to listen live',
+    localStations: 'Local stations', moreStations: 'More stations nearby', localPodcasts: 'Local podcasts',
+    latestEpisode: 'Latest episode', noEpisodes: 'Episodes appear once the feed is added.',
+    stationsOffline: "Couldn't reach the station directory right now. Showing featured stations.",
+    streamError: "This station's stream isn't available right now.",
+    comingUp: 'Coming up', seeAll: 'See all', dealsNear: 'Deals near you',
+    all: 'All', free: 'Free', family: 'Family-friendly', inSpanish: 'In Spanish',
+    students: 'Students', endsToday: 'Ends today', food: 'Food', studentId: 'Student ID',
+    howToRedeem: 'How to redeem', code: 'Code', details: 'Details & tickets',
+    eventsLede: 'Events in the next two weeks.', dealsLede: 'Local discounts for everyone. Students, tap Students for ID-only deals.',
+    listenLede: 'Community, college and local radio, plus podcasts made here.',
+    savedLede: 'Everything you hearted.', savedEmpty: 'Tap the heart on a station, event or deal to save it here.',
+    noResults: 'Nothing here yet. Try another filter.',
+    save: 'Save', saved_: 'Saved', sample: 'Sample', sampleNote: 'Items marked Sample are placeholders. Replace them before launch.',
+    today: 'Today', tomorrow: 'Tomorrow',
+    submitEvent: 'Hosting something local?', submitEventSub: 'Submit your event to be listed',
+    postDeal: 'Own a local business?', postDealSub: 'Post a deal on Hyper Local',
+    stations: 'Stations', episodes: 'Episodes', promoted: 'Promoted',
+    miAway: '{d} mi', error: 'Something went wrong loading this page.', retry: 'Try again',
+  },
+  es: {
+    tagline: 'Qué hay cerca de ti',
+    home: 'Inicio', listen: 'Escuchar', events: 'Eventos', deals: 'Ofertas', saved: 'Guardado',
+    language: 'Idioma',
+    near: 'a {r} mi', useLocation: 'Usar mi ubicación', nearYou: 'Cerca de ti',
+    locating: 'Buscando tu ubicación…', locationDenied: 'No pudimos obtener tu ubicación; mostramos todo el Triángulo.',
+    liveNow: 'En vivo', nowPlaying: 'Sonando ahora', play: 'Reproducir', pause: 'Pausar', stop: 'Detener',
+    tapToListen: 'Toca para escuchar en vivo',
+    localStations: 'Estaciones locales', moreStations: 'Más estaciones cercanas', localPodcasts: 'Podcasts locales',
+    latestEpisode: 'Último episodio', noEpisodes: 'Los episodios aparecen cuando se agrega el feed.',
+    stationsOffline: 'No pudimos conectar con el directorio de estaciones. Mostramos las destacadas.',
+    streamError: 'La transmisión de esta estación no está disponible ahora.',
+    comingUp: 'Próximamente', seeAll: 'Ver todo', dealsNear: 'Ofertas cerca de ti',
+    all: 'Todo', free: 'Gratis', family: 'Para familias', inSpanish: 'En español',
+    students: 'Estudiantes', endsToday: 'Termina hoy', food: 'Comida', studentId: 'ID de estudiante',
+    howToRedeem: 'Cómo canjear', code: 'Código', details: 'Detalles y boletos',
+    eventsLede: 'Eventos de las próximas dos semanas.', dealsLede: 'Descuentos locales para todos. Estudiantes: toquen Estudiantes para ofertas con ID.',
+    listenLede: 'Radio comunitaria, universitaria y local, y podcasts hechos aquí.',
+    savedLede: 'Todo lo que marcaste con corazón.', savedEmpty: 'Toca el corazón en una estación, evento u oferta para guardarlo aquí.',
+    noResults: 'Todavía no hay nada aquí. Prueba otro filtro.',
+    save: 'Guardar', saved_: 'Guardado', sample: 'Muestra', sampleNote: 'Lo marcado como Muestra es provisional. Reemplázalo antes del lanzamiento.',
+    today: 'Hoy', tomorrow: 'Mañana',
+    submitEvent: '¿Organizas algo local?', submitEventSub: 'Envía tu evento para publicarlo',
+    postDeal: '¿Tienes un negocio local?', postDealSub: 'Publica una oferta en Hyper Local',
+    stations: 'Estaciones', episodes: 'Episodios', promoted: 'Promocionado',
+    miAway: '{d} mi', error: 'Algo salió mal al cargar esta página.', retry: 'Intentar de nuevo',
+  },
+};
+
+let lang = (() => {
+  try {
+    const saved = localStorage.getItem('hl.lang');
+    if (saved === 'en' || saved === 'es') return saved;
+  } catch { /* storage unavailable */ }
+  return (navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en';
+})();
+
+export const getLang = () => lang;
+export function setLang(next) {
+  lang = next === 'es' ? 'es' : 'en';
+  try { localStorage.setItem('hl.lang', lang); } catch { /* ignore */ }
+  document.documentElement.lang = lang;
+}
+
+export function t(key, vars = {}) {
+  const s = STRINGS[lang][key] ?? STRINGS.en[key] ?? key;
+  return s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+}
+
+export const locale = () => (lang === 'es' ? 'es-US' : 'en-US');

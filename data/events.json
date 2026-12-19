@@ -1,0 +1,99 @@
+[
+  {
+    "id": "art-after-dark",
+    "title": "Art After Dark Walk",
+    "dayOffset": 1, "time": "18:00",
+    "venue": "Downtown", "city": "Raleigh",
+    "lat": 35.7796, "lng": -78.6382,
+    "free": true,
+    "tags": ["Art"],
+    "languages": ["en"],
+    "url": "",
+    "sample": true
+  },
+  {
+    "id": "noche-salsa",
+    "title": "Noche de Salsa en Vivo",
+    "dayOffset": 1, "time": "19:00",
+    "venue": "Salón La Ceiba", "city": "Durham",
+    "lat": 35.994, "lng": -78.8986,
+    "price": "$10",
+    "tags": ["Música", "Baile"],
+    "languages": ["es"],
+    "url": "",
+    "sample": true
+  },
+  {
+    "id": "farmers-market",
+    "title": "Weekend Farmers Market",
+    "dayOffset": 2, "time": "09:00",
+    "venue": "Town Commons", "city": "Cary",
+    "lat": 35.7915, "lng": -78.7811,
+    "free": true,
+    "tags": ["Family-friendly", "Food"],
+    "languages": ["en", "es"],
+    "url": "",
+    "sample": true
+  },
+  {
+    "id": "mercado-latino",
+    "title": "Mercado Latino de Temporada",
+    "dayOffset": 2, "time": "10:00",
+    "venue": "Plaza Central", "city": "Garner",
+    "lat": 35.7113, "lng": -78.6142,
+    "free": true,
+    "tags": ["Para familias", "Comida"],
+    "languages": ["es"],
+    "url": "",
+    "sample": true
+  },
+  {
+    "id": "taller-negocio",
+    "title": "Taller: Abre tu negocio en NC",
+    "dayOffset": 2, "time": "16:00",
+    "venue": "Biblioteca comunitaria", "city": "Raleigh",
+    "lat": 35.7877, "lng": -78.6443,
+    "free": true,
+    "promoted": true,
+    "tags": ["Taller"],
+    "languages": ["es"],
+    "url": "",
+    "sample": true
+  },
+  {
+    "id": "neuse-tides",
+    "title": "Live: The Neuse Tides",
+    "dayOffset": 2, "time": "20:00",
+    "venue": "Brickyard Hall", "city": "Durham",
+    "lat": 35.9966, "lng": -78.9018,
+    "price": "$15",
+    "tags": ["Music"],
+    "languages": ["en"],
+    "url": "",
+    "sample": true
+  },
+  {
+    "id": "makers-mugs",
+    "title": "Makers & Mugs Pop-Up",
+    "dayOffset": 3, "time": "13:00",
+    "venue": "Oak Street Coffee", "city": "Raleigh",
+    "lat": 35.7746, "lng": -78.6601,
+    "free": true,
+    "tags": ["Family-friendly", "Market"],
+    "languages": ["en"],
+    "url": "",
+    "sample": true
+  },
+  {
+    "id": "podcast-night",
+    "title": "Local Voices: Podcast Night",
+    "dayOffset": 5, "time": "18:30",
+    "venue": "Library Annex", "city": "Cary",
+    "lat": 35.788, "lng": -78.7811,
+    "free": true,
+    "tags": ["Podcasts", "Talk"],
+    "languages": ["en"],
+    "url": "",
+    "sample": true
+  }
+]

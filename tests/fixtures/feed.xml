@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title><![CDATA[Voces del Triángulo]]></title>
+    <itunes:image href="http://cdn.example.org/cover.jpg"/>
+    <item>
+      <title><![CDATA[Ep. 8: Emprender en NC &amp; más]]></title>
+      <guid isPermaLink="false">abc-123</guid>
+      <pubDate>Tue, 15 Dec 2026 10:00:00 GMT</pubDate>
+      <enclosure length="1234" type="audio/mpeg" url="https://cdn.example.org/ep8.mp3"/>
+      <itunes:duration>2460</itunes:duration>
+      <link>https://example.org/ep8</link>
+    </item>
+    <item>
+      <title>Ep. 7: Buying a home &lt;first steps&gt;</title>
+      <guid>https://example.org/ep7</guid>
+      <pubDate>Tue, 08 Dec 2026 10:00:00 GMT</pubDate>
+      <enclosure url='http://cdn.example.org/ep7.mp3' type='audio/mpeg' length='99'/>
+      <itunes:duration>1:02:03</itunes:duration>
+    </item>
+    <item>
+      <title>Trailer without audio</title>
+    </item>
+  </channel>
+</rss>

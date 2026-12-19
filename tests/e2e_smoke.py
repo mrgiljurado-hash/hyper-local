@@ -1,0 +1,118 @@
+"""Smoke test: serves the app locally and drives it in a phone-sized browser.
+
+Run:  python3 tests/e2e_smoke.py [--shots DIR]
+Needs: pip install playwright && playwright install chromium
+Live third-party sources (Radio Browser, fonts) are blocked on purpose, so the
+test also proves the app degrades gracefully when they are down.
+"""
+import argparse
+import functools
+import http.server
+import os
+import socketserver
+import sys
+import threading
+
+from playwright.sync_api import sync_playwright, expect
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def serve():
+    handler = functools.partial(QuietHandler, directory=ROOT)
+    httpd = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return httpd, f"http://127.0.0.1:{httpd.server_address[1]}/"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--shots", default="")
+    args = ap.parse_args()
+    if args.shots:
+        os.makedirs(args.shots, exist_ok=True)
+
+    httpd, base = serve()
+    errors = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        for lang in ("en", "es"):
+            ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
+            ctx.add_init_script(f"localStorage.setItem('hl.lang', '{lang}')")
+            ctx.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
+            page = ctx.new_page()
+            page.on("console", lambda m: errors.append(f"[{lang}] {m.text}") if m.type == "error" and "Failed to load resource" not in m.text else None)
+            page.on("pageerror", lambda e: errors.append(f"[{lang}] pageerror: {e}"))
+
+            def shot(name):
+                if args.shots:
+                    page.screenshot(path=os.path.join(args.shots, f"{lang}-{name}.png"), full_page=True)
+
+            # Home
+            page.goto(base + "#/")
+            expect(page.locator("h1")).to_have_text("What's on near you" if lang == "en" else "Qué hay cerca de ti")
+            expect(page.locator(".live")).to_be_visible()
+            expect(page.locator(".tabs a")).to_have_count(5)
+            shot("home")
+
+            # Live radio with the directory down: player shows a clear error, no crash.
+            page.locator(".live [data-action=play]").click()
+            expect(page.locator("#player")).to_be_visible()
+            expect(page.locator("#player .s")).to_contain_text("isn't available" if lang == "en" else "no está disponible", timeout=10000)
+            page.locator("[data-action=player-stop]").click()
+            expect(page.locator("#player")).to_be_hidden()
+
+            # Listen
+            page.goto(base + "#/listen")
+            expect(page.locator("#h-st")).to_be_visible()
+            expect(page.locator("#view .note").first).to_be_visible()  # directory offline note
+            assert page.locator("[data-action=play]").count() >= 5, "featured stations have play buttons"
+            shot("listen")
+
+            # Events: Spanish filter shows only Spanish-language events
+            page.goto(base + "#/events")
+            expect(page.locator(".card").first).to_be_visible()
+            total = page.locator(".card").count()
+            page.locator("[data-group=events][data-value=es]").click()
+            expect(page.locator("[data-group=events][data-value=es]")).to_have_attribute("aria-pressed", "true")
+            spanish = page.locator(".card").count()
+            assert 0 < spanish < total, f"Spanish filter: {spanish} of {total}"
+            shot("events")
+
+            # Deals: Students filter shows only student-ID deals
+            page.goto(base + "#/deals")
+            page.locator("[data-group=deals][data-value=students]").click()
+            cards = page.locator(".card")
+            expect(cards).to_have_count(4)
+            assert page.locator(".badge.ink").count() == 4
+            shot("deals-students")
+
+            # Hearts persist into Saved
+            cards.first.locator("[data-action=heart]").click()
+            expect(cards.first.locator("[data-action=heart]")).to_have_attribute("aria-pressed", "true")
+            page.goto(base + "#/saved")
+            expect(page.locator(".card")).to_have_count(1)
+            shot("saved")
+
+            # Language toggle switches the UI live
+            other = "es" if lang == "en" else "en"
+            page.goto(base + "#/")
+            page.locator(f"[data-action=lang][data-lang={other}]").click()
+            expect(page.locator("h1")).to_have_text("Qué hay cerca de ti" if other == "es" else "What's on near you")
+            ctx.close()
+        browser.close()
+    httpd.shutdown()
+
+    if errors:
+        print("Console errors:\n  " + "\n  ".join(errors))
+        sys.exit(1)
+    print("E2E smoke test passed (en + es).")
+
+
+if __name__ == "__main__":
+    main()

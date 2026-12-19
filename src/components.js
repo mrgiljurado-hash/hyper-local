@@ -1,0 +1,207 @@
+// Shared building blocks for the screens. Items that can be played or hearted
+// are put in `registry` so the click handler in app.js can find them by key.
+
+import { html, icon, playIcon, pauseIcon, heartFill, safeUrl, logo } from './ui.js';
+import { t, getLang, locale } from './i18n.js';
+import { isHearted } from './store.js';
+import { getPlayer } from './player.js';
+import { resolveStream, sameDay } from './data.js';
+import { RADIUS_MI } from './geo.js';
+
+export const registry = new Map();
+
+/* ---------- Header ---------- */
+
+export function topbar(ctx) {
+  const lang = getLang();
+  const place = ctx.loc.precise ? t('nearYou') : ctx.loc.label;
+  return html`
+    <header class="topbar">
+      <a class="brand" href="#/">${logo}<span>Hyper Local</span></a>
+      <div class="lang" role="group" aria-label="${t('language')}">
+        <button type="button" data-action="lang" data-lang="en" aria-pressed="${String(lang === 'en')}">EN</button>
+        <button type="button" data-action="lang" data-lang="es" aria-pressed="${String(lang === 'es')}">ES</button>
+      </div>
+    </header>
+    <div class="locline">
+      <span>${icon('pin', 16)} <strong>${place}</strong> · ${t('near', { r: RADIUS_MI })}</span>
+      ${ctx.loc.precise ? '' : html`<button type="button" class="linkbtn" data-action="locate">${t('useLocation')}</button>`}
+    </div>
+    ${ctx.notice ? html`<p class="note" role="status">${ctx.notice}</p>` : ''}`;
+}
+
+export function pageHead(title, lede, ctx) {
+  return html`${topbar(ctx)}<h1>${title}</h1>${lede ? html`<p class="lede">${lede}</p>` : ''}`;
+}
+
+export function chips(group, options, active) {
+  return html`<div class="chips" role="group">${options.map((o) => html`
+    <button type="button" class="chip-btn" data-action="filter" data-group="${group}" data-value="${o.id}" aria-pressed="${String(o.id === active)}">${o.label}</button>`)}</div>`;
+}
+
+/* ---------- Small pieces ---------- */
+
+export const sampleBadge = (item) => (item.sample ? html`<span class="badge sample">${t('sample')}</span>` : '');
+export const milesText = (m) => (m == null ? '' : t('miAway', { d: m < 1 ? m.toFixed(1) : Math.round(m) }));
+
+export function heartButton(key, label) {
+  const [type, ...rest] = key.split(':');
+  const on = isHearted(type, rest.join(':'));
+  return html`<button type="button" class="heart" data-action="heart" data-key="${key}" aria-pressed="${String(on)}" aria-label="${t('save')}: ${label}">${on ? heartFill() : icon('heart')}</button>`;
+}
+
+export function playButton(key, label, big = false) {
+  const { current, status } = getPlayer();
+  const active = current && current.key === key && (status === 'playing' || status === 'loading');
+  return html`<button type="button" class="round ${big ? 'big' : ''} ${active && !big ? 'playing' : ''}" data-action="play" data-key="${key}" aria-label="${active ? t('pause') : t('play')}: ${label}">${active ? pauseIcon(big ? 22 : 18) : playIcon(big ? 22 : 18)}</button>`;
+}
+
+export function dateBox(iso) {
+  const d = new Date(iso);
+  return html`<span class="datebox" aria-hidden="true"><span class="m">${d.toLocaleDateString(locale(), { month: 'short' }).replace('.', '')}</span><span class="d">${d.getDate()}</span></span>`;
+}
+
+export function dayLabel(iso) {
+  const d = new Date(iso);
+  const today = new Date();
+  const tomorrow = new Date(); tomorrow.setDate(today.getDate() + 1);
+  if (sameDay(d, today)) return t('today');
+  if (sameDay(d, tomorrow)) return t('tomorrow');
+  const s = d.toLocaleDateString(locale(), { weekday: 'long', month: 'short', day: 'numeric' });
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+const timeText = (iso) => new Date(iso).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' });
+
+/* ---------- Stations ---------- */
+
+export function registerStation(st) {
+  const key = `station:${st.id}`;
+  registry.set(key, {
+    play: {
+      key, kind: 'live', title: st.name,
+      subtitle: [st.frequency, st.city].filter(Boolean).join(' · '),
+      url: st.streamUrl || null, rbUuid: st.rbUuid,
+      resolve: () => resolveStream(st).then((u) => { registry.get(key).play.rbUuid = st.rbUuid; return u; }),
+    },
+    heart: { type: 'station', id: st.id, title: st.name, sub: [st.frequency, st.city].filter(Boolean).join(' · '), href: '#/listen' },
+  });
+  return key;
+}
+
+export function stationCard(st) {
+  const key = registerStation(st);
+  const sub = [st.frequency, st.city].filter(Boolean).join(' · ');
+  return html`
+    <div class="card">
+      <span class="tile">${st.favicon ? html`<img src="${safeUrl(st.favicon)}" alt="" loading="lazy">` : icon('radio', 24)}</span>
+      <span class="grow">
+        <span class="title">${st.name}</span>
+        ${sub ? html`<span class="meta">${sub}</span>` : ''}
+        ${st.tags?.length ? html`<span class="tags">${st.tags.map((x) => html`<span class="tag">${x}</span>`)}</span>` : ''}
+      </span>
+      ${heartButton(key, st.name)}
+      ${playButton(key, st.name)}
+    </div>`;
+}
+
+export function liveCard(st) {
+  const key = registerStation(st);
+  const { current, status } = getPlayer();
+  const on = current && current.key === key && status === 'playing';
+  return html`
+    <section class="live" aria-label="${t('liveNow')}">
+      <span class="kicker"><span class="dot"></span><b>${t('liveNow').toUpperCase()}</b> ${[st.frequency, st.city].filter(Boolean).join(' · ')}</span>
+      <span class="name">${st.name}</span>
+      ${st.tagline ? html`<span class="sub">${st.tagline}</span>` : ''}
+      <div class="row">
+        <span class="sub">${on ? t('nowPlaying') : t('tapToListen')}</span>
+        ${playButton(key, st.name, true)}
+      </div>
+    </section>`;
+}
+
+/* ---------- Podcasts ---------- */
+
+export function episodeRow(pod, ep) {
+  const key = `episode:${pod.id}:${ep.id}`;
+  registry.set(key, {
+    play: { key, kind: 'episode', title: ep.title, subtitle: pod.name, url: ep.audioUrl },
+    heart: { type: 'episode', id: `${pod.id}:${ep.id}`, title: ep.title, sub: pod.name, href: '#/listen' },
+  });
+  const date = ep.published ? new Date(ep.published).toLocaleDateString(locale(), { month: 'short', day: 'numeric' }) : '';
+  return html`
+    <div class="card">
+      <span class="tile teal">${pod.image ? html`<img src="${safeUrl(pod.image)}" alt="" loading="lazy">` : icon('mic', 24)}</span>
+      <span class="grow">
+        <span class="eyebrow" style="color:var(--teal)">${pod.name}</span>
+        <span class="title">${ep.title}</span>
+        <span class="meta">${[date, ep.duration].filter(Boolean).join(' · ')}</span>
+      </span>
+      ${heartButton(key, ep.title)}
+      ${ep.audioUrl ? playButton(key, ep.title) : ''}
+    </div>`;
+}
+
+export function podcastPlaceholder(pod) {
+  return html`
+    <div class="card">
+      <span class="tile teal">${icon('mic', 24)}</span>
+      <span class="grow">
+        <span class="title">${pod.name} ${sampleBadge(pod)}</span>
+        <span class="meta">${pod.host ? `${pod.host} · ` : ''}${t('noEpisodes')}</span>
+      </span>
+    </div>`;
+}
+
+/* ---------- Events ---------- */
+
+export function eventCard(ev) {
+  const key = `event:${ev.id}`;
+  registry.set(key, { heart: { type: 'event', id: ev.id, title: ev.title, sub: `${dayLabel(ev.start)} · ${ev.venue || ''}`, href: '#/events' } });
+  const price = ev.free ? html`<span class="price free">${t('free')}</span>` : ev.price ? html`<span class="price">${ev.price}</span>` : '';
+  const where = [ev.venue, ev.city].filter(Boolean).join(', ');
+  const body = html`
+    <span class="grow">
+      ${ev.promoted ? html`<span class="badge accent" style="align-self:flex-start">${t('promoted')}</span>` : ''}
+      <span class="title">${ev.title} ${sampleBadge(ev)}</span>
+      <span class="meta">${timeText(ev.start)} · ${where}${ev.miles != null ? ` · ${milesText(ev.miles)}` : ''}</span>
+      <span class="tags">
+        ${(ev.tags || []).slice(0, 3).map((x) => html`<span class="tag">${x}</span>`)}
+        ${ev.source === 'ticketmaster' ? html`<span class="tag">via Ticketmaster</span>` : ''}
+      </span>
+    </span>`;
+  return html`
+    <div class="card">
+      ${dateBox(ev.start)}
+      ${ev.url ? html`<a class="grow ext" href="${safeUrl(ev.url)}" target="_blank" rel="noopener" aria-label="${ev.title}: ${t('details')}">${body}</a>` : body}
+      ${price}
+      ${heartButton(key, ev.title)}
+    </div>`;
+}
+
+/* ---------- Deals ---------- */
+
+export function dealCard(d, isEndingToday) {
+  const key = `deal:${d.id}`;
+  registry.set(key, { heart: { type: 'deal', id: d.id, title: d.title, sub: d.business, href: '#/deals' } });
+  return html`
+    <div class="card col">
+      <span style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
+        <span class="grow">
+          <span class="meta" style="font-weight:600">${d.business}${d.area ? ` · ${d.area}` : ''}${d.miles != null ? ` · ${milesText(d.miles)}` : ''}</span>
+          <span class="title" style="font-size:16px">${d.title} ${sampleBadge(d)}</span>
+        </span>
+        ${heartButton(key, d.title)}
+      </span>
+      <span class="tags">
+        ${d.students ? html`<span class="badge ink">${icon('cap', 13)}${t('studentId')}</span>` : ''}
+        ${isEndingToday ? html`<span class="badge accent">${t('endsToday')}</span>` : ''}
+        ${(d.tags || []).slice(0, 2).map((x) => html`<span class="tag">${x}</span>`)}
+      </span>
+      <span class="redeem"><span><b>${t('howToRedeem')}:</b> ${getLang() === 'es' && d.redeem_es ? d.redeem_es : d.redeem}</span>${d.code ? html`<span class="code" aria-label="${t('code')}">${d.code}</span>` : ''}</span>
+    </div>`;
+}
+
+export const skeleton = () => html`<div class="stack" style="margin-top:24px" aria-hidden="true"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>`;
+export const empty = (msg) => html`<p class="empty">${msg}</p>`;

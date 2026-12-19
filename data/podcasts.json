@@ -1,0 +1,19 @@
+[
+  {
+    "id": "brain-wealth",
+    "name": "Brain Wealth",
+    "host": "WCOM 103.5",
+    "languages": ["en", "es"],
+    "feedUrl": "",
+    "homepage": "",
+    "_todo": "Paste the show's podcast RSS feed URL into feedUrl to show episodes."
+  },
+  {
+    "id": "the-cary-table",
+    "name": "The Cary Table",
+    "host": "Sample podcast",
+    "languages": ["en"],
+    "feedUrl": "",
+    "sample": true
+  }
+]
