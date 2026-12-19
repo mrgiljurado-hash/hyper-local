@@ -175,7 +175,7 @@ h2 { font-family: var(--display); font-size: 19px; font-weight: 600; margin: 0; 
 .tabs a[aria-current="page"] { color: var(--accent-text); font-weight: 600; }
 .tabs a[href="#/podcasts"][aria-current="page"] { color: var(--pod); }
 .tabs a[href="#/events"][aria-current="page"] { color: var(--event-ink); }
-.tabs a[href="#/deals"][aria-current="page"] { color: var(--deal-ink); }
+.tabs a[href="#/spots"][aria-current="page"] { color: var(--deal-ink); }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -203,3 +203,42 @@ h2 { font-family: var(--display); font-size: 19px; font-weight: 600; margin: 0; 
 .hero-title { font-size: 34px; line-height: 1.08; letter-spacing: -1px; margin: 0 0 10px; }
 .hero-title .hl { color: var(--accent-text); }
 .hero-sub { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.45; max-width: 34ch; }
+
+/* ---------- Local spots ---------- */
+.cat-chips .chip-btn svg { vertical-align: -3px; }
+.filter-chips { margin-top: -4px; }
+.chip-btn.toggle[aria-pressed="true"] { background: var(--deal-tint); color: var(--deal-ink); border-color: var(--deal); }
+.spot-tile { background: var(--deal-tint) !important; color: var(--deal-ink) !important; }
+.card.spot .meta { display: block; }
+.open-badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 999px; margin-left: 4px; vertical-align: 1px; }
+.open-badge.is-open { background: var(--deal-tint); color: var(--deal-ink); }
+.open-badge.is-closed { background: var(--chip); color: var(--muted); }
+.card.spot.featured { border: 2px solid var(--deal); padding: 0 0 14px; overflow: hidden; }
+.card.spot.featured > *:not(.spot-hero) { padding: 0 14px; }
+.spot-hero { position: relative; display: flex; align-items: center; justify-content: center; height: 120px; background: var(--deal-tint); color: var(--deal-ink); text-decoration: none; }
+.spot-art { display: inline-flex; align-items: center; justify-content: center; }
+.spot-art.big { width: 76px; height: 76px; border-radius: 18px; background: var(--deal-tint); color: var(--deal-ink); flex-shrink: 0; }
+.level-badge { position: absolute; top: 10px; left: 10px; background: var(--deal-ink); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+.badge.deal-badge { background: var(--deal-tint); color: var(--deal-ink); display: inline-flex; gap: 4px; align-items: center; }
+.card.sponsored { border: 1.5px dashed var(--line-strong); text-decoration: none; color: var(--ink); margin: 12px 0; }
+.sponsored-label { display: block; font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--muted); }
+.sponsor-line { display: block; margin: -4px 0 10px; font-size: 13px; color: var(--muted); text-decoration: none; }
+.sponsor-line .sponsored-label { display: inline; margin-right: 4px; }
+.spot-head { display: flex; gap: 14px; align-items: flex-start; margin: 8px 0 12px; }
+.spot-head h1 { font-size: 24px; margin: 2px 0 4px; }
+.spot-head .kicker { font-size: 12px; font-weight: 600; color: var(--deal-ink); text-transform: uppercase; letter-spacing: .4px; }
+.deal-box { display: flex; flex-direction: column; gap: 8px; padding: 14px; margin: 12px 0; border-radius: var(--radius); background: var(--surface); border: 2px solid var(--deal); }
+.info-list { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); margin-top: 12px; }
+.info-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; min-height: 44px; color: var(--ink); text-decoration: none; border-top: 1px solid var(--line); }
+.info-row:first-child { border-top: 0; }
+.info-row b { display: block; font-size: 15px; }
+.info-row .meta { display: block; }
+.hours { display: grid; gap: 2px; margin-top: 4px; font-size: 14px; color: var(--muted); }
+.hours > span { display: flex; justify-content: space-between; gap: 12px; }
+.hours > span.today { color: var(--ink); font-weight: 700; }
+/* One swipeable row each for categories and filters, so the list starts high on the screen */
+.cat-chips, .filter-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -20px; padding-right: 20px; -webkit-overflow-scrolling: touch; }
+.cat-chips::-webkit-scrollbar, .filter-chips::-webkit-scrollbar { display: none; }
+.cat-chips .chip-btn, .filter-chips .chip-btn { flex-shrink: 0; white-space: nowrap; }
+.filter-chips { margin-top: 8px; }
+.filter-chips .chip-btn { min-height: 44px; font-size: 14px; }

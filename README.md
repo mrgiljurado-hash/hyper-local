@@ -16,7 +16,7 @@ installed to the home screen. There is no build step and no dependencies to inst
 | Radio | 6 stations first (featured ones on top), then **Load more** shows the full list |
 | Podcasts | Grid of show covers: 6 featured first, **Load more** shows every local show; tap a cover to see and play its episodes |
 | Events | Next month; filters: Free, Family-friendly, In Spanish. Repeating events ("2nd Friday", "every Monday") fill in their own dates |
-| Deals | Filters: Students, Ends today, Food, In Spanish |
+| Local spots | Locally owned places in 7 categories (Eat, Coffee & sweets, Drink, Experiences, Shop, Wellness, Services) with filters; Free, Featured and Sponsor levels; a page per place with directions and hours |
 | Saved | Everything the user hearted (heart button at the top of every screen) |
 
 Also included: an English/Spanish switch, "Use my location", a player that keeps playing
@@ -50,7 +50,7 @@ All curated content is in `data/`. Edit the JSON and push; the site updates in a
 | `data/calendars.json` | Public event calendars pulled in automatically (`.ics` subscription links), e.g. the Town of Carrboro's Community Events Calendar | Add another calendar's subscription link in the same shape |
 | `data/podcasts.json` | Local podcasts | `"featured": true` puts a show in the first 6; `description` and `topic` in both languages (`{"en": "…", "es": "…"}`), `feedUrl` (RSS) for the built-in player, or `spotifyShowId` for Spotify's player |
 | `data/events.json` | Curated events | One-time: `"start": "2027-01-15T19:00:00-05:00"`. Repeating: `"recurrence": {"freq": "monthly", "nth": 2, "weekday": 5, "time": "18:00"}` (weekday 0 = Sunday). Credit the source with `sourceLabel` |
-| `data/deals.json` | Deals | `students: true` puts a deal under the Students filter; use `endsAt` for real deals |
+| `data/spots.json` | Local spots | `level`: `free`, `featured` or `sponsor`. Paid levels can add `description`, `deal` and (Sponsor) `sponsorLine`. Owner-declared only: `spanish`, `ownedBy`. `hours`: `{"daily": "07:00-21:00"}` or per day (`mon`…`sun`). Mark made-up businesses `"sample": true` |
 
 Mark nothing as `"sample": true` in real content. Sample items show a "Sample" badge on purpose.
 

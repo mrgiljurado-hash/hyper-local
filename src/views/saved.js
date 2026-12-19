@@ -3,7 +3,7 @@ import { t } from '../i18n.js';
 import { allHearts } from '../store.js';
 import { pageHead, heartButton, empty, registry } from '../components.js';
 
-const ICON = { station: 'radio', episode: 'mic', event: 'calendar', deal: 'tag' };
+const ICON = { station: 'radio', episode: 'mic', event: 'calendar', deal: 'tag', spot: 'store' };
 
 export async function saved(ctx) {
   const items = allHearts();

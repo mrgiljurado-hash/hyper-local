@@ -1,17 +1,17 @@
 import { html, icon } from '../ui.js';
 import { t, getLang } from '../i18n.js';
-import { featuredStations, events, deals, podcasts, byLanguage, endsToday } from '../data.js';
-import { topbar, liveCard, stationCard, podcastTile, eventCard, dealCard, sectionHead, registry } from '../components.js';
-import { mailto } from '../config.js';
+import { featuredStations, events, spots, podcasts, byLanguage } from '../data.js';
+import { topbar, liveCard, stationCard, podcastTile, eventCard, spotCard, sponsoredCard, sponsorLine, sectionHead, registry } from '../components.js';
 
 // Home: one clearly labeled section per kind of content, in this order:
-// Live radio, Podcasts, Upcoming events, Deals.
+// Live radio, Podcasts, Upcoming events, Local spots.
+// Paid placements: a sponsor line on Live radio and one labeled sponsored card.
 export async function home(ctx) {
   const lang = getLang();
-  const [stations, evs, dls, pods] = await Promise.all([
+  const [stations, evs, sps, pods] = await Promise.all([
     featuredStations().catch(() => []),
     events(ctx.loc).catch(() => []),
-    deals(ctx.loc).catch(() => []),
+    spots(ctx.loc).catch(() => []),
     podcasts().catch(() => []),
   ]);
 
@@ -19,7 +19,9 @@ export async function home(ctx) {
   const lead = playable[0];
   const second = playable[1];
   const upcoming = evs.slice(0, 3);
-  const topDeals = byLanguage(dls, lang).slice(0, 2);
+  const sponsor = sps.find((s) => s.level === 'sponsor') || null;
+  const featured = sps.filter((s) => s.level === 'featured').slice(0, 2);
+  const nearby = sps.filter((s) => s.level === 'free').slice(0, 3);
 
   registry.clear();
   return html`
@@ -32,12 +34,13 @@ export async function home(ctx) {
       <a class="pill" href="#/radio">${icon('radio', 16)} ${t('radio')}</a>
       <a class="pill" href="#/podcasts">${icon('mic', 16)} ${t('podcasts')}</a>
       <a class="pill" href="#/events">${icon('calendar', 16)} ${t('events')}</a>
-      <a class="pill" href="#/deals">${icon('tag', 16)} ${t('deals')}</a>
-      <a class="pill" href="#/deals?students">${icon('cap', 16)} ${t('students')}</a>
+      <a class="pill" href="#/spots">${icon('store', 16)} ${t('spots')}</a>
+      <a class="pill" href="#/spots?students">${icon('cap', 16)} ${t('studentDeals')}</a>
     </nav>
 
     <section class="section" aria-labelledby="h-radio">
       ${sectionHead('radio', 'radio', t('liveRadio'), 'h-radio', '#/radio', t('allStations'))}
+      ${sponsorLine(sponsor)}
       ${lead ? liveCard(lead) : ''}
       ${second ? stationCard(second) : ''}
     </section>
@@ -53,13 +56,12 @@ export async function home(ctx) {
       ${upcoming.length ? upcoming.map(eventCard) : html`<p class="empty">${t('noResults')}</p>`}
     </section>
 
-    <section class="section" aria-labelledby="h-deals">
-      ${sectionHead('deals', 'tag', t('dealsNear'), 'h-deals', '#/deals', t('seeAll'))}
-      ${topDeals.map((d) => dealCard(d, endsToday(d)))}
-      <a class="cta" href="${mailto(lang === 'es' ? 'Oferta para Hyper Local' : 'Deal for Hyper Local')}">
-        <span class="round" style="border:0;background:var(--accent);color:#fff">${icon('tag', 20)}</span>
-        <span class="grow"><span class="title">${t('postDeal')}</span><span class="meta">${t('postDealSub')}</span></span>
-      </a>
+    ${sponsor ? sponsoredCard(sponsor) : ''}
+
+    <section class="section" aria-labelledby="h-spots">
+      ${sectionHead('deals', 'store', t('localSpots'), 'h-spots', '#/spots', t('seeAll'))}
+      ${featured.map(spotCard)}
+      ${nearby.map(spotCard)}
     </section>
-    ${[...evs, ...dls].some((x) => x.sample) ? html`<p class="note" style="margin-top:20px">${t('sampleNote')}</p>` : ''}`;
+    ${[...evs, ...sps].some((x) => x.sample) ? html`<p class="note" style="margin-top:20px">${t('sampleNote')}</p>` : ''}`;
 }

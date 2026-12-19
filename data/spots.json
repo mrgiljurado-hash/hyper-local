@@ -1,0 +1,707 @@
+[
+  {
+    "id": "sample-oak-street-coffee",
+    "name": "Oak Street Coffee",
+    "category": "coffee",
+    "level": "sponsor",
+    "kind": {
+      "en": "Neighborhood coffee shop",
+      "es": "Cafetería de barrio"
+    },
+    "address": "Downtown Raleigh",
+    "city": "Raleigh",
+    "lat": 35.7746,
+    "lng": -78.6601,
+    "hours": {
+      "daily": "07:00-19:00"
+    },
+    "description": {
+      "en": "Small-batch coffee roasted in Raleigh, big tables for studying, and live acoustic sets on Friday nights.",
+      "es": "Café tostado en Raleigh, mesas grandes para estudiar y música acústica en vivo los viernes por la noche."
+    },
+    "deal": {
+      "title": {
+        "en": "Free pastry with any drink",
+        "es": "Pan dulce gratis con cualquier bebida"
+      },
+      "students": false,
+      "redeem": {
+        "en": "Show this screen at the counter",
+        "es": "Muestra esta pantalla en el mostrador"
+      },
+      "code": "HL-OAKST"
+    },
+    "sponsorLine": {
+      "en": "Live radio brought to you by Oak Street Coffee",
+      "es": "Radio en vivo presentada por Oak Street Coffee"
+    },
+    "family": true,
+    "sample": true,
+    "claimed": true,
+    "_todo": "SAMPLE: fictional business to show how paid levels look. Remove before launch."
+  },
+  {
+    "id": "sample-corner-taqueria",
+    "name": "Corner Taquería",
+    "category": "eat",
+    "level": "featured",
+    "kind": {
+      "en": "Taqueria",
+      "es": "Taquería"
+    },
+    "address": "Chapel Hill",
+    "city": "Chapel Hill",
+    "lat": 35.9132,
+    "lng": -79.0558,
+    "hours": {
+      "mon": "11:00-21:00",
+      "tue": "11:00-21:00",
+      "wed": "11:00-21:00",
+      "thu": "11:00-22:00",
+      "fri": "11:00-23:00",
+      "sat": "11:00-23:00",
+      "sun": "12:00-20:00"
+    },
+    "description": {
+      "en": "Handmade tortillas, al pastor off the trompo and agua fresca every day. Family recipes from Puebla.",
+      "es": "Tortillas hechas a mano, al pastor del trompo y agua fresca todos los días. Recetas familiares de Puebla."
+    },
+    "deal": {
+      "title": {
+        "en": "$2 tacos on Tuesdays",
+        "es": "Tacos a $2 los martes"
+      },
+      "students": true,
+      "redeem": {
+        "en": "Show your student ID",
+        "es": "Muestra tu ID de estudiante"
+      },
+      "code": "HL-TACO"
+    },
+    "spanish": true,
+    "ownedBy": [
+      "latino"
+    ],
+    "family": true,
+    "sample": true,
+    "claimed": true,
+    "_todo": "SAMPLE: fictional business to show how paid levels look. Remove before launch."
+  },
+  {
+    "id": "sample-hillside-slice",
+    "name": "Hillside Slice",
+    "category": "eat",
+    "level": "featured",
+    "kind": {
+      "en": "Pizza by the slice",
+      "es": "Pizza por rebanada"
+    },
+    "address": "Near NC State, Raleigh",
+    "city": "Raleigh",
+    "lat": 35.7871,
+    "lng": -78.6705,
+    "hours": {
+      "daily": "11:00-02:00"
+    },
+    "description": {
+      "en": "New York–style slices until 2 am, five minutes from campus.",
+      "es": "Pizza estilo Nueva York hasta las 2 am, a cinco minutos del campus."
+    },
+    "deal": {
+      "title": {
+        "en": "20% off any pizza",
+        "es": "20% de descuento en cualquier pizza"
+      },
+      "students": true,
+      "redeem": {
+        "en": "Show your student ID",
+        "es": "Muestra tu ID de estudiante"
+      },
+      "code": "HL-SLICE"
+    },
+    "sample": true,
+    "claimed": true,
+    "_todo": "SAMPLE: fictional business to show how paid levels look. Remove before launch."
+  },
+  {
+    "id": "sample-panaderia-la-esperanza",
+    "name": "Panadería La Esperanza",
+    "category": "coffee",
+    "level": "featured",
+    "kind": {
+      "en": "Mexican bakery",
+      "es": "Panadería mexicana"
+    },
+    "address": "Garner",
+    "city": "Garner",
+    "lat": 35.7113,
+    "lng": -78.6142,
+    "hours": {
+      "daily": "06:00-20:00"
+    },
+    "description": {
+      "en": "Conchas, orejas and tres leches baked every morning, plus café de olla.",
+      "es": "Conchas, orejas y tres leches horneados cada mañana, y café de olla."
+    },
+    "deal": {
+      "title": {
+        "en": "Buy 2 conchas, get 1 free on Sundays",
+        "es": "Compra 2 conchas y llévate 1 gratis los domingos"
+      },
+      "students": false,
+      "redeem": {
+        "en": "Show this screen at the counter",
+        "es": "Muestra esta pantalla en el mostrador"
+      },
+      "code": "HL-PAN"
+    },
+    "spanish": true,
+    "ownedBy": [
+      "latino",
+      "women"
+    ],
+    "family": true,
+    "sample": true,
+    "claimed": true,
+    "_todo": "SAMPLE: fictional business to show how paid levels look. Remove before launch."
+  },
+  {
+    "id": "sample-sol-yoga",
+    "name": "Sol Yoga Studio",
+    "category": "wellness",
+    "level": "featured",
+    "kind": {
+      "en": "Bilingual yoga studio",
+      "es": "Estudio de yoga bilingüe"
+    },
+    "address": "Durham",
+    "city": "Durham",
+    "lat": 35.994,
+    "lng": -78.8986,
+    "hours": {
+      "mon": "06:30-20:30",
+      "tue": "06:30-20:30",
+      "wed": "06:30-20:30",
+      "thu": "06:30-20:30",
+      "fri": "06:30-18:00",
+      "sat": "08:00-13:00",
+      "sun": "closed"
+    },
+    "description": {
+      "en": "Classes in English and Spanish for every level, including family yoga on Saturdays.",
+      "es": "Clases en inglés y español para todos los niveles, con yoga en familia los sábados."
+    },
+    "deal": {
+      "title": {
+        "en": "First class free",
+        "es": "Primera clase gratis"
+      },
+      "students": true,
+      "redeem": {
+        "en": "Book online with the code",
+        "es": "Reserva en línea con el código"
+      },
+      "code": "HL-SOL"
+    },
+    "spanish": true,
+    "ownedBy": [
+      "women"
+    ],
+    "family": true,
+    "sample": true,
+    "claimed": true,
+    "_todo": "SAMPLE: fictional business to show how paid levels look. Remove before launch."
+  },
+  {
+    "id": "sample-fresh-fade",
+    "name": "Fresh Fade Barbershop",
+    "category": "services",
+    "level": "featured",
+    "kind": {
+      "en": "Barbershop",
+      "es": "Barbería"
+    },
+    "address": "Downtown Durham",
+    "city": "Durham",
+    "lat": 35.996,
+    "lng": -78.902,
+    "hours": {
+      "mon": "closed",
+      "tue": "10:00-19:00",
+      "wed": "10:00-19:00",
+      "thu": "10:00-19:00",
+      "fri": "09:00-20:00",
+      "sat": "08:00-18:00",
+      "sun": "closed"
+    },
+    "description": {
+      "en": "Walk-ins welcome. Fades, beard trims and kids' cuts.",
+      "es": "Sin cita. Fades, arreglo de barba y cortes para niños."
+    },
+    "deal": {
+      "title": {
+        "en": "$5 off your first cut",
+        "es": "$5 de descuento en tu primer corte"
+      },
+      "students": true,
+      "redeem": {
+        "en": "Show your student ID",
+        "es": "Muestra tu ID de estudiante"
+      },
+      "code": "HL-FADE"
+    },
+    "ownedBy": [
+      "black"
+    ],
+    "family": true,
+    "sample": true,
+    "claimed": true,
+    "_todo": "SAMPLE: fictional business to show how paid levels look. Remove before launch."
+  },
+  {
+    "id": "neals-deli",
+    "name": "Neal's Deli",
+    "category": "eat",
+    "kind": {
+      "en": "Deli · breakfast & lunch",
+      "es": "Deli · desayuno y almuerzo"
+    },
+    "address": "100 E Main St, Ste C, Carrboro",
+    "city": "Carrboro",
+    "lat": 35.9102,
+    "lng": -79.0736,
+    "level": "free",
+    "claimed": false,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch."
+  },
+  {
+    "id": "weaver-street-market-carrboro",
+    "name": "Weaver Street Market",
+    "category": "eat",
+    "kind": {
+      "en": "Co-op grocery, bakery & hot bar",
+      "es": "Supermercado cooperativo, panadería y comida caliente"
+    },
+    "address": "101 E Weaver St, Carrboro",
+    "city": "Carrboro",
+    "lat": 35.9111,
+    "lng": -79.0713,
+    "hours": {
+      "daily": "07:00-21:00"
+    },
+    "website": "https://weaverstreetmarket.coop",
+    "family": true,
+    "level": "free",
+    "claimed": false,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch."
+  },
+  {
+    "id": "carrburritos",
+    "name": "Carrburritos",
+    "category": "eat",
+    "kind": {
+      "en": "Family-owned taqueria",
+      "es": "Taquería familiar"
+    },
+    "address": "711 W Rosemary St, Carrboro",
+    "city": "Carrboro",
+    "lat": 35.9118,
+    "lng": -79.064,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch. Announced a move to Carr Mill Mall (former Elmo's Diner space). Confirm current address.",
+    "level": "free",
+    "claimed": false
+  },
+  {
+    "id": "taqueria-el-bajio",
+    "name": "Taquería y Carnicería El Bajío",
+    "category": "eat",
+    "kind": {
+      "en": "Mexican taqueria & butcher",
+      "es": "Taquería y carnicería mexicana"
+    },
+    "address": "508 Jones Ferry Rd, Carrboro",
+    "city": "Carrboro",
+    "lat": 35.9058,
+    "lng": -79.0868,
+    "level": "free",
+    "claimed": false,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch."
+  },
+  {
+    "id": "open-eye-cafe",
+    "name": "Open Eye Cafe",
+    "category": "coffee",
+    "kind": {
+      "en": "Coffee shop & roaster",
+      "es": "Cafetería y tostador de café"
+    },
+    "address": "101 S Greensboro St, Carrboro",
+    "city": "Carrboro",
+    "lat": 35.9098,
+    "lng": -79.0752,
+    "hours": {
+      "mon": "07:00-18:00",
+      "tue": "07:00-18:00",
+      "wed": "07:00-18:00",
+      "thu": "07:00-18:00",
+      "fri": "07:00-18:00",
+      "sat": "08:00-18:00",
+      "sun": "08:00-18:00"
+    },
+    "level": "free",
+    "claimed": false,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch."
+  },
+  {
+    "id": "lanzas-cafe",
+    "name": "Lanza's Cafe",
+    "category": "coffee",
+    "kind": {
+      "en": "Cafe · music, games & trivia nights",
+      "es": "Café · música, juegos y trivia"
+    },
+    "address": "601 W Main St, Carrboro",
+    "city": "Carrboro",
+    "lat": 35.9113,
+    "lng": -79.0794,
+    "level": "free",
+    "claimed": false,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch."
+  },
+  {
+    "id": "even-dough-bakery",
+    "name": "Even Dough Bakery",
+    "category": "coffee",
+    "kind": {
+      "en": "Bakery & cafe",
+      "es": "Panadería y café"
+    },
+    "address": "203 W Weaver St, Carrboro",
+    "city": "Carrboro",
+    "lat": 35.9107,
+    "lng": -79.0745,
+    "level": "free",
+    "claimed": false,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch."
+  },
+  {
+    "id": "panaderia-jazmin",
+    "name": "Panadería Jazmín",
+    "category": "coffee",
+    "kind": {
+      "en": "Latin bakery",
+      "es": "Panadería latina"
+    },
+    "address": "104 NC-54, Carrboro",
+    "city": "Carrboro",
+    "lat": 35.9255,
+    "lng": -79.0845,
+    "level": "free",
+    "claimed": false,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch."
+  },
+  {
+    "id": "little-native-coffee",
+    "name": "Little Native Coffee Co.",
+    "category": "coffee",
+    "kind": {
+      "en": "Coffee shop",
+      "es": "Cafetería"
+    },
+    "address": "426 S Person St, Raleigh",
+    "city": "Raleigh",
+    "lat": 35.7745,
+    "lng": -78.6337,
+    "level": "free",
+    "claimed": false,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch."
+  },
+  {
+    "id": "sir-walter-coffee",
+    "name": "Sir Walter Coffee",
+    "category": "coffee",
+    "kind": {
+      "en": "Coffee shop & kitchen",
+      "es": "Cafetería y cocina"
+    },
+    "address": "145 E Davie St, Raleigh",
+    "city": "Raleigh",
+    "lat": 35.776,
+    "lng": -78.6372,
+    "level": "free",
+    "claimed": false,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch."
+  },
+  {
+    "id": "steel-string-brewery",
+    "name": "Steel String Brewery",
+    "category": "drink",
+    "kind": {
+      "en": "Brewery · open mics & trivia",
+      "es": "Cervecería · micrófono abierto y trivia"
+    },
+    "address": "106 S Greensboro St, Carrboro",
+    "city": "Carrboro",
+    "lat": 35.9096,
+    "lng": -79.0751,
+    "level": "free",
+    "claimed": false,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch."
+  },
+  {
+    "id": "glasshalfull",
+    "name": "Glasshalfull",
+    "category": "drink",
+    "kind": {
+      "en": "Wine bar & tapas",
+      "es": "Bar de vinos y tapas"
+    },
+    "address": "106 S Greensboro St, Carrboro",
+    "city": "Carrboro",
+    "lat": 35.9095,
+    "lng": -79.0751,
+    "level": "free",
+    "claimed": false,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch."
+  },
+  {
+    "id": "speakeasy-carrboro",
+    "name": "Speakeasy",
+    "category": "drink",
+    "kind": {
+      "en": "Bar · live music & karaoke",
+      "es": "Bar · música en vivo y karaoke"
+    },
+    "address": "100 E Main St, Carrboro",
+    "city": "Carrboro",
+    "lat": 35.9102,
+    "lng": -79.0735,
+    "level": "free",
+    "claimed": false,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch."
+  },
+  {
+    "id": "dingo-dog-brewing",
+    "name": "Dingo Dog Brewing Company",
+    "category": "drink",
+    "kind": {
+      "en": "Brewery · trivia & run club",
+      "es": "Cervecería · trivia y club de corredores"
+    },
+    "address": "410 N Greensboro St, Carrboro",
+    "city": "Carrboro",
+    "lat": 35.9165,
+    "lng": -79.0742,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch. Address read from a blurry screenshot. Confirm.",
+    "level": "free",
+    "claimed": false
+  },
+  {
+    "id": "cats-cradle",
+    "name": "Cat's Cradle",
+    "category": "experiences",
+    "kind": {
+      "en": "Live music venue",
+      "es": "Sala de conciertos"
+    },
+    "address": "300 E Main St, Carrboro",
+    "city": "Carrboro",
+    "lat": 35.9104,
+    "lng": -79.0718,
+    "level": "free",
+    "claimed": false,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch."
+  },
+  {
+    "id": "the-artscenter",
+    "name": "The ArtsCenter",
+    "category": "experiences",
+    "kind": {
+      "en": "Theater, concerts & art classes",
+      "es": "Teatro, conciertos y clases de arte"
+    },
+    "address": "400 Roberson St, Carrboro",
+    "city": "Carrboro",
+    "lat": 35.9087,
+    "lng": -79.0786,
+    "family": true,
+    "level": "free",
+    "claimed": false,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch."
+  },
+  {
+    "id": "center-theater-company",
+    "name": "Center Theater Company",
+    "category": "experiences",
+    "kind": {
+      "en": "Community theater",
+      "es": "Teatro comunitario"
+    },
+    "address": "300 G E Main St, Carrboro",
+    "city": "Carrboro",
+    "lat": 35.9103,
+    "lng": -79.0717,
+    "family": true,
+    "level": "free",
+    "claimed": false,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch."
+  },
+  {
+    "id": "barriskill-dance",
+    "name": "Barriskill Dance Theatre School",
+    "category": "experiences",
+    "kind": {
+      "en": "Dance classes & shows",
+      "es": "Clases y funciones de danza"
+    },
+    "address": "3642 Shannon Rd, Durham",
+    "city": "Durham",
+    "lat": 35.9636,
+    "lng": -78.9601,
+    "family": true,
+    "level": "free",
+    "claimed": false,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch."
+  },
+  {
+    "id": "carrboro-farmers-market",
+    "name": "Carrboro Farmers' Market",
+    "category": "shop",
+    "kind": {
+      "en": "Farmers' market · Saturdays",
+      "es": "Mercado de agricultores · sábados"
+    },
+    "address": "Town Commons, 301 W Main St, Carrboro",
+    "city": "Carrboro",
+    "lat": 35.9106,
+    "lng": -79.0752,
+    "family": true,
+    "level": "free",
+    "claimed": false,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch."
+  },
+  {
+    "id": "flyleaf-books",
+    "name": "Flyleaf Books",
+    "category": "shop",
+    "kind": {
+      "en": "Independent bookstore",
+      "es": "Librería independiente"
+    },
+    "address": "752 Martin Luther King Jr Blvd, Chapel Hill",
+    "city": "Chapel Hill",
+    "lat": 35.9387,
+    "lng": -79.0539,
+    "website": "https://www.flyleafbooks.com",
+    "family": true,
+    "level": "free",
+    "claimed": false,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch."
+  },
+  {
+    "id": "the-clean-machine",
+    "name": "The Clean Machine",
+    "category": "shop",
+    "kind": {
+      "en": "Bike shop",
+      "es": "Tienda de bicicletas"
+    },
+    "address": "104 W Main St, Carrboro",
+    "city": "Carrboro",
+    "lat": 35.9108,
+    "lng": -79.076,
+    "level": "free",
+    "claimed": false,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch."
+  },
+  {
+    "id": "carrboro-yoga-company",
+    "name": "Carrboro Yoga Company",
+    "category": "wellness",
+    "kind": {
+      "en": "Yoga & Pilates studio",
+      "es": "Estudio de yoga y pilates"
+    },
+    "address": "101 Two Hills Dr, Unit 150, Carrboro",
+    "city": "Carrboro",
+    "lat": 35.905,
+    "lng": -79.075,
+    "website": "https://carrboroyoga.com",
+    "level": "free",
+    "claimed": false,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch."
+  },
+  {
+    "id": "recess-yoga",
+    "name": "Recess Yoga",
+    "category": "wellness",
+    "kind": {
+      "en": "Yoga studio",
+      "es": "Estudio de yoga"
+    },
+    "address": "Carr Mill Mall, 200 N Greensboro St, Carrboro",
+    "city": "Carrboro",
+    "lat": 35.9116,
+    "lng": -79.0752,
+    "level": "free",
+    "claimed": false,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch."
+  },
+  {
+    "id": "back-alley-bikes",
+    "name": "Back Alley Bikes",
+    "category": "services",
+    "kind": {
+      "en": "Worker-owned bike repair",
+      "es": "Taller de bicicletas de sus trabajadores"
+    },
+    "address": "100 Boyd St, Carrboro",
+    "city": "Carrboro",
+    "lat": 35.9098,
+    "lng": -79.07,
+    "level": "free",
+    "claimed": false,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch."
+  },
+  {
+    "id": "salon2eleven",
+    "name": "Salon2eleven",
+    "category": "services",
+    "kind": {
+      "en": "Hair salon",
+      "es": "Salón de belleza"
+    },
+    "address": "211 E Main St, Carrboro",
+    "city": "Carrboro",
+    "lat": 35.9105,
+    "lng": -79.0725,
+    "hours": {
+      "mon": "closed",
+      "tue": "09:30-19:00",
+      "wed": "09:30-19:00",
+      "thu": "09:30-19:00",
+      "fri": "09:30-18:00",
+      "sat": "09:00-17:00",
+      "sun": "closed"
+    },
+    "level": "free",
+    "claimed": false,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch."
+  },
+  {
+    "id": "moxy-fox-salon",
+    "name": "The Moxy Fox Salon",
+    "category": "services",
+    "kind": {
+      "en": "Hair salon",
+      "es": "Salón de belleza"
+    },
+    "address": "102-A E Main St, Carrboro",
+    "city": "Carrboro",
+    "lat": 35.9104,
+    "lng": -79.0732,
+    "level": "free",
+    "claimed": false,
+    "_todo": "TEST ONLY: real business, public info (name, address). Unclaimed: not contacted yet. Confirm details before launch."
+  }
+]

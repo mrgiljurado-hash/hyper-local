@@ -11,20 +11,20 @@ import { home } from './views/home.js';
 import { radio } from './views/radio.js';
 import { podcasts, podcast } from './views/podcasts.js';
 import { events } from './views/events.js';
-import { deals } from './views/deals.js';
+import { spots, spot } from './views/spots.js';
 import { saved } from './views/saved.js';
 
-const ROUTES = { '': home, radio, podcasts, podcast, events, deals, saved };
-const ALIASES = { listen: 'radio' }; // old links keep working
+const ROUTES = { '': home, radio, podcasts, podcast, events, spots, spot, saved };
+const ALIASES = { listen: 'radio', deals: 'spots' }; // old links keep working
 const TABS = [
   { route: '', icon: 'home', label: 'home' },
   { route: 'radio', icon: 'radio', label: 'radio' },
   { route: 'podcasts', icon: 'mic', label: 'podcasts', also: ['podcast'] },
   { route: 'events', icon: 'calendar', label: 'events' },
-  { route: 'deals', icon: 'tag', label: 'deals' },
+  { route: 'spots', icon: 'store', label: 'spotsTab', also: ['spot'] },
 ];
 
-const ctx = { loc: getLocation(), filters: { events: 'all', deals: 'all', podcasts: 'all' }, notice: null, query: new URLSearchParams(), expanded: {} };
+const ctx = { loc: getLocation(), filters: { events: 'all', podcasts: 'all', spotsCat: 'all', spotsOn: new Set() }, notice: null, query: new URLSearchParams(), expanded: {} };
 const viewEl = document.getElementById('view');
 const tabsEl = document.getElementById('tabs');
 const playerEl = document.getElementById('player');
@@ -40,7 +40,7 @@ async function render({ quiet = false } = {}) {
   const mine = ++token;
   const { route, query } = parseHash();
   ctx.query = query;
-  if (route === 'deals' && query.has('students')) ctx.filters.deals = 'students';
+  if (route === 'spots' && query.has('students')) ctx.filters.spotsOn = new Set(['students']);
   renderTabs(route);
   if (!quiet) viewEl.innerHTML = String(skeleton());
   try {
@@ -99,6 +99,11 @@ document.addEventListener('click', async (e) => {
     renderPlayer(getPlayer());
   } else if (action === 'filter') {
     ctx.filters[el.dataset.group] = el.dataset.value;
+    render({ quiet: true });
+  } else if (action === 'toggle') {
+    const set = ctx.filters[el.dataset.group] || new Set();
+    if (set.has(el.dataset.value)) set.delete(el.dataset.value); else set.add(el.dataset.value);
+    ctx.filters[el.dataset.group] = set;
     render({ quiet: true });
   } else if (action === 'more') {
     ctx.expanded[el.dataset.group] = true;

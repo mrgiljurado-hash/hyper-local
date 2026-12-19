@@ -1,5 +1,5 @@
 // Data access. Curated content lives in /data/*.json (edit those files to add
-// stations, events and deals). Live sources are layered on top:
+// stations, events and local spots). Live sources are layered on top:
 //   - Radio Browser (free, open) for nearby stations and stream URLs
 //   - /api/podcasts for the latest episodes of local podcast feeds
 //   - /api/events for Ticketmaster events near the user
@@ -52,7 +52,6 @@ function atDay(offset = 0, time = '12:00') {
   d.setHours(h || 0, m || 0, 0, 0);
   return d.toISOString();
 }
-const endOfDay = (offset) => atDay(offset, '23:59');
 
 export const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 
@@ -173,18 +172,24 @@ export async function events(loc) {
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
 }
 
-/* ---------- Deals ---------- */
+/* ---------- Local spots ---------- */
 
-export async function deals(loc) {
-  const list = await local('deals');
-  const now = Date.now();
-  return withMiles(
-    list.map((d) => ({ ...d, endsAt: d.endsAt || (d.endsInDays != null ? endOfDay(d.endsInDays) : null) })),
-    loc,
-  )
-    .filter((d) => !d.endsAt || Date.parse(d.endsAt) >= now)
-    .filter((d) => d.miles == null || d.miles <= RADIUS_MI + 5)
-    .sort((a, b) => (a.miles ?? 99) - (b.miles ?? 99));
+// Paid levels first (Sponsor, then Featured), then the closest.
+export const LEVEL_RANK = { sponsor: 0, featured: 1, free: 2 };
+export const isPaid = (s) => s.level === 'sponsor' || s.level === 'featured';
+
+export async function spots(loc) {
+  const list = await local('spots');
+  return withMiles(list, loc)
+    .filter((s) => s.miles == null || s.miles <= RADIUS_MI + 5)
+    .sort((a, b) => (LEVEL_RANK[a.level] ?? 2) - (LEVEL_RANK[b.level] ?? 2) || (a.miles ?? 99) - (b.miles ?? 99));
 }
 
-export const endsToday = (d) => Boolean(d.endsAt) && sameDay(new Date(d.endsAt), new Date());
+export async function spot(id) {
+  return (await local('spots')).find((s) => s.id === id) || null;
+}
+
+// The one Sponsor nearby (if any) gets the sponsored placements in the app.
+export async function sponsor(loc) {
+  return (await spots(loc)).find((s) => s.level === 'sponsor') || null;
+}

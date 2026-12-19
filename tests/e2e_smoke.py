@@ -60,7 +60,7 @@ def main():
             expect(page.locator(".live")).to_be_visible()
             expect(page.locator(".tabs a")).to_have_count(5)
             # Home has one clearly labeled section per kind of content
-            for sid in ("#h-radio", "#h-pods", "#h-up", "#h-deals"):
+            for sid in ("#h-radio", "#h-pods", "#h-up", "#h-spots"):
                 expect(page.locator(sid)).to_be_visible()
             expect(page.locator("#h-up")).to_contain_text("Upcoming events" if lang == "en" else "Próximos eventos")
             expect(page.locator(".pod-tile")).to_have_count(3)
@@ -110,19 +110,46 @@ def main():
             assert 0 < spanish < total, f"Spanish filter: {spanish} of {total}"
             shot("events")
 
-            # Deals: Students filter shows only student-ID deals
+            # Local spots (old #/deals links land here): categories, filters, place page
             page.goto(base + "#/deals")
-            page.locator("[data-group=deals][data-value=students]").click()
-            cards = page.locator(".card")
+            expect(page.locator("h1")).to_have_text("Local spots" if lang == "en" else "Lugares locales")
+            expect(page.locator(".card.spot")).to_have_count(12)  # first page
+            expect(page.locator(".more-btn")).to_be_visible()
+            expect(page.locator(".card.spot.featured").first).to_be_visible()  # paid levels on top
+            page.locator("[data-group=spotsCat][data-value=coffee]").click()
+            n_coffee = page.locator(".card.spot").count()
+            assert 0 < n_coffee < 12, f"coffee: {n_coffee}"
+            page.locator("[data-group=spotsCat][data-value=all]").click()
+            page.locator("[data-group=spotsOn][data-value=students]").click()
+            cards = page.locator(".card.spot")
             expect(cards).to_have_count(4)
-            assert page.locator(".badge.ink").count() == 4
-            shot("deals-students")
+            assert page.locator(".deal-badge").count() == 4
+            page.locator("[data-group=spotsOn][data-value=spanish]").click()  # combine: students + Spanish
+            expect(cards).to_have_count(2)
+            page.locator("[data-group=spotsOn][data-value=spanish]").click()
+            shot("spots-students")
 
             # Hearts persist into Saved
             cards.first.locator("[data-action=heart]").click()
             expect(cards.first.locator("[data-action=heart]")).to_have_attribute("aria-pressed", "true")
+
+            # A real, unclaimed place: directions link and claim button
+            page.goto(base + "#/spot?id=open-eye-cafe")
+            expect(page.locator(".spot-head h1")).to_contain_text("Open Eye Cafe")
+            assert "google.com/maps" in page.locator(".info-row").first.get_attribute("href")
+            expect(page.locator(".hours > span")).to_have_count(7)
+            expect(page.locator(".deal-box")).to_have_count(0)  # free listing: no deal
+            expect(page.locator(".tabs a[aria-current=page]")).to_have_attribute("href", "#/spots")
+            shot("spot-page")
+
+            # Sponsored placements are labeled
+            expect(page.locator(".card.sponsored")).to_have_count(0)
+            page.goto(base + "#/events")
+            expect(page.locator(".card.sponsored .sponsored-label")).to_have_text("Sponsored" if lang == "en" else "Patrocinado")
+
+            # The hearted spot shows in Saved
             page.goto(base + "#/saved")
-            expect(page.locator(".card")).to_have_count(1)
+            expect(page.locator(".card")).to_have_count(1)  # the spot hearted above
             shot("saved")
 
             # Language toggle switches the UI live

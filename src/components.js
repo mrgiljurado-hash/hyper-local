@@ -6,6 +6,7 @@ import { t, getLang, locale, pick, tagText } from './i18n.js';
 import { isHearted } from './store.js';
 import { getPlayer } from './player.js';
 import { resolveStream, sameDay } from './data.js';
+import { isOpenAt } from './hours.js';
 import { RADIUS_MI } from './geo.js';
 
 export const registry = new Map();
@@ -277,25 +278,89 @@ export function eventCard(ev) {
 
 /* ---------- Deals ---------- */
 
-export function dealCard(d, isEndingToday) {
-  const key = `deal:${d.id}`;
-  registry.set(key, { heart: { type: 'deal', id: d.id, title: d.title, sub: d.business, href: '#/deals' } });
+/* ---------- Local spots ---------- */
+
+export const CATEGORIES = [
+  { id: 'eat', icon: 'eat' },
+  { id: 'coffee', icon: 'coffee' },
+  { id: 'drink', icon: 'drink' },
+  { id: 'experiences', icon: 'spark' },
+  { id: 'shop', icon: 'bag' },
+  { id: 'wellness', icon: 'leaf' },
+  { id: 'services', icon: 'wrench' },
+];
+export const catIcon = (id) => (CATEGORIES.find((c) => c.id === id) || { icon: 'store' }).icon;
+export const spotHref = (sp) => `#/spot?id=${encodeURIComponent(sp.id)}`;
+const paid = (sp) => sp.level === 'sponsor' || sp.level === 'featured';
+
+export function openBadge(sp) {
+  const open = isOpenAt(sp.hours);
+  if (open == null) return '';
+  return html`<span class="open-badge ${open ? 'is-open' : 'is-closed'}">${open ? t('openNow') : t('closedNow')}</span>`;
+}
+
+function spotFlags(sp) {
+  // Paid perks (deal) only show for paid levels; owner-declared facts show for everyone.
   return html`
-    <div class="card col deal">
-      <span style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-        <span class="grow">
-          <span class="meta" style="font-weight:600">${d.business}${d.area ? ` · ${d.area}` : ''}${d.miles != null ? ` · ${milesText(d.miles)}` : ''}</span>
-          <span class="title" style="font-size:16px">${d.title} ${sampleBadge(d)}</span>
-        </span>
-        ${heartButton(key, d.title)}
+    ${paid(sp) && sp.deal ? html`<span class="badge deal-badge">${icon(sp.deal.students ? 'cap' : 'tag', 13)}${pick(sp.deal.title)}</span>` : ''}
+    ${sp.spanish ? html`<span class="tag">${t('seHabla')}</span>` : ''}
+    ${(sp.ownedBy || []).map((o) => html`<span class="tag">${t(`owned_${o}`)}</span>`)}`;
+}
+
+export function spotCard(sp) {
+  const key = `spot:${sp.id}`;
+  registry.set(key, { heart: { type: 'spot', id: sp.id, title: sp.name, sub: pick(sp.kind), href: spotHref(sp) } });
+  const where = [sp.city, sp.miles != null ? milesText(sp.miles) : ''].filter(Boolean).join(' · ');
+  if (!paid(sp)) {
+    return html`
+      <div class="card spot">
+        <span class="tile spot-tile">${icon(catIcon(sp.category), 24)}</span>
+        <a class="grow ext" href="${spotHref(sp)}">
+          <span class="title">${sp.name} ${sampleBadge(sp)}</span>
+          <span class="meta">${pick(sp.kind)}</span>
+          <span class="meta">${where} ${openBadge(sp)}</span>
+          ${sp.spanish || sp.ownedBy?.length ? html`<span class="tags">${spotFlags(sp)}</span>` : ''}
+        </a>
+        ${heartButton(key, sp.name)}
+      </div>`;
+  }
+  return html`
+    <div class="card col spot featured">
+      <a class="spot-hero" href="${spotHref(sp)}" aria-label="${sp.name}">
+        <span class="spot-art">${icon(catIcon(sp.category), 40)}</span>
+        <span class="level-badge">${sp.level === 'sponsor' ? t('sponsored') : t('featured')}</span>
+      </a>
+      <span style="display:flex;gap:8px;align-items:flex-start">
+        <a class="grow ext" href="${spotHref(sp)}">
+          <span class="title" style="font-size:17px">${sp.name} ${sampleBadge(sp)}</span>
+          <span class="meta">${pick(sp.kind)} · ${where} ${openBadge(sp)}</span>
+          ${pick(sp.description) ? html`<span class="desc">${pick(sp.description)}</span>` : ''}
+        </a>
+        ${heartButton(key, sp.name)}
       </span>
-      <span class="tags">
-        ${d.students ? html`<span class="badge ink">${icon('cap', 13)}${t('studentId')}</span>` : ''}
-        ${isEndingToday ? html`<span class="badge accent">${t('endsToday')}</span>` : ''}
-        ${(d.tags || []).slice(0, 2).map((x) => html`<span class="tag">${tagText(x)}</span>`)}
-      </span>
-      <span class="redeem"><span><b>${t('howToRedeem')}:</b> ${getLang() === 'es' && d.redeem_es ? d.redeem_es : d.redeem}</span>${d.code ? html`<span class="code" aria-label="${t('code')}">${d.code}</span>` : ''}</span>
+      <span class="tags">${spotFlags(sp)}</span>
     </div>`;
+}
+
+// A clearly labeled ad placed between other content (FTC: ads must be labeled).
+export function sponsoredCard(sp) {
+  if (!sp) return '';
+  return html`
+    <a class="card sponsored" href="${spotHref(sp)}">
+      <span class="tile spot-tile">${icon(catIcon(sp.category), 24)}</span>
+      <span class="grow">
+        <span class="sponsored-label">${t('sponsored')}</span>
+        <span class="title">${sp.name} ${sampleBadge(sp)}</span>
+        <span class="meta">${sp.deal ? pick(sp.deal.title) : pick(sp.kind)}</span>
+      </span>
+      ${icon('back', 18, 'style="transform:rotate(180deg)"')}
+    </a>`;
+}
+
+// "Live radio brought to you by …" under a section heading.
+export function sponsorLine(sp) {
+  if (!sp || !pick(sp.sponsorLine)) return '';
+  return html`<a class="sponsor-line" href="${spotHref(sp)}"><span class="sponsored-label">${t('sponsored')}</span> ${pick(sp.sponsorLine)}</a>`;
 }
 
 export const skeleton = () => html`<div class="stack" style="margin-top:24px" aria-hidden="true"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>`;
