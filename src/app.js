@@ -1,4 +1,4 @@
-// App shell: routing (#/listen, #/events, ...), shared state, the persistent
+// App shell: routing (#/radio, #/podcasts, #/events, ...), shared state, the persistent
 // mini player, the tab bar and one delegated click handler for the whole app.
 
 import { html, icon, playIcon, pauseIcon, heartFill } from './ui.js';
@@ -8,27 +8,30 @@ import { toggleHeart } from './store.js';
 import { play, togglePlay, stop, getPlayer, onPlayerChange } from './player.js';
 import { registry, skeleton } from './components.js';
 import { home } from './views/home.js';
-import { listen } from './views/listen.js';
+import { radio } from './views/radio.js';
+import { podcasts, podcast } from './views/podcasts.js';
 import { events } from './views/events.js';
 import { deals } from './views/deals.js';
 import { saved } from './views/saved.js';
 
-const ROUTES = { '': home, listen, events, deals, saved };
+const ROUTES = { '': home, radio, podcasts, podcast, events, deals, saved };
+const ALIASES = { listen: 'radio' }; // old links keep working
 const TABS = [
   { route: '', icon: 'home', label: 'home' },
-  { route: 'listen', icon: 'listen', label: 'listen' },
+  { route: 'radio', icon: 'radio', label: 'radio' },
+  { route: 'podcasts', icon: 'mic', label: 'podcasts', also: ['podcast'] },
   { route: 'events', icon: 'calendar', label: 'events' },
   { route: 'deals', icon: 'tag', label: 'deals' },
-  { route: 'saved', icon: 'heart', label: 'saved' },
 ];
 
-const ctx = { loc: getLocation(), filters: { events: 'all', deals: 'all' }, notice: null };
+const ctx = { loc: getLocation(), filters: { events: 'all', deals: 'all', podcasts: 'all' }, notice: null, query: new URLSearchParams() };
 const viewEl = document.getElementById('view');
 const tabsEl = document.getElementById('tabs');
 const playerEl = document.getElementById('player');
 
 function parseHash() {
-  const [path, query = ''] = location.hash.replace(/^#\/?/, '').split('?');
+  const [raw, query = ''] = location.hash.replace(/^#\/?/, '').split('?');
+  const path = ALIASES[raw] || raw;
   return { route: path in ROUTES ? path : '', query: new URLSearchParams(query) };
 }
 
@@ -36,6 +39,7 @@ let token = 0;
 async function render({ quiet = false } = {}) {
   const mine = ++token;
   const { route, query } = parseHash();
+  ctx.query = query;
   if (route === 'deals' && query.has('students')) ctx.filters.deals = 'students';
   renderTabs(route);
   if (!quiet) viewEl.innerHTML = String(skeleton());
@@ -55,7 +59,7 @@ async function render({ quiet = false } = {}) {
 
 function renderTabs(active) {
   tabsEl.innerHTML = String(html`${TABS.map((tab) => html`
-    <a href="#/${tab.route}" ${tab.route === active ? html`aria-current="page"` : ''}>${icon(tab.icon)}${t(tab.label)}</a>`)}`);
+    <a href="#/${tab.route}" ${tab.route === active || (tab.also || []).includes(active) ? html`aria-current="page"` : ''}>${icon(tab.icon)}${t(tab.label)}</a>`)}`);
 }
 
 function renderPlayer({ current, status }) {

@@ -2,7 +2,7 @@
 // are put in `registry` so the click handler in app.js can find them by key.
 
 import { html, icon, playIcon, pauseIcon, heartFill, safeUrl, logo } from './ui.js';
-import { t, getLang, locale } from './i18n.js';
+import { t, getLang, locale, pick } from './i18n.js';
 import { isHearted } from './store.js';
 import { getPlayer } from './player.js';
 import { resolveStream, sameDay } from './data.js';
@@ -18,9 +18,12 @@ export function topbar(ctx) {
   return html`
     <header class="topbar">
       <a class="brand" href="#/">${logo}<span>Hyper Local</span></a>
-      <div class="lang" role="group" aria-label="${t('language')}">
-        <button type="button" data-action="lang" data-lang="en" aria-pressed="${String(lang === 'en')}">EN</button>
-        <button type="button" data-action="lang" data-lang="es" aria-pressed="${String(lang === 'es')}">ES</button>
+      <div class="top-actions">
+        <a class="heart" href="#/saved" aria-label="${t('openSaved')}" title="${t('openSaved')}">${icon('heart')}</a>
+        <div class="lang" role="group" aria-label="${t('language')}">
+          <button type="button" data-action="lang" data-lang="en" aria-pressed="${String(lang === 'en')}">EN</button>
+          <button type="button" data-action="lang" data-lang="es" aria-pressed="${String(lang === 'es')}">ES</button>
+        </div>
       </div>
     </header>
     <div class="locline">
@@ -37,6 +40,20 @@ export function pageHead(title, lede, ctx) {
 export function chips(group, options, active) {
   return html`<div class="chips" role="group">${options.map((o) => html`
     <button type="button" class="chip-btn" data-action="filter" data-group="${group}" data-value="${o.id}" aria-pressed="${String(o.id === active)}">${o.label}</button>`)}</div>`;
+}
+
+// A section title with an icon, so Radio, Podcasts, Events and Deals are
+// easy to tell apart at a glance. tone: 'radio' | 'podcast' | 'events' | 'deals'
+export function sectionHead(tone, iconName, title, id, href, linkLabel) {
+  return html`
+    <div class="section-head">
+      <h2 id="${id}" class="sh ${tone}"><span class="sh-icon">${icon(iconName, 18)}</span>${title}</h2>
+      ${href ? html`<a href="${href}">${linkLabel}</a>` : ''}
+    </div>`;
+}
+
+export function langBadges(langs = []) {
+  return html`${langs.includes('en') ? html`<span class="tag">${t('english')}</span>` : ''}${langs.includes('es') ? html`<span class="tag accent">${t('spanish')}</span>` : ''}`;
 }
 
 /* ---------- Small pieces ---------- */
@@ -84,7 +101,7 @@ export function registerStation(st) {
       url: st.streamUrl || null, rbUuid: st.rbUuid,
       resolve: () => resolveStream(st).then((u) => { registry.get(key).play.rbUuid = st.rbUuid; return u; }),
     },
-    heart: { type: 'station', id: st.id, title: st.name, sub: [st.frequency, st.city].filter(Boolean).join(' · '), href: '#/listen' },
+    heart: { type: 'station', id: st.id, title: st.name, sub: [st.frequency, st.city].filter(Boolean).join(' · '), href: '#/radio' },
   });
   return key;
 }
@@ -97,7 +114,7 @@ export function stationCard(st) {
       <span class="tile">${st.favicon ? html`<img src="${safeUrl(st.favicon)}" alt="" loading="lazy">` : icon('radio', 24)}</span>
       <span class="grow">
         <span class="title">${st.name}</span>
-        ${sub ? html`<span class="meta">${sub}</span>` : ''}
+        <span class="meta"><span class="live-dot" aria-hidden="true"></span>${t('live')}${sub ? ` · ${sub}` : ''}</span>
         ${st.httpOnly && !st.streamUrl ? html`<span class="meta">${t('playsOnWebsite')}</span>` : ''}
         ${st.tags?.length ? html`<span class="tags">${st.tags.map((x) => html`<span class="tag">${x}</span>`)}</span>` : ''}
       </span>
@@ -126,18 +143,18 @@ export function liveCard(st) {
 
 /* ---------- Podcasts ---------- */
 
-export function episodeRow(pod, ep) {
+export function episodeRow(pod, ep, { showName = true } = {}) {
   const key = `episode:${pod.id}:${ep.id}`;
   registry.set(key, {
     play: { key, kind: 'episode', title: ep.title, subtitle: pod.name, url: ep.audioUrl },
-    heart: { type: 'episode', id: `${pod.id}:${ep.id}`, title: ep.title, sub: pod.name, href: '#/listen' },
+    heart: { type: 'episode', id: `${pod.id}:${ep.id}`, title: ep.title, sub: pod.name, href: `#/podcast?id=${encodeURIComponent(pod.id)}` },
   });
   const date = ep.published ? new Date(ep.published).toLocaleDateString(locale(), { month: 'short', day: 'numeric' }) : '';
   return html`
     <div class="card">
       <span class="tile teal">${pod.image ? html`<img src="${safeUrl(pod.image)}" alt="" loading="lazy">` : icon('mic', 24)}</span>
       <span class="grow">
-        <span class="eyebrow" style="color:var(--teal)">${pod.name}</span>
+        ${showName ? html`<span class="eyebrow" style="color:var(--teal)">${pod.name}</span>` : ''}
         <span class="title">${ep.title}</span>
         <span class="meta">${[date, ep.duration].filter(Boolean).join(' · ')}</span>
       </span>
@@ -155,6 +172,49 @@ export function podcastPlaceholder(pod) {
         <span class="meta">${pod.host ? `${pod.host} · ` : ''}${t('noEpisodes')}</span>
       </span>
     </div>`;
+}
+
+const podHref = (pod) => `#/podcast?id=${encodeURIComponent(pod.id)}`;
+const podCover = (pod, size = 64) => html`<span class="cover" style="width:${size}px;height:${size}px">${pod.image ? html`<img src="${safeUrl(pod.image)}" alt="" loading="lazy">` : icon('mic', Math.round(size / 2.4))}</span>`;
+export const podDescription = (pod) => pick(pod.description) || pod.feedDescription || '';
+
+// One show in the Podcasts directory: cover, name, host, topic, short description.
+export function podcastCard(pod) {
+  const count = pod.episodeCount || pod.episodes?.length || 0;
+  return html`
+    <a class="pod-card" href="${podHref(pod)}">
+      ${podCover(pod, 72)}
+      <span class="grow">
+        <span class="title">${pod.name}</span>
+        <span class="meta">${[pod.host, pick(pod.topic)].filter(Boolean).join(' · ')}</span>
+        <span class="desc">${podDescription(pod)}</span>
+        <span class="tags">${langBadges(pod.languages)}${count ? html`<span class="tag teal">${t('episodesCount', { n: count })}</span>` : ''}</span>
+      </span>
+    </a>`;
+}
+
+// Compact square tile for the home screen's podcast row.
+export function podcastTile(pod) {
+  return html`
+    <a class="pod-tile" href="${podHref(pod)}">
+      ${podCover(pod, 120)}
+      <span class="title">${pod.name}</span>
+      <span class="meta">${pick(pod.topic) || pod.host || ''}</span>
+    </a>`;
+}
+
+export function podcastHeader(pod) {
+  return html`
+    <div class="pod-head">
+      ${podCover(pod, 96)}
+      <span class="grow">
+        <span class="eyebrow" style="color:var(--teal)">${t('podcasts')} · ${t('onDemand')}</span>
+        <h1 style="margin:2px 0 4px">${pod.name}</h1>
+        <span class="meta">${[pod.host, pick(pod.topic)].filter(Boolean).join(' · ')}</span>
+        <span class="tags" style="margin-top:6px">${langBadges(pod.languages)}</span>
+      </span>
+    </div>
+    ${podDescription(pod) ? html`<p class="pod-desc">${podDescription(pod)}</p>` : ''}`;
 }
 
 // Shows without an RSS feed (Spotify-only) play through Spotify's own player.

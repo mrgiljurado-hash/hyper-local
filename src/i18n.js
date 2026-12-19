@@ -28,6 +28,15 @@ const STRINGS = {
     postDeal: 'Own a local business?', postDealSub: 'Post a deal on Hyper Local',
     stations: 'Stations', episodes: 'Episodes', promoted: 'Promoted', via: 'via', onSpotify: 'on Spotify',
     listenOnWebsite: 'Listen on website', playsOnWebsite: "Plays on the station's website for now",
+    radio: 'Radio', podcasts: 'Podcasts', liveRadio: 'Live radio', allStations: 'All stations',
+    allPodcasts: 'All podcasts', upcomingEvents: 'Upcoming events',
+    radioLede: 'Live community radio from around the Triangle. Tap play to listen now.',
+    podcastsLede: 'Shows made by your neighbors. Pick one to see its episodes.',
+    episodesCount: '{n} episodes', english: 'English', spanish: 'Español',
+    backToPodcasts: 'All podcasts', latestEpisodes: 'Latest episodes', seeEpisodes: 'See episodes',
+    live: 'Live', onDemand: 'On demand', listenOnSpotify: 'Listen on Spotify',
+    podcastNotFound: "We couldn't find that podcast.", openSaved: 'Saved items',
+    episodesUnavailable: "Episodes couldn't load right now. Please try again in a moment.",
     miAway: '{d} mi', error: 'Something went wrong loading this page.', retry: 'Try again',
   },
   es: {
@@ -56,6 +65,15 @@ const STRINGS = {
     postDeal: '¿Tienes un negocio local?', postDealSub: 'Publica una oferta en Hyper Local',
     stations: 'Estaciones', episodes: 'Episodios', promoted: 'Promocionado', via: 'vía', onSpotify: 'en Spotify',
     listenOnWebsite: 'Escuchar en su sitio web', playsOnWebsite: 'Por ahora se escucha en el sitio de la estación',
+    radio: 'Radio', podcasts: 'Podcasts', liveRadio: 'Radio en vivo', allStations: 'Todas las estaciones',
+    allPodcasts: 'Todos los podcasts', upcomingEvents: 'Próximos eventos',
+    radioLede: 'Radio comunitaria en vivo de todo el Triángulo. Toca reproducir para escuchar ahora.',
+    podcastsLede: 'Programas hechos por tus vecinos. Elige uno para ver sus episodios.',
+    episodesCount: '{n} episodios', english: 'English', spanish: 'Español',
+    backToPodcasts: 'Todos los podcasts', latestEpisodes: 'Episodios recientes', seeEpisodes: 'Ver episodios',
+    live: 'En vivo', onDemand: 'A la carta', listenOnSpotify: 'Escuchar en Spotify',
+    podcastNotFound: 'No encontramos ese podcast.', openSaved: 'Guardados',
+    episodesUnavailable: 'Los episodios no cargaron en este momento. Inténtalo de nuevo en un rato.',
     miAway: '{d} mi', error: 'Algo salió mal al cargar esta página.', retry: 'Intentar de nuevo',
   },
 };
@@ -81,3 +99,9 @@ export function t(key, vars = {}) {
 }
 
 export const locale = () => (lang === 'es' ? 'es-US' : 'en-US');
+
+// Content fields can be plain text or { en, es }; pick the user's language.
+export function pick(v) {
+  if (v && typeof v === 'object') return v[lang] ?? v.en ?? v.es ?? '';
+  return v ?? '';
+}

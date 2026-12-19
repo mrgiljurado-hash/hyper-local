@@ -10,15 +10,21 @@ const PODCASTS = JSON.parse(readFileSync(new URL('../data/podcasts.json', import
 
 function publicFields(p) {
   const { feedUrl, _todo, _note, ...rest } = p;
-  return rest;
+  return { ...rest, hasFeed: Boolean(feedUrl) };
 }
 
 export async function loadPodcasts(list = PODCASTS, fetcher = fetchText) {
   return Promise.all(list.map(async (p) => {
     if (!p.feedUrl) return { ...publicFields(p), episodes: [] };
     try {
-      const feed = parseFeed(await fetcher(p.feedUrl, { timeout: 8000 }), { limit: 5 });
-      return { ...publicFields(p), image: p.image || feed.image, episodes: feed.episodes };
+      const feed = parseFeed(await fetcher(p.feedUrl, { timeout: 8000 }), { limit: 12 });
+      return {
+        ...publicFields(p),
+        image: p.image || feed.image,
+        feedDescription: feed.description,
+        episodeCount: feed.count,
+        episodes: feed.episodes,
+      };
     } catch (err) {
       console.warn(`Feed failed for ${p.id}: ${err.message}`);
       return { ...publicFields(p), episodes: [] };

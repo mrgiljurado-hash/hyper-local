@@ -6,7 +6,7 @@ featured placement and (Phase 2) job posts. Listeners never pay.
 
 ## Architecture (keep it this simple until there's a reason not to)
 - Static web app, **no build step, no npm dependencies**. Plain ES modules in `src/`.
-- Hash routing (`#/listen`). Each screen is an async function in `src/views/` that
+- Hash routing (`#/radio`, `#/podcasts`, `#/podcast?id=…`). Each screen is an async function in `src/views/` that
   returns `html\`\`` markup; `src/app.js` renders it and handles all clicks through
   `data-action` attributes.
 - Templating is `html\`\`` from `src/ui.js`, which escapes every interpolated value.

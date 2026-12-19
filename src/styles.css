@@ -113,6 +113,35 @@ h2 { font-family: var(--display); font-size: 19px; font-weight: 600; margin: 0; 
 .redeem { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--ground); font-size: 13px; }
 .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; letter-spacing: 0.5px; white-space: nowrap; flex-shrink: 0; }
 
+/* Header actions */
+.top-actions { display: flex; align-items: center; gap: 4px; }
+
+/* Section headings: each kind of content has its own color and icon */
+.sh { display: flex; align-items: center; gap: 10px; }
+.sh-icon { width: 32px; height: 32px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.sh.radio .sh-icon { background: var(--accent-tint); color: var(--accent-ink); }
+.sh.podcast .sh-icon { background: var(--teal-tint); color: var(--teal); }
+.sh.events .sh-icon { background: #E4E9F5; color: var(--ink); }
+.sh.deals .sh-icon { background: var(--chip); color: var(--ink); }
+.pill svg { margin-right: 6px; }
+.live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--live); margin-right: 6px; vertical-align: 1px; }
+
+/* Podcasts */
+.cover { flex-shrink: 0; border-radius: 14px; background: var(--teal-tint); color: var(--teal); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; }
+.cover img { width: 100%; height: 100%; object-fit: cover; }
+.pod-card { display: flex; gap: 14px; align-items: flex-start; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: var(--radius); color: var(--ink); text-decoration: none; }
+.pod-card:hover .title { text-decoration: underline; }
+.desc { font-size: 14px; line-height: 1.45; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 2px 0 4px; }
+.hscroll { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.hscroll::-webkit-scrollbar { display: none; }
+.pod-tile { flex: 0 0 136px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 4px; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); text-decoration: none; }
+.pod-tile .cover { width: 120px !important; height: 120px !important; }
+.pod-tile .title { font-size: 14px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pod-head { display: flex; gap: 16px; align-items: center; margin-top: 8px; }
+.pod-head h1 { font-size: 24px; }
+.pod-desc { font-size: 15px; line-height: 1.5; margin: 14px 0 0; }
+.back-link { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: none; margin-top: 4px; }
+
 .spotify { border-radius: 12px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
 .spotify iframe { display: block; width: 100%; border: 0; }
 .empty { text-align: center; color: var(--muted); padding: 32px 12px; font-size: 14px; }

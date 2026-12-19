@@ -58,6 +58,11 @@ def main():
             expect(page.locator("h1")).to_have_text("What's on near you" if lang == "en" else "Qué hay cerca de ti")
             expect(page.locator(".live")).to_be_visible()
             expect(page.locator(".tabs a")).to_have_count(5)
+            # Home has one clearly labeled section per kind of content
+            for sid in ("#h-radio", "#h-pods", "#h-up", "#h-deals"):
+                expect(page.locator(sid)).to_be_visible()
+            expect(page.locator("#h-up")).to_contain_text("Upcoming events" if lang == "en" else "Próximos eventos")
+            expect(page.locator(".pod-tile")).to_have_count(3)
             shot("home")
 
             # Live radio with the directory down: player shows a clear error, no crash.
@@ -67,13 +72,29 @@ def main():
             page.locator("[data-action=player-stop]").click()
             expect(page.locator("#player")).to_be_hidden()
 
-            # Listen
+            # Radio (old #/listen links still land here)
             page.goto(base + "#/listen")
+            expect(page.locator("h1")).to_have_text("Radio")
             expect(page.locator("#h-st")).to_be_visible()
             expect(page.locator("#view .note").first).to_be_visible()  # directory offline note
             assert page.locator("[data-action=play]").count() >= 2, "stations with https streams have play buttons"
             expect(page.locator("a.round[target=_blank]")).to_have_count(2)  # http-only stations link to their website
-            shot("listen")
+            shot("radio")
+
+            # Podcasts directory: every show with a description, then a show page
+            page.goto(base + "#/podcasts")
+            cards = page.locator(".pod-card")
+            expect(cards).to_have_count(3)
+            for i in range(3):
+                assert cards.nth(i).locator(".desc").inner_text().strip(), "each show has a description"
+            page.locator("[data-group=podcasts][data-value=es]").click()
+            expect(page.locator(".pod-card")).to_have_count(2)  # Latinoamérica + bilingual Brain Wealth
+            shot("podcasts")
+            page.locator(".pod-card").first.click()
+            expect(page.locator(".pod-head h1")).to_be_visible()
+            expect(page.locator(".back-link")).to_be_visible()
+            expect(page.locator(".tabs a[aria-current=page]")).to_have_attribute("href", "#/podcasts")
+            shot("podcast-show")
 
             # Events: Spanish filter shows only Spanish-language events
             page.goto(base + "#/events")

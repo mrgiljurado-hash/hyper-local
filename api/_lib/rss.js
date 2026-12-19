@@ -76,5 +76,13 @@ export function parseFeed(xml, { limit = 10 } = {}) {
     };
   }).filter((ep) => ep.title && ep.audioUrl);
 
-  return { title: text(tag(channel, 'title')), image, episodes };
+  const description = text(tag(channel, 'itunes:summary') || tag(channel, 'description'));
+  const count = items.filter((it) => /<enclosure\b/i.test(it)).length;
+  return {
+    title: text(tag(channel, 'title')),
+    description: description.length > 400 ? `${description.slice(0, 397).trimEnd()}…` : description,
+    image,
+    count,
+    episodes,
+  };
 }

@@ -3,6 +3,11 @@
     "id": "taol-podcast",
     "name": "TAOL Podcast",
     "host": "TAOL Project",
+    "topic": { "en": "Money & mindset", "es": "Dinero y mentalidad" },
+    "description": {
+      "en": "Real conversations about wealth, mindset and growth: success stories, personal breakthroughs and practical tools for building a better life.",
+      "es": "Conversaciones reales sobre riqueza, mentalidad y crecimiento: historias de éxito, avances personales y herramientas prácticas para una vida mejor."
+    },
     "languages": ["en"],
     "feedUrl": "https://anchor.fm/s/fd6ec348/podcast/rss",
     "spotifyShowId": "3QMfhH3BXp8Xk7oKIWFvuI",
@@ -12,6 +17,11 @@
     "id": "taol-podcast-latam",
     "name": "TAOL Podcast (Latinoamérica)",
     "host": "TAOL Project",
+    "topic": { "en": "Money & mindset", "es": "Dinero y mentalidad" },
+    "description": {
+      "en": "The Spanish-language edition of TAOL: the psychology of money, investing and personal growth, for Latino audiences.",
+      "es": "La edición en español de TAOL: psicología del dinero, inversión y crecimiento personal para la comunidad latina."
+    },
     "languages": ["es"],
     "feedUrl": "https://anchor.fm/s/fcdd3018/podcast/rss"
   },
@@ -19,6 +29,11 @@
     "id": "brain-wealth",
     "name": "Brain Wealth",
     "host": "WCOM 103.5",
+    "topic": { "en": "Economy & behavior", "es": "Economía y comportamiento" },
+    "description": {
+      "en": "A weekly bilingual show on WCOM about the economy, investing and the science of how we think about money.",
+      "es": "Un programa semanal bilingüe en WCOM sobre economía, inversión y la ciencia de cómo pensamos sobre el dinero."
+    },
     "languages": ["en", "es"],
     "feedUrl": "",
     "_todo": "Add the show's podcast RSS feed (or spotifyShowId) to show episodes."

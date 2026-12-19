@@ -13,6 +13,8 @@ test('parses podcast feed: titles, entities, https upgrade, durations', () => {
   assert.equal(feed.title, 'Voces del Triángulo');
   assert.equal(feed.image, 'https://cdn.example.org/cover.jpg');
   assert.equal(feed.episodes.length, 2, 'episode without audio is dropped');
+  assert.equal(feed.description, 'Historias de emprendedores latinos en el Triángulo.');
+  assert.equal(feed.count, 2);
   const [ep8, ep7] = feed.episodes;
   assert.equal(ep8.title, 'Ep. 8: Emprender en NC & más');
   assert.equal(ep8.audioUrl, 'https://cdn.example.org/ep8.mp3');
@@ -67,4 +69,7 @@ test('loadPodcasts hides feed URLs and survives a failing feed', async () => {
   assert.equal(out[1].episodes.length, 0);
   assert.equal(out[2].episodes.length, 0);
   assert.ok(out.every((p) => !('feedUrl' in p)));
+  assert.deepEqual(out.map((p) => p.hasFeed), [true, true, false]);
+  assert.equal(out[0].episodeCount, 2);
+  assert.equal(out[0].feedDescription, 'Historias de emprendedores latinos en el Triángulo.');
 });

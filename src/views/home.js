@@ -1,9 +1,11 @@
 import { html, icon } from '../ui.js';
 import { t, getLang } from '../i18n.js';
 import { featuredStations, events, deals, podcasts, byLanguage, endsToday } from '../data.js';
-import { topbar, liveCard, episodeRow, eventCard, dealCard, spotifyEmbed, registry } from '../components.js';
+import { topbar, liveCard, stationCard, podcastTile, eventCard, dealCard, sectionHead, registry } from '../components.js';
 import { mailto } from '../config.js';
 
+// Home: one clearly labeled section per kind of content, in this order:
+// Live radio, Podcasts, Upcoming events, Deals.
 export async function home(ctx) {
   const lang = getLang();
   const [stations, evs, dls, pods] = await Promise.all([
@@ -13,11 +15,10 @@ export async function home(ctx) {
     podcasts().catch(() => []),
   ]);
 
-  const lead = byLanguage(stations.filter((s) => s.streamUrl || !s.httpOnly), lang)[0];
-  const episode = pods.flatMap((p) => (p.episodes || []).slice(0, 1).map((ep) => ({ p, ep })))[0];
-  const spotifyPod = pods.find((p) => p.spotifyShowId);
-  const upcoming = byLanguage(evs.slice(0, 12), lang).slice(0, 3)
-    .sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+  const playable = byLanguage(stations.filter((s) => s.streamUrl || !s.httpOnly), lang);
+  const lead = playable[0];
+  const second = playable[1];
+  const upcoming = evs.slice(0, 3);
   const topDeals = byLanguage(dls, lang).slice(0, 2);
 
   registry.clear();
@@ -25,28 +26,37 @@ export async function home(ctx) {
     ${topbar(ctx)}
     <h1>${t('tagline')}</h1>
     <nav class="pills" aria-label="${t('home')}">
-      <a class="pill on" href="#/listen">${t('listen')}</a>
-      <a class="pill" href="#/events">${t('events')}</a>
-      <a class="pill" href="#/deals">${t('deals')}</a>
-      <a class="pill" href="#/deals?students">${t('students')}</a>
+      <a class="pill" href="#/radio">${icon('radio', 16)} ${t('radio')}</a>
+      <a class="pill" href="#/podcasts">${icon('mic', 16)} ${t('podcasts')}</a>
+      <a class="pill" href="#/events">${icon('calendar', 16)} ${t('events')}</a>
+      <a class="pill" href="#/deals">${icon('tag', 16)} ${t('deals')}</a>
+      <a class="pill" href="#/deals?students">${icon('cap', 16)} ${t('students')}</a>
     </nav>
 
-    ${lead ? html`<div class="section">${liveCard(lead)}</div>` : ''}
-    ${episode ? html`<div class="section">${episodeRow(episode.p, episode.ep)}</div>`
-      : spotifyPod ? html`<div class="section">${spotifyEmbed(spotifyPod, true)}</div>` : ''}
+    <section class="section" aria-labelledby="h-radio">
+      ${sectionHead('radio', 'radio', t('liveRadio'), 'h-radio', '#/radio', t('allStations'))}
+      ${lead ? liveCard(lead) : ''}
+      ${second ? stationCard(second) : ''}
+    </section>
+
+    ${pods.length ? html`
+      <section class="section" aria-labelledby="h-pods">
+        ${sectionHead('podcast', 'mic', t('podcasts'), 'h-pods', '#/podcasts', t('allPodcasts'))}
+        <div class="hscroll">${byLanguage(pods, lang).map(podcastTile)}</div>
+      </section>` : ''}
 
     <section class="section" aria-labelledby="h-up">
-      <div class="section-head"><h2 id="h-up">${t('comingUp')}</h2><a href="#/events">${t('seeAll')}</a></div>
+      ${sectionHead('events', 'calendar', t('upcomingEvents'), 'h-up', '#/events', t('seeAll'))}
       ${upcoming.length ? upcoming.map(eventCard) : html`<p class="empty">${t('noResults')}</p>`}
     </section>
 
     <section class="section" aria-labelledby="h-deals">
-      <div class="section-head"><h2 id="h-deals">${t('dealsNear')}</h2><a href="#/deals">${t('seeAll')}</a></div>
+      ${sectionHead('deals', 'tag', t('dealsNear'), 'h-deals', '#/deals', t('seeAll'))}
       ${topDeals.map((d) => dealCard(d, endsToday(d)))}
       <a class="cta" href="${mailto(lang === 'es' ? 'Oferta para Hyper Local' : 'Deal for Hyper Local')}">
         <span class="round" style="border:0;background:var(--accent);color:#fff">${icon('tag', 20)}</span>
         <span class="grow"><span class="title">${t('postDeal')}</span><span class="meta">${t('postDealSub')}</span></span>
       </a>
     </section>
-    ${[...stations, ...evs, ...dls].some((x) => x.sample) ? html`<p class="note" style="margin-top:20px">${t('sampleNote')}</p>` : ''}`;
+    ${[...evs, ...dls].some((x) => x.sample) ? html`<p class="note" style="margin-top:20px">${t('sampleNote')}</p>` : ''}`;
 }

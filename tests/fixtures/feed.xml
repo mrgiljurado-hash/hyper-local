@@ -2,6 +2,7 @@
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
   <channel>
     <title><![CDATA[Voces del Triángulo]]></title>
+    <description><![CDATA[<p>Historias de emprendedores latinos en el Triángulo.</p>]]></description>
     <itunes:image href="http://cdn.example.org/cover.jpg"/>
     <item>
       <title><![CDATA[Ep. 8: Emprender en NC &amp; más]]></title>
