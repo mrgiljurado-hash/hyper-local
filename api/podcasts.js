@@ -9,7 +9,7 @@ import { fetchText } from './_lib/http.js';
 const PODCASTS = JSON.parse(readFileSync(new URL('../data/podcasts.json', import.meta.url), 'utf8'));
 
 function publicFields(p) {
-  const { feedUrl, _todo, ...rest } = p;
+  const { feedUrl, _todo, _note, ...rest } = p;
   return rest;
 }
 

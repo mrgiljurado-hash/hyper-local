@@ -4,9 +4,16 @@
     "name": "TAOL Podcast",
     "host": "TAOL Project",
     "languages": ["en"],
+    "feedUrl": "https://anchor.fm/s/fd6ec348/podcast/rss",
     "spotifyShowId": "3QMfhH3BXp8Xk7oKIWFvuI",
-    "feedUrl": "",
-    "_todo": "Plays through Spotify's player for now. For the built-in Hyper Local player, add the show's RSS feed (Spotify for Creators > Settings > Availability > RSS) to feedUrl."
+    "_note": "Episodes come from the RSS feed. If the feed can't be reached, the app falls back to Spotify's player."
+  },
+  {
+    "id": "taol-podcast-latam",
+    "name": "TAOL Podcast (Latinoamérica)",
+    "host": "TAOL Project",
+    "languages": ["es"],
+    "feedUrl": "https://anchor.fm/s/fcdd3018/podcast/rss"
   },
   {
     "id": "brain-wealth",

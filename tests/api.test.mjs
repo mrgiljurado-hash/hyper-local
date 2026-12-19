@@ -26,6 +26,8 @@ test('parses podcast feed: titles, entities, https upgrade, durations', () => {
 test('helpers', () => {
   assert.equal(formatDuration('59'), '1 min');
   assert.equal(formatDuration('34:10'), '34 min');
+  assert.equal(formatDuration('00:05:30'), '6 min'); // Spotify for Creators format
+  assert.equal(formatDuration('01:24:49'), '1 h 25 min');
   assert.equal(formatDuration('nope'), '');
   assert.equal(toHttps('javascript:alert(1)'), '');
   assert.equal(decode('&#241;&#xF1;'), 'ññ');
