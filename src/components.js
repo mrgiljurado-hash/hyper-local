@@ -263,7 +263,7 @@ export function eventCard(ev) {
       <span class="tags">
         ${(ev.tags || []).slice(0, 3).map((x) => html`<span class="tag">${x}</span>`)}
         ${ev.source === 'ticketmaster' ? html`<span class="tag">${t('via')} Ticketmaster</span>` : ''}
-        ${ev.sourceLabel ? html`<span class="tag teal">${t('via')} ${ev.sourceLabel}</span>` : ''}
+        ${ev.sourceLabel ? html`<span class="tag">${t('via')} ${ev.sourceLabel}</span>` : ''}
       </span>
     </span>`;
   return html`
@@ -281,7 +281,7 @@ export function dealCard(d, isEndingToday) {
   const key = `deal:${d.id}`;
   registry.set(key, { heart: { type: 'deal', id: d.id, title: d.title, sub: d.business, href: '#/deals' } });
   return html`
-    <div class="card col">
+    <div class="card col deal">
       <span style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
         <span class="grow">
           <span class="meta" style="font-weight:600">${d.business}${d.area ? ` · ${d.area}` : ''}${d.miles != null ? ` · ${milesText(d.miles)}` : ''}</span>
