@@ -1,7 +1,7 @@
 import { html, icon } from '../ui.js';
 import { t, getLang } from '../i18n.js';
 import { featuredStations, events, deals, podcasts, byLanguage, endsToday } from '../data.js';
-import { topbar, liveCard, episodeRow, eventCard, dealCard, registry } from '../components.js';
+import { topbar, liveCard, episodeRow, eventCard, dealCard, spotifyEmbed, registry } from '../components.js';
 import { mailto } from '../config.js';
 
 export async function home(ctx) {
@@ -15,6 +15,7 @@ export async function home(ctx) {
 
   const lead = byLanguage(stations, lang)[0];
   const episode = pods.flatMap((p) => (p.episodes || []).slice(0, 1).map((ep) => ({ p, ep })))[0];
+  const spotifyPod = pods.find((p) => p.spotifyShowId);
   const upcoming = byLanguage(evs.slice(0, 12), lang).slice(0, 3)
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
   const topDeals = byLanguage(dls, lang).slice(0, 2);
@@ -31,7 +32,8 @@ export async function home(ctx) {
     </nav>
 
     ${lead ? html`<div class="section">${liveCard(lead)}</div>` : ''}
-    ${episode ? html`<div class="section">${episodeRow(episode.p, episode.ep)}</div>` : ''}
+    ${episode ? html`<div class="section">${episodeRow(episode.p, episode.ep)}</div>`
+      : spotifyPod ? html`<div class="section">${spotifyEmbed(spotifyPod, true)}</div>` : ''}
 
     <section class="section" aria-labelledby="h-up">
       <div class="section-head"><h2 id="h-up">${t('comingUp')}</h2><a href="#/events">${t('seeAll')}</a></div>

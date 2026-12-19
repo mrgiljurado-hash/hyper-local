@@ -154,6 +154,19 @@ export function podcastPlaceholder(pod) {
     </div>`;
 }
 
+// Shows without an RSS feed (Spotify-only) play through Spotify's own player.
+// We build the embed URL ourselves from a validated show ID; never from raw data.
+export function spotifyEmbed(pod, compact = false) {
+  const id = String(pod.spotifyShowId || '');
+  if (!/^[A-Za-z0-9]{22}$/.test(id)) return '';
+  return html`
+    <div class="spotify">
+      <iframe src="https://open.spotify.com/embed/show/${id}?utm_source=generator" height="${compact ? 152 : 232}"
+        loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        title="${pod.name} — ${t('onSpotify')}"></iframe>
+    </div>`;
+}
+
 /* ---------- Events ---------- */
 
 export function eventCard(ev) {
@@ -168,7 +181,8 @@ export function eventCard(ev) {
       <span class="meta">${timeText(ev.start)} · ${where}${ev.miles != null ? ` · ${milesText(ev.miles)}` : ''}</span>
       <span class="tags">
         ${(ev.tags || []).slice(0, 3).map((x) => html`<span class="tag">${x}</span>`)}
-        ${ev.source === 'ticketmaster' ? html`<span class="tag">via Ticketmaster</span>` : ''}
+        ${ev.source === 'ticketmaster' ? html`<span class="tag">${t('via')} Ticketmaster</span>` : ''}
+        ${ev.sourceLabel ? html`<span class="tag teal">${t('via')} ${ev.sourceLabel}</span>` : ''}
       </span>
     </span>`;
   return html`

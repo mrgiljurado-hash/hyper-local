@@ -6,6 +6,7 @@
 // Every live source is optional: if it fails, the app falls back to curated data.
 
 import { milesBetween, RADIUS_MI } from './geo.js';
+import { occurrences } from './recurrence.js';
 
 const RB = 'https://all.api.radio-browser.info/json';
 const cache = new Map();
@@ -123,12 +124,16 @@ export async function podcasts() {
 
 /* ---------- Events ---------- */
 
+export const EVENT_HORIZON_DAYS = 30;
+
 export async function events(loc) {
-  const curated = (await local('events')).map((e) => ({
-    ...e,
-    start: e.start || atDay(e.dayOffset ?? 0, e.time),
-    source: e.source || 'curated',
-  }));
+  const curated = (await local('events')).flatMap((e) => {
+    if (e.recurrence) {
+      return occurrences(e.recurrence, new Date(), EVENT_HORIZON_DAYS)
+        .map((start) => ({ ...e, id: `${e.id}-${start.slice(0, 10)}`, start }));
+    }
+    return [{ ...e, start: e.start || atDay(e.dayOffset ?? 0, e.time) }];
+  }).map((e) => ({ ...e, source: e.source || 'curated' }));
   let live = [];
   try {
     const res = await once(`api:events:${loc.lat},${loc.lng}`, () =>
@@ -137,7 +142,7 @@ export async function events(loc) {
   } catch { /* live events are optional */ }
 
   const now = Date.now();
-  const horizon = now + 14 * 864e5;
+  const horizon = now + EVENT_HORIZON_DAYS * 864e5;
   return withMiles([...curated, ...live], loc)
     .filter((e) => {
       const ts = Date.parse(e.start);

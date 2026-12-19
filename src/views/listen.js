@@ -1,7 +1,7 @@
 import { html } from '../ui.js';
 import { t, getLang } from '../i18n.js';
 import { featuredStations, nearbyStations, podcasts, byLanguage } from '../data.js';
-import { pageHead, stationCard, episodeRow, podcastPlaceholder, registry } from '../components.js';
+import { pageHead, stationCard, episodeRow, podcastPlaceholder, spotifyEmbed, registry } from '../components.js';
 
 export async function listen(ctx) {
   const lang = getLang();
@@ -35,6 +35,7 @@ export async function listen(ctx) {
     <section class="section" aria-labelledby="h-pod">
       <h2 id="h-pod">${t('localPodcasts')}</h2>
       ${byLanguage(withEpisodes, lang).flatMap((p) => p.episodes.slice(0, 2).map((ep) => episodeRow(p, ep)))}
-      ${withoutEpisodes.map(podcastPlaceholder)}
+      ${withoutEpisodes.filter((p) => p.spotifyShowId).map((p) => spotifyEmbed(p))}
+      ${withoutEpisodes.filter((p) => !p.spotifyShowId).map(podcastPlaceholder)}
     </section>`;
 }

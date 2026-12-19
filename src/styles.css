@@ -113,6 +113,8 @@ h2 { font-family: var(--display); font-size: 19px; font-weight: 600; margin: 0; 
 .redeem { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--ground); font-size: 13px; }
 .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; letter-spacing: 0.5px; white-space: nowrap; flex-shrink: 0; }
 
+.spotify { border-radius: 12px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
+.spotify iframe { display: block; width: 100%; border: 0; }
 .empty { text-align: center; color: var(--muted); padding: 32px 12px; font-size: 14px; }
 .note { font-size: 13px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
 .skeleton { height: 76px; border-radius: var(--radius); background: linear-gradient(90deg, #EEEBE4, #F6F4EF, #EEEBE4); background-size: 200% 100%; animation: shimmer 1.2s infinite; }

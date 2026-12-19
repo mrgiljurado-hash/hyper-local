@@ -1,19 +1,19 @@
 [
   {
+    "id": "taol-podcast",
+    "name": "TAOL Podcast",
+    "host": "TAOL Project",
+    "languages": ["en"],
+    "spotifyShowId": "3QMfhH3BXp8Xk7oKIWFvuI",
+    "feedUrl": "",
+    "_todo": "Plays through Spotify's player for now. For the built-in Hyper Local player, add the show's RSS feed (Spotify for Creators > Settings > Availability > RSS) to feedUrl."
+  },
+  {
     "id": "brain-wealth",
     "name": "Brain Wealth",
     "host": "WCOM 103.5",
     "languages": ["en", "es"],
     "feedUrl": "",
-    "homepage": "",
-    "_todo": "Paste the show's podcast RSS feed URL into feedUrl to show episodes."
-  },
-  {
-    "id": "the-cary-table",
-    "name": "The Cary Table",
-    "host": "Sample podcast",
-    "languages": ["en"],
-    "feedUrl": "",
-    "sample": true
+    "_todo": "Add the show's podcast RSS feed (or spotifyShowId) to show episodes."
   }
 ]

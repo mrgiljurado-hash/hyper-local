@@ -43,7 +43,7 @@ def main():
         browser = p.chromium.launch()
         for lang in ("en", "es"):
             ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
-            ctx.add_init_script(f"localStorage.setItem('hl.lang', '{lang}')")
+            ctx.add_init_script(f"try {{ localStorage.setItem('hl.lang', '{lang}') }} catch (e) {{}}")
             ctx.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
             page = ctx.new_page()
             page.on("console", lambda m: errors.append(f"[{lang}] {m.text}") if m.type == "error" and "Failed to load resource" not in m.text else None)
@@ -71,7 +71,7 @@ def main():
             page.goto(base + "#/listen")
             expect(page.locator("#h-st")).to_be_visible()
             expect(page.locator("#view .note").first).to_be_visible()  # directory offline note
-            assert page.locator("[data-action=play]").count() >= 5, "featured stations have play buttons"
+            assert page.locator("[data-action=play]").count() >= 4, "featured stations have play buttons"
             shot("listen")
 
             # Events: Spanish filter shows only Spanish-language events

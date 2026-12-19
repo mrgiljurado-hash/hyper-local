@@ -12,7 +12,7 @@ installed to the home screen. There is no build step and no dependencies to inst
 | --- | --- |
 | Home | Live station, latest local podcast episode, upcoming events, deals |
 | Listen | Featured local stations, more stations nearby (Radio Browser), local podcast episodes |
-| Events | Next two weeks; filters: Free, Family-friendly, In Spanish |
+| Events | Next month; filters: Free, Family-friendly, In Spanish. Repeating events ("2nd Friday", "every Monday") fill in their own dates |
 | Deals | Filters: Students, Ends today, Food, In Spanish |
 | Saved | Everything the user hearted (stored on their device) |
 
@@ -44,8 +44,8 @@ All curated content is in `data/`. Edit the JSON and push; the site updates in a
 | File | Holds | Notes |
 | --- | --- | --- |
 | `data/stations.json` | Featured stations | Put the official **https** stream in `streamUrl`. If empty, the app looks the station up in Radio Browser and only accepts a North Carolina match |
-| `data/podcasts.json` | Local podcasts | Add the RSS feed in `feedUrl`; episodes load automatically |
-| `data/events.json` | Curated events | Use `"start": "2027-01-15T19:00:00-05:00"` for real events (`dayOffset` is only for samples) |
+| `data/podcasts.json` | Local podcasts | Add the RSS feed in `feedUrl` for the built-in player, or `spotifyShowId` to use Spotify's player |
+| `data/events.json` | Curated events | One-time: `"start": "2027-01-15T19:00:00-05:00"`. Repeating: `"recurrence": {"freq": "monthly", "nth": 2, "weekday": 5, "time": "18:00"}` (weekday 0 = Sunday). Credit the source with `sourceLabel` |
 | `data/deals.json` | Deals | `students: true` puts a deal under the Students filter; use `endsAt` for real deals |
 
 Mark nothing as `"sample": true` in real content. Sample items show a "Sample" badge on purpose.
@@ -53,8 +53,9 @@ Mark nothing as `"sample": true` in real content. Sample items show a "Sample" b
 ## Before launch checklist
 
 - [ ] Replace every item marked `"sample": true` in `data/`.
-- [ ] Confirm each station's frequency and **https** stream URL, and get the station's OK to feature it.
-- [ ] Add Brain Wealth's podcast RSS feed to `data/podcasts.json`.
+- [ ] Get permission from WCOM, Little Raleigh Radio, WHUP and Oak 93.5, plus each one's official **https** stream URL (Oak 93.5's published stream is http and won't play).
+- [ ] Get The Carrborean's permission to list its events (currently test only), and confirm event times.
+- [ ] Add the TAOL Podcast and Brain Wealth RSS feeds to `data/podcasts.json`.
 - [ ] Set a real inbox in `src/config.js` (`contactEmail`).
 - [ ] Publish a privacy policy (location is used only on the device and never stored on a server).
 - [ ] Get your employer's outside-business approval.

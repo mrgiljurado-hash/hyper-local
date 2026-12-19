@@ -26,7 +26,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const json = await fetchJSON(buildUrl({ key, ...q }), { timeout: 8000 });
+    const json = await fetchJSON(buildUrl({ key, ...q, days: 30 }), { timeout: 8000 });
     res.setHeader('Cache-Control', 's-maxage=1800, stale-while-revalidate=7200');
     return res.status(200).json({ events: normalizeEvents(json) });
   } catch (err) {
