@@ -2,12 +2,24 @@
   {
     "id": "carrboro-2nd-friday-art-walk",
     "title": "2nd Friday Art Walk",
-    "recurrence": { "freq": "monthly", "nth": 2, "weekday": 5, "time": "18:00" },
-    "venue": "Galleries around downtown", "city": "Carrboro",
-    "lat": 35.9101, "lng": -79.0753,
+    "recurrence": {
+      "freq": "monthly",
+      "nth": 2,
+      "weekday": 5,
+      "time": "18:00"
+    },
+    "venue": "Galleries around downtown",
+    "city": "Carrboro",
+    "lat": 35.9101,
+    "lng": -79.0753,
     "free": true,
-    "tags": ["Art", "Monthly"],
-    "languages": ["en"],
+    "tags": [
+      "Art",
+      "Monthly"
+    ],
+    "languages": [
+      "en"
+    ],
     "url": "https://www.thecarrborean.com/weekly-update-october-10/",
     "sourceLabel": "The Carrborean",
     "_todo": "TEST ONLY (from The Carrborean, permission pending). Confirm start time."
@@ -15,12 +27,25 @@
   {
     "id": "carrboro-free-market",
     "title": "Really, Really Free Market",
-    "recurrence": { "freq": "monthly", "nth": 1, "weekday": 6, "time": "14:00" },
-    "venue": "Town Commons", "city": "Carrboro",
-    "lat": 35.9106, "lng": -79.0752,
+    "recurrence": {
+      "freq": "monthly",
+      "nth": 1,
+      "weekday": 6,
+      "time": "14:00"
+    },
+    "venue": "Town Commons",
+    "city": "Carrboro",
+    "lat": 35.9106,
+    "lng": -79.0752,
     "free": true,
-    "tags": ["Community", "Family-friendly"],
-    "languages": ["en", "es"],
+    "tags": [
+      "Community",
+      "Family-friendly"
+    ],
+    "languages": [
+      "en",
+      "es"
+    ],
     "url": "https://www.thecarrborean.com/es/actualizacion-semanal-2-de-agosto/",
     "sourceLabel": "The Carrborean",
     "_todo": "TEST ONLY (from The Carrborean, permission pending). First Saturday, 2–4 pm."
@@ -28,14 +53,981 @@
   {
     "id": "carrborean-radio-hour",
     "title": "The Carrborean Radio Hour (live)",
-    "recurrence": { "freq": "weekly", "weekday": 1, "time": "16:00" },
-    "venue": "WCOM 103.5 FM, Drakeford Library Complex", "city": "Carrboro",
-    "lat": 35.9112, "lng": -79.0717,
+    "recurrence": {
+      "freq": "weekly",
+      "weekday": 1,
+      "time": "16:00"
+    },
+    "venue": "WCOM 103.5 FM, Drakeford Library Complex",
+    "city": "Carrboro",
+    "lat": 35.9112,
+    "lng": -79.0717,
     "free": true,
-    "tags": ["Radio", "Talk"],
-    "languages": ["en"],
+    "tags": [
+      "Radio",
+      "Talk"
+    ],
+    "languages": [
+      "en"
+    ],
     "url": "https://wcomfm.org/show/carrborean-radio-hour/",
     "sourceLabel": "The Carrborean",
     "_todo": "TEST ONLY. Mondays 4–5 pm; check for holiday breaks."
+  },
+  {
+    "id": "carrborean-19-carrboro-farmers-market",
+    "title": "Carrboro Farmers' Market",
+    "start": "2026-12-19T09:00:00-05:00",
+    "venue": "Carrboro Town Commons",
+    "address": "Carrboro Town Commons, 301 W Main St.",
+    "city": "Carrboro",
+    "lat": 35.9106,
+    "lng": -79.0752,
+    "tags": [
+      "Market",
+      "Food"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "family": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending."
+  },
+  {
+    "id": "carrborean-19-hora-de-cuentos-en-español-storytime-in-spanish",
+    "title": "Hora de Cuentos en Español - Storytime in Spanish",
+    "start": "2026-12-19T10:30:00-05:00",
+    "venue": "Drakeford Library Complex",
+    "address": "Drakeford Library Complex, 203 S Greensboro St.",
+    "city": "Carrboro",
+    "lat": 35.9112,
+    "lng": -79.0717,
+    "tags": [
+      "Kids",
+      "Library"
+    ],
+    "languages": [
+      "es"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "family": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending."
+  },
+  {
+    "id": "carrborean-19-nutcracker-short-and-suite",
+    "title": "Nutcracker Short and Suite",
+    "start": "2026-12-19T13:00:00-05:00",
+    "venue": "Barriskill Dance Theatre School",
+    "address": "Barriskill Dance Theatre School, 3642 Shannon Rd.",
+    "city": "Durham",
+    "lat": 35.9636,
+    "lng": -78.9601,
+    "tags": [
+      "Dance",
+      "Holiday"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "family": true,
+    "description": "With some Carrboro dancers!",
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending."
+  },
+  {
+    "id": "carrborean-19-wine-tasting",
+    "title": "Wine Tasting",
+    "start": "2026-12-19T15:00:00-05:00",
+    "venue": "Glasshalfull",
+    "address": "Glasshalfull, 106 S Greensboro St.",
+    "city": "Carrboro",
+    "lat": 35.9101,
+    "lng": -79.0753,
+    "tags": [
+      "Food & drink"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending."
+  },
+  {
+    "id": "carrborean-19-nutcracker-short-and-suite-5-pm",
+    "title": "Nutcracker Short and Suite (5 pm)",
+    "start": "2026-12-19T17:00:00-05:00",
+    "venue": "Barriskill Dance Theatre School",
+    "address": "Barriskill Dance Theatre School, 3642 Shannon Rd.",
+    "city": "Durham",
+    "lat": 35.9636,
+    "lng": -78.9601,
+    "tags": [
+      "Dance",
+      "Holiday"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "family": true,
+    "description": "With some Carrboro dancers!",
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending."
+  },
+  {
+    "id": "carrborean-19-redbird-theater-co-the-night-before-christmas-carol",
+    "title": "Redbird Theater Co. - The Night Before Christmas Carol",
+    "start": "2026-12-19T19:30:00-05:00",
+    "venue": "The ArtsCenter",
+    "address": "The ArtsCenter, 400 Roberson St.",
+    "city": "Carrboro",
+    "lat": 35.9087,
+    "lng": -79.0786,
+    "tags": [
+      "Theater",
+      "Holiday"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending."
+  },
+  {
+    "id": "carrborean-19-john-howie-jr-the-rosewood-bluff-holiday-hootenanny",
+    "title": "John Howie Jr. & the Rosewood Bluff Holiday Hootenanny",
+    "start": "2026-12-19T20:00:00-05:00",
+    "venue": "Cat's Cradle Back Room",
+    "address": "Cat's Cradle Back Room, 300 E Main St.",
+    "city": "Carrboro",
+    "lat": 35.9104,
+    "lng": -79.0718,
+    "tags": [
+      "Music"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending."
+  },
+  {
+    "id": "carrborean-19-dillon-fence-what-peggy-wants-cy-i",
+    "title": "Dillon Fence; What Peggy Wants, Cy & I",
+    "start": "2026-12-19T20:00:00-05:00",
+    "venue": "Cat's Cradle",
+    "address": "Cat's Cradle, 300 E Main St.",
+    "city": "Carrboro",
+    "lat": 35.9104,
+    "lng": -79.0718,
+    "tags": [
+      "Music"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "description": "Doors 7 pm, show 8 pm.",
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending."
+  },
+  {
+    "id": "carrborean-19-too-much-fun",
+    "title": "Too Much Fun",
+    "start": "2026-12-19T21:00:00-05:00",
+    "venue": "Speakeasy",
+    "address": "Speakeasy, 100 E Main St.",
+    "city": "Carrboro",
+    "lat": 35.9102,
+    "lng": -79.0735,
+    "tags": [
+      "Music"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending."
+  },
+  {
+    "id": "carrborean-20-jazz-by-marvin-s-trio",
+    "title": "Jazz by Marvin's Trio",
+    "start": "2026-12-20T11:00:00-05:00",
+    "venue": "Lanza's Cafe",
+    "address": "Lanza's Cafe, 601 W Main St.",
+    "city": "Carrboro",
+    "lat": 35.9113,
+    "lng": -79.0794,
+    "tags": [
+      "Music"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending."
+  },
+  {
+    "id": "carrborean-20-a-christmas-carol",
+    "title": "A Christmas Carol",
+    "start": "2026-12-20T14:00:00-05:00",
+    "venue": "Center Theater Company",
+    "address": "Center Theater Company, 300 G E Main St.",
+    "city": "Carrboro",
+    "lat": 35.9104,
+    "lng": -79.0718,
+    "tags": [
+      "Theater",
+      "Holiday"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "family": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending."
+  },
+  {
+    "id": "carrborean-20-a-solstice-assembly-benefit-concert",
+    "title": "A Solstice Assembly: Benefit Concert",
+    "start": "2026-12-20T15:00:00-05:00",
+    "venue": "The ArtsCenter",
+    "address": "The ArtsCenter, 400 Roberson St.",
+    "city": "Carrboro",
+    "lat": 35.9087,
+    "lng": -79.0786,
+    "tags": [
+      "Music"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending."
+  },
+  {
+    "id": "carrborean-20-triangle-blues-society",
+    "title": "Triangle Blues Society",
+    "start": "2026-12-20T16:00:00-05:00",
+    "venue": "Speakeasy",
+    "address": "Speakeasy, 100 E Main St.",
+    "city": "Carrboro",
+    "lat": 35.9102,
+    "lng": -79.0735,
+    "tags": [
+      "Music"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending."
+  },
+  {
+    "id": "carrborean-20-plajaren-diaries-book-club",
+    "title": "Plajaren Diaries Book Club",
+    "start": "2026-12-20T17:00:00-05:00",
+    "venue": "Oasis Botanical Lounge",
+    "address": "Oasis Botanical Lounge, Carr Mill Mall, 200 N Greensboro St.",
+    "city": "Carrboro",
+    "lat": 35.9116,
+    "lng": -79.0752,
+    "tags": [
+      "Books"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "description": "A monthly book club exploring the \"Plajaren Diaries\" series.",
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending."
+  },
+  {
+    "id": "carrborean-20-jones-bell",
+    "title": "Jones Bell",
+    "start": "2026-12-20T12:00:00-05:00",
+    "venue": "Speakeasy",
+    "address": "Speakeasy, 100 E Main St.",
+    "city": "Carrboro",
+    "lat": 35.9102,
+    "lng": -79.0735,
+    "tags": [
+      "Music"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-20-karaoke-night-w-empress",
+    "title": "Karaoke Night w/Empress",
+    "start": "2026-12-20T12:00:00-05:00",
+    "venue": "Speakeasy",
+    "address": "Speakeasy, 100 E Main St.",
+    "city": "Carrboro",
+    "lat": 35.9102,
+    "lng": -79.0735,
+    "tags": [
+      "Music",
+      "Karaoke"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-21-board-game-night",
+    "title": "Board Game Night",
+    "start": "2026-12-21T12:00:00-05:00",
+    "venue": "Lanza's Cafe",
+    "address": "Lanza's Cafe, 601 W Main St.",
+    "city": "Carrboro",
+    "lat": 35.9113,
+    "lng": -79.0794,
+    "tags": [
+      "Games"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-21-open-mic",
+    "title": "Open Mic",
+    "start": "2026-12-21T12:00:00-05:00",
+    "venue": "Steel String Brewery",
+    "address": "Steel String Brewery, 106A S Greensboro St.",
+    "city": "Carrboro",
+    "lat": 35.9101,
+    "lng": -79.0753,
+    "tags": [
+      "Music"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-21-monday-night-trivia",
+    "title": "Monday Night Trivia",
+    "start": "2026-12-21T12:00:00-05:00",
+    "venue": "Dingo Dog Brewing Company",
+    "address": "Dingo Dog Brewing Company, 410 N Greensboro St.",
+    "city": "Carrboro",
+    "lat": 35.9165,
+    "lng": -79.0742,
+    "tags": [
+      "Games",
+      "Trivia"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-21-open-mic-at-speakeasy",
+    "title": "Open Mic at Speakeasy",
+    "start": "2026-12-21T12:00:00-05:00",
+    "venue": "Speakeasy",
+    "address": "Speakeasy, 100 E Main St.",
+    "city": "Carrboro",
+    "lat": 35.9102,
+    "lng": -79.0735,
+    "tags": [
+      "Music"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-22-wrap-yap-holiday-prep",
+    "title": "Wrap & Yap: Holiday Prep",
+    "start": "2026-12-22T12:00:00-05:00",
+    "venue": "Drakeford Library Complex",
+    "address": "Drakeford Library Complex, 203 S Greensboro St.",
+    "city": "Carrboro",
+    "lat": 35.9112,
+    "lng": -79.0717,
+    "tags": [
+      "Library",
+      "Holiday"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-22-archetypal-tarot-consultations-with-giampiero",
+    "title": "Archetypal Tarot Consultations with Giampiero",
+    "start": "2026-12-22T12:00:00-05:00",
+    "venue": "Lanza's Cafe",
+    "address": "Lanza's Cafe, 601 W Main St.",
+    "city": "Carrboro",
+    "lat": 35.9113,
+    "lng": -79.0794,
+    "tags": [
+      "Wellness"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-22-tim-smith",
+    "title": "Tim Smith",
+    "start": "2026-12-22T12:00:00-05:00",
+    "venue": "Speakeasy",
+    "address": "Speakeasy, 100 E Main St.",
+    "city": "Carrboro",
+    "lat": 35.9102,
+    "lng": -79.0735,
+    "tags": [
+      "Music"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-22-go-game-night",
+    "title": "Go Game Night",
+    "start": "2026-12-22T12:00:00-05:00",
+    "venue": "Lanza's Cafe",
+    "address": "Lanza's Cafe, 601 W Main St.",
+    "city": "Carrboro",
+    "lat": 35.9113,
+    "lng": -79.0794,
+    "tags": [
+      "Games"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-22-carrboro-run-club",
+    "title": "Carrboro Run Club",
+    "start": "2026-12-22T12:00:00-05:00",
+    "venue": "Dingo Dog Brewing Company",
+    "address": "Dingo Dog Brewing Company, 410 N Greensboro St.",
+    "city": "Carrboro",
+    "lat": 35.9165,
+    "lng": -79.0742,
+    "tags": [
+      "Fitness"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-22-beer-and-banjos",
+    "title": "Beer and Banjos",
+    "start": "2026-12-22T12:00:00-05:00",
+    "venue": "Speakeasy",
+    "address": "Speakeasy, 100 E Main St.",
+    "city": "Carrboro",
+    "lat": 35.9102,
+    "lng": -79.0735,
+    "tags": [
+      "Music"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-22-tuesday-night-trivia",
+    "title": "Tuesday Night Trivia",
+    "start": "2026-12-22T12:00:00-05:00",
+    "venue": "Steel String Brewery",
+    "address": "Steel String Brewery, 106A S Greensboro St.",
+    "city": "Carrboro",
+    "lat": 35.9101,
+    "lng": -79.0753,
+    "tags": [
+      "Games",
+      "Trivia"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-23-mindful-meetups",
+    "title": "Mindful Meetups",
+    "start": "2026-12-23T12:00:00-05:00",
+    "venue": "Drakeford Library Complex",
+    "address": "Drakeford Library Complex, 203 S Greensboro St.",
+    "city": "Carrboro",
+    "lat": 35.9112,
+    "lng": -79.0717,
+    "tags": [
+      "Wellness",
+      "Library"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-23-building-stories-under-the-tree",
+    "title": "Building Stories under the Tree",
+    "start": "2026-12-23T12:00:00-05:00",
+    "venue": "Lanza's Cafe",
+    "address": "Lanza's Cafe, 601 W Main St.",
+    "city": "Carrboro",
+    "lat": 35.9113,
+    "lng": -79.0794,
+    "tags": [
+      "Kids",
+      "Holiday"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "family": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-23-chess-night",
+    "title": "Chess Night",
+    "start": "2026-12-23T12:00:00-05:00",
+    "venue": "Lanza's Cafe",
+    "address": "Lanza's Cafe, 601 W Main St.",
+    "city": "Carrboro",
+    "lat": 35.9113,
+    "lng": -79.0794,
+    "tags": [
+      "Games"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-23-hammered-trivia",
+    "title": "Hammered Trivia",
+    "start": "2026-12-23T12:00:00-05:00",
+    "venue": "Haw River Tap & Table",
+    "address": "Haw River Tap & Table, 300 E Main St.",
+    "city": "Carrboro",
+    "lat": 35.9104,
+    "lng": -79.0718,
+    "tags": [
+      "Games",
+      "Trivia"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-23-stitch-n-bitch-craft-night",
+    "title": "Stitch N' Bitch Craft Night",
+    "start": "2026-12-23T12:00:00-05:00",
+    "venue": "Steel String Brewery",
+    "address": "Steel String Brewery, 106A S Greensboro St.",
+    "city": "Carrboro",
+    "lat": 35.9101,
+    "lng": -79.0753,
+    "tags": [
+      "Crafts"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-23-cakes-and-cards",
+    "title": "Cakes and Cards",
+    "start": "2026-12-23T12:00:00-05:00",
+    "venue": "Dingo Dog Brewing Company",
+    "address": "Dingo Dog Brewing Company, 410 N Greensboro St.",
+    "city": "Carrboro",
+    "lat": 35.9165,
+    "lng": -79.0742,
+    "tags": [
+      "Games"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-23-cellobrickroad",
+    "title": "CelloBrickRoad",
+    "start": "2026-12-23T12:00:00-05:00",
+    "venue": "Speakeasy",
+    "address": "Speakeasy, 100 E Main St.",
+    "city": "Carrboro",
+    "lat": 35.9102,
+    "lng": -79.0735,
+    "tags": [
+      "Music"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-24-live-jazz",
+    "title": "Live Jazz",
+    "start": "2026-12-24T12:00:00-05:00",
+    "venue": "Tandem",
+    "address": "Tandem, 200 N Greensboro St.",
+    "city": "Carrboro",
+    "lat": 35.9116,
+    "lng": -79.0752,
+    "tags": [
+      "Music"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-24-trivia-night",
+    "title": "Trivia Night",
+    "start": "2026-12-24T12:00:00-05:00",
+    "venue": "Lanza's Cafe",
+    "address": "Lanza's Cafe, 601 W Main St.",
+    "city": "Carrboro",
+    "lat": 35.9113,
+    "lng": -79.0794,
+    "tags": [
+      "Games",
+      "Trivia"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-24-karaoke-night-w-empress",
+    "title": "Karaoke Night w/Empress",
+    "start": "2026-12-24T12:00:00-05:00",
+    "venue": "Speakeasy",
+    "address": "Speakeasy, 100 E Main St.",
+    "city": "Carrboro",
+    "lat": 35.9102,
+    "lng": -79.0735,
+    "tags": [
+      "Music",
+      "Karaoke"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-26-carrboro-farmers-market",
+    "title": "Carrboro Farmers' Market",
+    "start": "2026-12-26T09:00:00-05:00",
+    "venue": "Carrboro Town Commons",
+    "address": "Carrboro Town Commons, 301 W Main St.",
+    "city": "Carrboro",
+    "lat": 35.9106,
+    "lng": -79.0752,
+    "tags": [
+      "Market",
+      "Food"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "family": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending."
+  },
+  {
+    "id": "carrborean-26-the-merch-holiday-dance-party-brian-burns",
+    "title": "The Merch Holiday Dance Party; Brian Burns",
+    "start": "2026-12-26T12:00:00-05:00",
+    "venue": "Cat's Cradle Back Room",
+    "address": "Cat's Cradle Back Room, 300 E Main St.",
+    "city": "Carrboro",
+    "lat": 35.9104,
+    "lng": -79.0718,
+    "tags": [
+      "Music",
+      "Holiday"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-26-noche-latina",
+    "title": "Noche Latina",
+    "start": "2026-12-26T12:00:00-05:00",
+    "venue": "Speakeasy",
+    "address": "Speakeasy, 100 E Main St.",
+    "city": "Carrboro",
+    "lat": 35.9102,
+    "lng": -79.0735,
+    "tags": [
+      "Music",
+      "Latin"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-27-jones-bell",
+    "title": "Jones Bell",
+    "start": "2026-12-27T12:00:00-05:00",
+    "venue": "Speakeasy",
+    "address": "Speakeasy, 100 E Main St.",
+    "city": "Carrboro",
+    "lat": 35.9102,
+    "lng": -79.0735,
+    "tags": [
+      "Music"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-27-karaoke-night-w-empress",
+    "title": "Karaoke Night w/Empress",
+    "start": "2026-12-27T12:00:00-05:00",
+    "venue": "Speakeasy",
+    "address": "Speakeasy, 100 E Main St.",
+    "city": "Carrboro",
+    "lat": 35.9102,
+    "lng": -79.0735,
+    "tags": [
+      "Music",
+      "Karaoke"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-28-board-game-night",
+    "title": "Board Game Night",
+    "start": "2026-12-28T12:00:00-05:00",
+    "venue": "Lanza's Cafe",
+    "address": "Lanza's Cafe, 601 W Main St.",
+    "city": "Carrboro",
+    "lat": 35.9113,
+    "lng": -79.0794,
+    "tags": [
+      "Games"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-28-open-mic",
+    "title": "Open Mic",
+    "start": "2026-12-28T12:00:00-05:00",
+    "venue": "Steel String Brewery",
+    "address": "Steel String Brewery, 106A S Greensboro St.",
+    "city": "Carrboro",
+    "lat": 35.9101,
+    "lng": -79.0753,
+    "tags": [
+      "Music"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-28-monday-night-trivia",
+    "title": "Monday Night Trivia",
+    "start": "2026-12-28T12:00:00-05:00",
+    "venue": "Dingo Dog Brewing Company",
+    "address": "Dingo Dog Brewing Company, 410 N Greensboro St.",
+    "city": "Carrboro",
+    "lat": 35.9165,
+    "lng": -79.0742,
+    "tags": [
+      "Games",
+      "Trivia"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-28-open-mic-at-speakeasy",
+    "title": "Open Mic at Speakeasy",
+    "start": "2026-12-28T12:00:00-05:00",
+    "venue": "Speakeasy",
+    "address": "Speakeasy, 100 E Main St.",
+    "city": "Carrboro",
+    "lat": 35.9102,
+    "lng": -79.0735,
+    "tags": [
+      "Music"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
+  },
+  {
+    "id": "carrborean-29-archetypal-tarot-consultations-with-giampiero",
+    "title": "Archetypal Tarot Consultations with Giampiero",
+    "start": "2026-12-29T12:00:00-05:00",
+    "venue": "Lanza's Cafe",
+    "address": "Lanza's Cafe, 601 W Main St.",
+    "city": "Carrboro",
+    "lat": 35.9113,
+    "lng": -79.0794,
+    "tags": [
+      "Wellness"
+    ],
+    "languages": [
+      "en"
+    ],
+    "url": "https://www.thecarrborean.com/welcome-to-the-carrborean/",
+    "sourceLabel": "The Carrborean",
+    "timeTbd": true,
+    "_todo": "TEST ONLY: from Gabriel's screenshot of The Carrborean calendar (Dec 19, 2026). Permission pending. Time unreadable in screenshot."
   }
 ]

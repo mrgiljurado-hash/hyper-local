@@ -137,6 +137,8 @@ export async function podcasts() {
 
 export const EVENT_HORIZON_DAYS = 30;
 
+const localDay = (iso) => { const d = new Date(iso); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+
 export async function events(loc) {
   const curated = (await local('events')).flatMap((e) => {
     if (e.recurrence) {
@@ -154,7 +156,16 @@ export async function events(loc) {
 
   const now = Date.now();
   const horizon = now + EVENT_HORIZON_DAYS * 864e5;
-  return withMiles([...curated, ...live], loc)
+  // The same event can come from two sources (e.g. The Carrborean and the town
+  // calendar). Keep the first one: same name on the same day.
+  const seen = new Set();
+  const unique = [...curated, ...live].filter((e) => {
+    const k = `${String(e.title || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()}|${localDay(e.start)}`;
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+  return withMiles(unique, loc)
     .filter((e) => {
       const ts = Date.parse(e.start);
       return ts >= now - 2 * 3600e3 && ts <= horizon && (e.miles == null || e.miles <= RADIUS_MI + 5);
