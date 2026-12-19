@@ -42,7 +42,7 @@ export async function home(ctx) {
     ${pods.length ? html`
       <section class="section" aria-labelledby="h-pods">
         ${sectionHead('podcast', 'mic', t('podcasts'), 'h-pods', '#/podcasts', t('allPodcasts'))}
-        <div class="hscroll">${byLanguage(pods, lang).map(podcastTile)}</div>
+        <div class="hscroll">${byLanguage(pods, lang).sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))).slice(0, 6).map(podcastTile)}</div>
       </section>` : ''}
 
     <section class="section" aria-labelledby="h-up">

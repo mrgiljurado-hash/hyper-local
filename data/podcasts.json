@@ -1,6 +1,7 @@
 [
   {
     "id": "taol-podcast",
+    "featured": true,
     "name": "TAOL Podcast",
     "host": "TAOL Project",
     "topic": { "en": "Money & mindset", "es": "Dinero y mentalidad" },
@@ -15,6 +16,7 @@
   },
   {
     "id": "taol-podcast-latam",
+    "featured": true,
     "name": "TAOL Podcast (Latinoamérica)",
     "host": "TAOL Project",
     "topic": { "en": "Money & mindset", "es": "Dinero y mentalidad" },
@@ -27,6 +29,7 @@
   },
   {
     "id": "brain-wealth",
+    "featured": true,
     "name": "Brain Wealth",
     "host": "WCOM 103.5",
     "topic": { "en": "Economy & behavior", "es": "Economía y comportamiento" },

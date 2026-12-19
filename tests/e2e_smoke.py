@@ -76,21 +76,23 @@ def main():
             page.goto(base + "#/listen")
             expect(page.locator("h1")).to_have_text("Radio")
             expect(page.locator("#h-st")).to_be_visible()
+            expect(page.locator(".more-btn")).to_have_count(0)  # 4 stations: nothing more to load
             expect(page.locator("#view .note").first).to_be_visible()  # directory offline note
             assert page.locator("[data-action=play]").count() >= 2, "stations with https streams have play buttons"
             expect(page.locator("a.round[target=_blank]")).to_have_count(2)  # http-only stations link to their website
             shot("radio")
 
-            # Podcasts directory: every show with a description, then a show page
+            # Podcasts: a grid of show covers, then a show page with its episodes
             page.goto(base + "#/podcasts")
-            cards = page.locator(".pod-card")
+            cards = page.locator(".pod-grid-item")
             expect(cards).to_have_count(3)
+            expect(page.locator(".more-btn")).to_have_count(0)  # only 3 shows: nothing more to load
             for i in range(3):
-                assert cards.nth(i).locator(".desc").inner_text().strip(), "each show has a description"
-            page.locator("[data-group=podcasts][data-value=es]").click()
-            expect(page.locator(".pod-card")).to_have_count(2)  # Latinoamérica + bilingual Brain Wealth
+                assert cards.nth(i).locator(".desc").inner_text().strip(), "each show has a short description"
             shot("podcasts")
-            page.locator(".pod-card").first.click()
+            page.locator("[data-group=podcasts][data-value=es]").click()
+            expect(page.locator(".pod-grid-item")).to_have_count(2)  # Latinoamérica + bilingual Brain Wealth
+            page.locator(".pod-grid-item").first.click()
             expect(page.locator(".pod-head h1")).to_be_visible()
             expect(page.locator(".back-link")).to_be_visible()
             expect(page.locator(".tabs a[aria-current=page]")).to_have_attribute("href", "#/podcasts")
@@ -127,6 +129,40 @@ def main():
             page.locator(f"[data-action=lang][data-lang={other}]").click()
             expect(page.locator("h1")).to_have_text("Qué hay cerca de ti" if other == "es" else "What's on near you")
             ctx.close()
+        # "Load more" with longer lists: 12 nearby stations and 9 podcasts (stubbed)
+        ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
+        ctx.add_init_script("try { localStorage.setItem('hl.lang', 'en') } catch (e) {}")
+        ctx.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
+        rb = [{"name": f"Test FM {i}", "url_resolved": f"https://example.org/{i}.mp3", "stationuuid": f"u{i}",
+               "state": "North Carolina", "language": "english", "tags": "community", "favicon": ""} for i in range(12)]
+        ctx.route("**/stations/search**", lambda route: route.fulfill(json=rb))
+        pods = [{"id": f"p{i}", "name": f"Show {i}", "host": "Host", "topic": {"en": "Local", "es": "Local"},
+                 "description": {"en": "A local show.", "es": "Un show local."}, "languages": ["en"],
+                 "featured": i in (7, 8), "episodes": [], "hasFeed": False} for i in range(9)]
+        ctx.route("**/api/podcasts", lambda route: route.fulfill(json={"podcasts": pods}))
+        page = ctx.new_page()
+        page.on("pageerror", lambda e: errors.append(f"[more] pageerror: {e}"))
+        page.goto(base + "#/radio")
+        expect(page.locator(".station")).to_have_count(6)
+        expect(page.locator(".more-btn")).to_have_text("Load more (10)")
+        if args.shots:
+            page.screenshot(path=os.path.join(args.shots, "more-radio.png"), full_page=True)
+        page.locator(".more-btn").click()
+        expect(page.locator(".station")).to_have_count(16)
+        expect(page.locator(".more-btn")).to_have_count(0)
+        page.goto(base + "#/podcasts")
+        expect(page.locator(".pod-grid-item")).to_have_count(6)
+        expect(page.locator(".pod-grid-item .title").first).to_have_text("Show 7")  # featured first
+        expect(page.locator(".more-btn")).to_have_text("Load more (3)")
+        if args.shots:
+            page.screenshot(path=os.path.join(args.shots, "more-podcasts.png"), full_page=True)
+        page.locator(".more-btn").click()
+        expect(page.locator(".pod-grid-item")).to_have_count(9)
+        page.goto(base + "#/")
+        page.goto(base + "#/podcasts")
+        expect(page.locator(".pod-grid-item")).to_have_count(6)  # short again on the next visit
+        ctx.close()
+
         browser.close()
     httpd.shutdown()
 

@@ -110,7 +110,7 @@ export function stationCard(st) {
   const key = registerStation(st);
   const sub = [st.frequency, st.city].filter(Boolean).join(' · ');
   return html`
-    <div class="card">
+    <div class="card station">
       <span class="tile">${st.favicon ? html`<img src="${safeUrl(st.favicon)}" alt="" loading="lazy">` : icon('radio', 24)}</span>
       <span class="grow">
         <span class="title">${st.name}</span>
@@ -191,6 +191,24 @@ export function podcastCard(pod) {
         <span class="tags">${langBadges(pod.languages)}${count ? html`<span class="tag teal">${t('episodesCount', { n: count })}</span>` : ''}</span>
       </span>
     </a>`;
+}
+
+// Cover-first tile for the Podcasts grid: tap to open the show's episodes.
+export function podcastGridItem(pod) {
+  return html`
+    <a class="pod-grid-item" href="${podHref(pod)}" aria-label="${pod.name}${pick(pod.topic) ? `, ${pick(pod.topic)}` : ''}">
+      <span class="cover square">${pod.image ? html`<img src="${safeUrl(pod.image)}" alt="" loading="lazy">` : icon('mic', 40)}</span>
+      <span class="title">${pod.name}</span>
+      <span class="meta">${pick(pod.topic) || pod.host || ''}</span>
+      ${podDescription(pod) ? html`<span class="desc">${podDescription(pod)}</span>` : ''}
+      <span class="tags">${langBadges(pod.languages)}</span>
+    </a>`;
+}
+
+// "Load more" reveals the rest of a list that starts with the first few items.
+export function loadMore(group, remaining) {
+  if (remaining <= 0) return '';
+  return html`<button type="button" class="more-btn" data-action="more" data-group="${group}">${t('loadMore', { n: remaining })}</button>`;
 }
 
 // Compact square tile for the home screen's podcast row.

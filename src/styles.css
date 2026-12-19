@@ -165,3 +165,18 @@ h2 { font-family: var(--display); font-size: 19px; font-weight: 600; margin: 0; 
 .tabs a[aria-current="page"] { color: var(--accent); font-weight: 600; }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Podcasts grid: covers first, 2 per row */
+.pod-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pod-grid-item { display: flex; flex-direction: column; gap: 4px; padding: 8px 8px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); text-decoration: none; min-height: 44px; }
+.pod-grid-item:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.pod-grid-item .cover.square { width: 100%; aspect-ratio: 1 / 1; height: auto; margin-bottom: 4px; }
+.pod-grid-item .title { font-weight: 700; font-size: 15px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pod-grid-item .meta { font-size: 13px; color: var(--muted); }
+.pod-grid-item .desc { font-size: 13px; line-height: 1.35; -webkit-line-clamp: 2; }
+.pod-grid-item .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+
+/* "Load more" under a short list */
+.more-btn { display: block; width: 100%; min-height: 48px; margin-top: 12px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.more-btn:hover { border-color: var(--ink); }
+.more-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

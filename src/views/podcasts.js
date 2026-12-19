@@ -1,7 +1,9 @@
 import { html, icon, safeUrl } from '../ui.js';
 import { t, getLang } from '../i18n.js';
 import { podcasts as loadPodcasts, byLanguage } from '../data.js';
-import { pageHead, topbar, podcastCard, podcastHeader, episodeRow, spotifyEmbed, sectionHead, chips, empty, registry } from '../components.js';
+import { pageHead, topbar, podcastGridItem, podcastHeader, episodeRow, spotifyEmbed, sectionHead, chips, empty, loadMore, registry } from '../components.js';
+
+const FIRST_PAGE = 6;
 
 const FILTERS = {
   all: () => true,
@@ -9,11 +11,17 @@ const FILTERS = {
   es: (p) => (p.languages || []).includes('es'),
 };
 
-// The directory: every local show with a short description. Tap one to open it.
+// Featured shows first ("featured": true in data/podcasts.json), then the rest.
+const byFeatured = (list) => [...list].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+
+// The directory: a grid of show covers. 6 at first, "Load more" shows every
+// local show. Tapping a cover opens that show's page with all its episodes.
 export async function podcasts(ctx) {
-  const all = byLanguage(await loadPodcasts().catch(() => []), getLang());
+  const all = byFeatured(byLanguage(await loadPodcasts().catch(() => []), getLang()));
   const active = ctx.filters.podcasts in FILTERS ? ctx.filters.podcasts : 'all';
-  const shown = all.filter(FILTERS[active]);
+  const matching = all.filter(FILTERS[active]);
+  const expanded = Boolean(ctx.expanded.podcasts);
+  const shown = expanded ? matching : matching.slice(0, FIRST_PAGE);
   registry.clear();
   return html`
     ${pageHead(t('podcasts'), t('podcastsLede'), ctx)}
@@ -22,7 +30,9 @@ export async function podcasts(ctx) {
       { id: 'en', label: t('english') },
       { id: 'es', label: t('spanish') },
     ], active)}
-    <div class="stack">${shown.length ? shown.map(podcastCard) : empty(t('noResults'))}</div>`;
+    ${sectionHead('podcast', 'mic', expanded ? t('allLocalPodcasts') : t('featuredPodcasts'), 'h-pods')}
+    ${shown.length ? html`<div class="pod-grid">${shown.map(podcastGridItem)}</div>` : empty(t('noResults'))}
+    ${expanded ? '' : loadMore('podcasts', matching.length - shown.length)}`;
 }
 
 // One show: cover, description, and its episodes to play.

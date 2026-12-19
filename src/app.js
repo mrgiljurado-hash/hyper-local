@@ -24,7 +24,7 @@ const TABS = [
   { route: 'deals', icon: 'tag', label: 'deals' },
 ];
 
-const ctx = { loc: getLocation(), filters: { events: 'all', deals: 'all', podcasts: 'all' }, notice: null, query: new URLSearchParams() };
+const ctx = { loc: getLocation(), filters: { events: 'all', deals: 'all', podcasts: 'all' }, notice: null, query: new URLSearchParams(), expanded: {} };
 const viewEl = document.getElementById('view');
 const tabsEl = document.getElementById('tabs');
 const playerEl = document.getElementById('player');
@@ -100,6 +100,9 @@ document.addEventListener('click', async (e) => {
   } else if (action === 'filter') {
     ctx.filters[el.dataset.group] = el.dataset.value;
     render({ quiet: true });
+  } else if (action === 'more') {
+    ctx.expanded[el.dataset.group] = true;
+    render({ quiet: true });
   } else if (action === 'play') {
     const entry = registry.get(el.dataset.key);
     if (entry?.play) play(entry.play);
@@ -135,6 +138,7 @@ document.addEventListener('click', async (e) => {
 onPlayerChange((state) => { renderPlayer(state); syncPlayButtons(state); });
 
 window.addEventListener('hashchange', () => {
+  ctx.expanded = {}; // lists start short again on each visit
   render();
   window.scrollTo(0, 0);
   viewEl.focus({ preventScroll: true });

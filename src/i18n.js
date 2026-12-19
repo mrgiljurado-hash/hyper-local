@@ -37,6 +37,8 @@ const STRINGS = {
     live: 'Live', onDemand: 'On demand', listenOnSpotify: 'Listen on Spotify',
     podcastNotFound: "We couldn't find that podcast.", openSaved: 'Saved items',
     episodesUnavailable: "Episodes couldn't load right now. Please try again in a moment.",
+    loadMore: 'Load more ({n})', featuredStations: 'Featured stations', allLocalStations: 'All stations',
+    featuredPodcasts: 'Featured podcasts', allLocalPodcasts: 'All local podcasts',
     miAway: '{d} mi', error: 'Something went wrong loading this page.', retry: 'Try again',
   },
   es: {
@@ -74,6 +76,8 @@ const STRINGS = {
     live: 'En vivo', onDemand: 'A la carta', listenOnSpotify: 'Escuchar en Spotify',
     podcastNotFound: 'No encontramos ese podcast.', openSaved: 'Guardados',
     episodesUnavailable: 'Los episodios no cargaron en este momento. Inténtalo de nuevo en un rato.',
+    loadMore: 'Cargar más ({n})', featuredStations: 'Estaciones destacadas', allLocalStations: 'Todas las estaciones',
+    featuredPodcasts: 'Podcasts destacados', allLocalPodcasts: 'Todos los podcasts locales',
     miAway: '{d} mi', error: 'Algo salió mal al cargar esta página.', retry: 'Intentar de nuevo',
   },
 };

@@ -1,9 +1,12 @@
 import { html } from '../ui.js';
 import { t, getLang } from '../i18n.js';
 import { featuredStations, nearbyStations, byLanguage } from '../data.js';
-import { pageHead, stationCard, sectionHead, registry } from '../components.js';
+import { pageHead, stationCard, sectionHead, loadMore, registry } from '../components.js';
 
-// Radio = live stations only. Podcasts have their own screen.
+export const FIRST_PAGE = 6;
+
+// Radio = live stations only. Featured stations first (from data/stations.json),
+// then other stations nearby. Shows 6, and "Load more" reveals the full list.
 export async function radio(ctx) {
   const lang = getLang();
   const featured = await featuredStations().catch(() => []);
@@ -17,17 +20,17 @@ export async function radio(ctx) {
     nearbyFailed = true;
   }
 
+  const all = [...byLanguage(featured, lang), ...byLanguage(nearby, lang).slice(0, 40)];
+  const expanded = Boolean(ctx.expanded.radio);
+  const shown = expanded ? all : all.slice(0, FIRST_PAGE);
+
   registry.clear();
   return html`
     ${pageHead(t('radio'), t('radioLede'), ctx)}
     <section class="section" aria-labelledby="h-st">
-      ${sectionHead('radio', 'radio', t('localStations'), 'h-st')}
-      ${byLanguage(featured, lang).map(stationCard)}
+      ${sectionHead('radio', 'radio', expanded ? t('allLocalStations') : t('featuredStations'), 'h-st')}
+      ${shown.map(stationCard)}
+      ${expanded ? '' : loadMore('radio', all.length - shown.length)}
       ${nearbyFailed ? html`<p class="note">${t('stationsOffline')}</p>` : ''}
-    </section>
-    ${nearby.length ? html`
-      <section class="section" aria-labelledby="h-more">
-        ${sectionHead('radio', 'radio', t('moreStations'), 'h-more')}
-        ${byLanguage(nearby, lang).slice(0, 20).map(stationCard)}
-      </section>` : ''}`;
+    </section>`;
 }

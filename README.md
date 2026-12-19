@@ -11,8 +11,8 @@ installed to the home screen. There is no build step and no dependencies to inst
 | Screen | What it does |
 | --- | --- |
 | Home | Clearly labeled sections: Live radio, Podcasts, Upcoming events, Deals |
-| Radio | Live community stations (play in the app), more stations nearby (Radio Browser) |
-| Podcasts | Directory of local shows with a short description and language; tap a show to see and play its episodes |
+| Radio | 6 stations first (featured ones on top), then **Load more** shows the full list |
+| Podcasts | Grid of show covers: 6 featured first, **Load more** shows every local show; tap a cover to see and play its episodes |
 | Events | Next month; filters: Free, Family-friendly, In Spanish. Repeating events ("2nd Friday", "every Monday") fill in their own dates |
 | Deals | Filters: Students, Ends today, Food, In Spanish |
 | Saved | Everything the user hearted (heart button at the top of every screen) |
@@ -45,7 +45,7 @@ All curated content is in `data/`. Edit the JSON and push; the site updates in a
 | File | Holds | Notes |
 | --- | --- | --- |
 | `data/stations.json` | Featured stations | Put the official **https** stream in `streamUrl`. If empty, the app looks the station up in Radio Browser and only accepts a North Carolina match |
-| `data/podcasts.json` | Local podcasts | `description` and `topic` in both languages (`{"en": "…", "es": "…"}`), `feedUrl` (RSS) for the built-in player, or `spotifyShowId` for Spotify's player |
+| `data/podcasts.json` | Local podcasts | `"featured": true` puts a show in the first 6; `description` and `topic` in both languages (`{"en": "…", "es": "…"}`), `feedUrl` (RSS) for the built-in player, or `spotifyShowId` for Spotify's player |
 | `data/events.json` | Curated events | One-time: `"start": "2027-01-15T19:00:00-05:00"`. Repeating: `"recurrence": {"freq": "monthly", "nth": 2, "weekday": 5, "time": "18:00"}` (weekday 0 = Sunday). Credit the source with `sourceLabel` |
 | `data/deals.json` | Deals | `students: true` puts a deal under the Students filter; use `endsAt` for real deals |
 
