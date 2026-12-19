@@ -259,7 +259,7 @@ export function eventCard(ev) {
     <span class="grow">
       ${ev.promoted ? html`<span class="badge accent" style="align-self:flex-start">${t('promoted')}</span>` : ''}
       <span class="title">${ev.title} ${sampleBadge(ev)}</span>
-      <span class="meta">${timeText(ev.start)} · ${where}${ev.miles != null ? ` · ${milesText(ev.miles)}` : ''}</span>
+      <span class="meta">${ev.allDay ? t('allDay') : timeText(ev.start)} · ${where}${ev.miles != null ? ` · ${milesText(ev.miles)}` : ''}</span>
       <span class="tags">
         ${(ev.tags || []).slice(0, 3).map((x) => html`<span class="tag">${x}</span>`)}
         ${ev.source === 'ticketmaster' ? html`<span class="tag">${t('via')} Ticketmaster</span>` : ''}

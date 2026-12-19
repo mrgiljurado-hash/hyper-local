@@ -73,3 +73,42 @@ test('loadPodcasts hides feed URLs and survives a failing feed', async () => {
   assert.equal(out[0].episodeCount, 2);
   assert.equal(out[0].feedDescription, 'Historias de emprendedores latinos en el Triángulo.');
 });
+
+import { parseICS, normalizeCalendar, venueName, parseDate } from '../api/_lib/ics.js';
+import { loadCalendars } from '../api/events.js';
+
+test('reads an iCalendar feed: folded lines, escapes, time zones', () => {
+  const raw = parseICS(fixture('town.ics'));
+  assert.equal(raw.length, 5);
+  assert.equal(raw[0].location, 'Drakeford Library Complex, 203 S. Greensboro St., Carrboro, NC 27510');
+  assert.equal(raw[0].start.iso, '2026-12-27T21:00:00.000Z', '4 pm Eastern in winter');
+  assert.equal(parseDate('TZID=America/New_York', '20270701T200000').iso, '2027-07-02T00:00:00.000Z', 'summer time');
+  assert.equal(raw[3].start.allDay, true);
+  assert.equal(venueName('The Flying Pierogi Delicatessen - 101 Two Hills Dr #140 Carrboro NC 27510'), 'The Flying Pierogi Delicatessen');
+  assert.equal(venueName('Drakeford Library Complex, 203 S. Greensboro St.'), 'Drakeford Library Complex');
+});
+
+test('turns calendar events into app events within the next 30 days', async () => {
+  const cal = { id: 'carrboro-town', label: 'Town of Carrboro', city: 'Carrboro', lat: 35.91, lng: -79.07,
+    tags: ['Community'], detailUrl: 'https://townofcarrboro.org/Calendar.aspx?EID={uid}', pageUrl: 'https://townofcarrboro.org/calendar.aspx?CID=46' };
+  const now = Date.parse('2026-12-19T17:00:00Z');
+  const out = normalizeCalendar(parseICS(fixture('town.ics')), cal, { now, days: 30 });
+  assert.deepEqual(out.map((e) => e.title), [
+    'Kwanzaa Celebration',
+    'Cameron Price is Right Trivia @ The Flying Pierogi Delicatessen',
+    'Noche de Año Nuevo en español',
+  ], 'far-away and cancelled events are left out');
+  const [kwanzaa, trivia, nye] = out;
+  assert.equal(kwanzaa.url, 'https://townofcarrboro.org/Calendar.aspx?EID=9592');
+  assert.equal(kwanzaa.venue, 'Drakeford Library Complex');
+  assert.equal(kwanzaa.free, true);
+  assert.equal(kwanzaa.family, true);
+  assert.equal(kwanzaa.sourceLabel, 'Town of Carrboro');
+  assert.equal(trivia.venue, 'The Flying Pierogi Delicatessen');
+  assert.equal(trivia.free, false);
+  assert.deepEqual(nye.languages, ['en', 'es']);
+
+  const failing = await loadCalendars([cal, { ...cal, id: 'broken' }],
+    async (url) => { if (url) throw new Error('down'); return ''; }, now);
+  assert.deepEqual(failing, [], 'a broken feed returns nothing instead of crashing');
+});

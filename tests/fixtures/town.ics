@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:iCalendar-Ruby
+BEGIN:VTIMEZONE
+TZID:America/New_York
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:9592
+DTSTART;TZID=America/New_York:20261227T160000
+DTEND;TZID=America/New_York:20261227T190000
+SUMMARY:Kwanzaa Celebration
+LOCATION:Drakeford Library Complex\, 203 S. Greensboro St.\, Carrboro\, NC 2
+ 7510
+DESCRIPTION:Free and open to all ages. Music\, food and community.
+URL:/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=46
+END:VEVENT
+BEGIN:VEVENT
+UID:9300
+DTSTART;TZID=America/New_York:20270101T200000
+SUMMARY:Cameron Price is Right Trivia @ The Flying Pierogi Delicatessen
+LOCATION:The Flying Pierogi Delicatessen - 101 Two Hills Dr #140 Carrboro NC 27510
+DESCRIPTION:Join us for trivia every other Friday.
+END:VEVENT
+BEGIN:VEVENT
+UID:9301
+DTSTART;TZID=America/New_York:20270701T200000
+SUMMARY:Summer event far away
+END:VEVENT
+BEGIN:VEVENT
+UID:9302
+DTSTART;VALUE=DATE:20261231
+SUMMARY:Noche de Año Nuevo en español
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:9303
+DTSTART:20261228T170000Z
+SUMMARY:Cancelled thing
+STATUS:CANCELLED
+END:VEVENT
+END:VCALENDAR

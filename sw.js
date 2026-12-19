@@ -1,6 +1,6 @@
 // Service worker: makes the app installable and opens instantly on repeat
 // visits. Bump VERSION whenever you change files in the app shell.
-const VERSION = 'hl-v6';
+const VERSION = 'hl-v7';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'src/styles.css', 'src/app.js', 'src/ui.js', 'src/i18n.js', 'src/geo.js', 'src/store.js', 'src/player.js',

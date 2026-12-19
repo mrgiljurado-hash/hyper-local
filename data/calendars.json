@@ -1,0 +1,15 @@
+[
+  {
+    "id": "carrboro-town",
+    "label": "Town of Carrboro",
+    "url": "https://townofcarrboro.org/common/modules/iCalendar/iCalendar.aspx?catID=46&feed=calendar",
+    "pageUrl": "https://townofcarrboro.org/calendar.aspx?CID=46",
+    "detailUrl": "https://townofcarrboro.org/Calendar.aspx?EID={uid}",
+    "city": "Carrboro",
+    "lat": 35.9101,
+    "lng": -79.0753,
+    "tags": ["Community"],
+    "languages": ["en"],
+    "_note": "Public subscription feed of the Town of Carrboro's Community Events Calendar. Add more public .ics calendars here in the same shape."
+  }
+]
