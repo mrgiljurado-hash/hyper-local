@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { fetchJSON, fetchText } from './_lib/http.js';
 import { zonedToUtc } from './_lib/ics.js';
 import {
-  legistarUrl, normalizeMeetings, parseRssItems, parseCarrboroRecap, highlightsUrl, parseChapelHillHighlights,
+  legistarUrl, normalizeMeetings, parseRssItems, parseCarrboroRecap, highlightsUrl, parseChapelHillHighlights, newsPageLinks, aidOf,
 } from './_lib/townhall.js';
 
 const TOWNS = JSON.parse(readFileSync(new URL('../data/townhall.json', import.meta.url), 'utf8'));
@@ -20,17 +20,34 @@ async function meetingsFor(town, now, get) {
 }
 
 async function carrboroRecaps(town, getText) {
-  const items = parseRssItems(await getText(town.recaps.feed, { timeout: 8000 }))
-    .filter((it) => it.title.toLowerCase().includes(town.recaps.titleMatch.toLowerCase()) && /^https:\/\//.test(it.link))
-    .slice(0, 3);
+  const base = town.recaps.newsPage;
+  const match = town.recaps.titleMatch;
+  const found = new Map(); // AID -> candidate (AIDs grow over time: higher = newer)
+  try {
+    for (const it of parseRssItems(await getText(town.recaps.feed, { timeout: 8000 }))) {
+      if (!it.title.toLowerCase().includes(match.toLowerCase())) continue;
+      const link = new URL(it.link, base).href.replace(/^http:/, 'https:');
+      const aid = aidOf(link);
+      if (aid) found.set(aid, { aid, link, title: it.title, date: it.date });
+    }
+  } catch { /* feed is optional */ }
+  try {
+    for (const c of newsPageLinks(await getText(base, { timeout: 8000 }), base, match)) {
+      if (!found.has(c.aid)) found.set(c.aid, c);
+    }
+  } catch { /* news page is optional */ }
+
+  const newest = [...found.values()].sort((a, b) => b.aid - a.aid).slice(0, 3);
   const out = [];
-  for (const it of items) {
+  for (const c of newest) {
     try {
-      const recap = parseCarrboroRecap(await getText(it.link, { timeout: 8000 }), it.link);
-      if (recap && (recap.items.length || recap.intro)) out.push({ ...recap, title: it.title, published: it.date });
+      const recap = parseCarrboroRecap(await getText(c.link, { timeout: 8000 }), c.link);
+      if (!recap || !(recap.items.length || recap.intro)) continue;
+      const rssDate = c.date && !Number.isNaN(Date.parse(c.date)) ? new Date(c.date).toISOString().slice(0, 10) : '';
+      out.push({ ...recap, title: c.title, posted: recap.posted || rssDate });
     } catch { /* skip this one */ }
   }
-  return out;
+  return out.sort((a, b) => (b.posted || '').localeCompare(a.posted || ''));
 }
 
 async function chapelHillRecaps(town, meetings, now, getText) {
@@ -44,7 +61,7 @@ async function chapelHillRecaps(town, meetings, now, getText) {
     const url = highlightsUrl(town.recaps.urlPattern, date);
     try {
       const recap = parseChapelHillHighlights(await getText(url, { timeout: 8000 }), url);
-      if (recap && recap.items.length) out.push({ ...recap, meetingDate: date });
+      if (recap && recap.items.length) out.push({ ...recap, meetingDate: date, posted: recap.posted || date });
     } catch { /* not posted (yet) */ }
   }
   return out;
@@ -54,7 +71,8 @@ export async function loadTownHall({ towns = TOWNS, now = Date.now(), getJSON = 
   return Promise.all(towns.map(async (town) => {
     let meetings = [];
     let recaps = [];
-    try { meetings = await meetingsFor(town, now, getJSON); } catch (err) { console.warn(`Meetings failed for ${town.id}: ${err.message}`); }
+    let meetingsOk = true;
+    try { meetings = await meetingsFor(town, now, getJSON); } catch (err) { meetingsOk = false; console.warn(`Meetings failed for ${town.id}: ${err.message}`); }
     try {
       if (town.recaps?.type === 'carrboro-newsflash') recaps = await carrboroRecaps(town, getText);
       if (town.recaps?.type === 'chapelhill-highlights') recaps = await chapelHillRecaps(town, meetings, now, getText);
@@ -62,7 +80,7 @@ export async function loadTownHall({ towns = TOWNS, now = Date.now(), getJSON = 
     const upcoming = meetings.filter((m) => Date.parse(m.start) >= now - 3 * 3600e3).sort((a, b) => a.start.localeCompare(b.start));
     const past = meetings.filter((m) => Date.parse(m.start) < now - 3 * 3600e3).sort((a, b) => b.start.localeCompare(a.start));
     const { recaps: _cfg, legistar: _l, legistarBody: _b, ...info } = town;
-    return { ...info, upcoming, past: past.slice(0, 8), recaps: recaps.map((r) => ({ ...r, source: 'official', sourceLabel: town.sourceLabel })) };
+    return { ...info, meetingsOk, upcoming, past: past.slice(0, 8), recaps: recaps.map((r) => ({ ...r, source: 'official', sourceLabel: town.sourceLabel })) };
   }));
 }
 

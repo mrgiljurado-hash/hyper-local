@@ -23,9 +23,10 @@ test('meetings: only the council, no test entries, Eastern time, https links', (
 
 test('Carrboro: finds the Town Council Update and keeps the official recap only', () => {
   const items = parseRssItems(fx('carrboro-news.xml'));
-  assert.equal(items[1].title, 'Town Council Update');
-  const recap = parseCarrboroRecap(fx('carrboro-update.html'), items[1].link);
+  assert.equal(items[2].title, 'Town Council Update');
+  const recap = parseCarrboroRecap(fx('carrboro-update.html'), 'https://www.carrboronc.gov/CivicAlerts.aspx?AID=3299');
   assert.equal(recap.meetingWhen, 'Tuesday, Dec. 9');
+  assert.equal(recap.posted, '2026-12-10');
   assert.deepEqual(recap.items.map((i) => i.text), [
     'Heard proclamations for Human Rights Day. See https://www.carrboronc.gov/2630/Proclamations-and-Resolutions',
     'Approved the 2027 legislative agenda & priorities',
@@ -46,6 +47,7 @@ test('Chapel Hill: highlights page for a meeting date', () => {
     'Housing and Community Development Needs Assessment',
   ]);
   assert.equal(r.items[1].text, 'Council opened the Public Hearing to receive comments on community needs. The hearing will continue in January.');
+  assert.equal(r.posted, '2026-12-10');
 });
 
 test('whole Town Hall load: works end to end, and survives a town being down', async () => {
@@ -56,16 +58,25 @@ test('whole Town Hall load: works end to end, and survives a town being down', a
     if (url.includes('/chapelhill/')) return [{ EventId: 9, EventBodyName: 'Town Council', EventDate: '2026-12-09T00:00:00', EventTime: '6:00 PM', EventLocation: 'Council Chamber' }];
     throw new Error('unexpected');
   };
+  const fetched = [];
   const getText = async (url) => {
+    fetched.push(url);
     if (url.includes('RSSFeed')) return fx('carrboro-news.xml');
+    if (url === 'https://www.carrboronc.gov/CivicAlerts.aspx') return fx('carrboro-newspage.html');
     if (url.includes('AID=3299')) return fx('carrboro-update.html');
+    if (url.includes('AID=3290')) return fx('carrboro-update.html').replace('December 10, 2026', 'December 3, 2026').replace('Dec. 9', 'Dec. 2');
+    if (url.includes('AID=3147')) return fx('carrboro-update.html').replace('December 10, 2026', 'January 8, 2026').replace('Dec. 9', 'Jan. 6');
     if (url.endsWith('Council-Meeting-Highlights-December-9-2026')) return fx('chapelhill-highlights.html');
     throw new Error('404');
   };
   const [c, ch] = await loadTownHall({ towns, now, getJSON, getText });
   assert.equal(c.upcoming[0].date, '2027-01-06');
   assert.deepEqual(c.past.map((m) => m.date), ['2026-12-16', '2026-12-09']);
-  assert.equal(c.recaps.length, 1);
+  // Newest first, even though the feed listed the January one first and the
+  // newest one (AID 3299) only appears on the news page.
+  assert.deepEqual(c.recaps.map((r) => r.posted), ['2026-12-10', '2026-12-03', '2026-01-08']);
+  assert.equal(c.recaps[0].meetingWhen, 'Tuesday, Dec. 9');
+  assert.equal(c.meetingsOk, true);
   assert.equal(c.recaps[0].source, 'official');
   assert.equal(c.recaps[0].sourceLabel, 'Town of Carrboro');
   assert.ok(!('legistar' in c) && !('recaps' in towns[0] === false));
@@ -74,6 +85,16 @@ test('whole Town Hall load: works end to end, and survives a town being down', a
   const down = await loadTownHall({ towns, now, getJSON: async () => { throw new Error('down'); }, getText: async () => { throw new Error('down'); } });
   assert.equal(down.length, 2);
   assert.deepEqual(down[0].upcoming, []);
+  assert.equal(down[0].meetingsOk, false, 'a failure is reported, not shown as "no meetings"');
   assert.deepEqual(down[0].recaps, []);
   assert.equal(down[0].portal, 'https://carrboro.legistar.com/Calendar.aspx', 'links still there');
+});
+
+test('JSON requests ask for JSON (Legistar answers in XML otherwise)', async () => {
+  const { fetchJSON } = await import('../api/_lib/http.js');
+  const orig = globalThis.fetch;
+  let seen;
+  globalThis.fetch = async (url, opts) => { seen = opts.headers; return new Response('[1]', { status: 200 }); };
+  try { assert.deepEqual(await fetchJSON('https://example.org/x'), [1]); } finally { globalThis.fetch = orig; }
+  assert.equal(seen.Accept, 'application/json');
 });

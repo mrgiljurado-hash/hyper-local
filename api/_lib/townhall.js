@@ -103,6 +103,27 @@ export function parseRssItems(xml) {
   return items;
 }
 
+// "Town Council Update" links on the town's news page: [{ aid, link, title }]
+export function newsPageLinks(html, base, titleMatch) {
+  const out = [];
+  for (const m of String(html || '').matchAll(/<a\b[^>]*href="([^"]*CivicAlerts\.aspx\?AID=(\d+)[^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+    const title = decode(m[3].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+    if (!title.toLowerCase().includes(titleMatch.toLowerCase())) continue;
+    out.push({ aid: Number(m[2]), link: new URL(decode(m[1]), base).href.replace(/^http:/, 'https:'), title });
+  }
+  return out;
+}
+
+export const aidOf = (link) => Number(/AID=(\d+)/i.exec(String(link))?.[1] || 0);
+
+// "Carrboro Town News Posted on December 10, 2026" -> "2026-12-10"
+export function postedDate(html) {
+  const m = /Posted on ([A-Z][a-z]+ \d{1,2},? \d{4})/.exec(String(html || '').replace(/<[^>]+>/g, ' '));
+  if (!m) return '';
+  const d = new Date(`${m[1]} 12:00:00 UTC`);
+  return Number.isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10);
+}
+
 // From the full news page, keep only the official recap of the last meeting.
 export function parseCarrboroRecap(html, url) {
   const lines = htmlToLines(html);
@@ -122,6 +143,7 @@ export function parseCarrboroRecap(html, url) {
   const nextLine = lines.find((l) => /will meet next/i.test(l));
   const next = nextLine ? /will meet next (?:for [\w\s]+? )?at (.+?\d{4})/i.exec(nextLine)?.[1] || '' : '';
   return {
+    posted: postedDate(html),
     meetingWhen: when,
     intro: clip(intro, 400),
     items,
@@ -157,7 +179,9 @@ export function parseChapelHillHighlights(html, url) {
     else items.push({ title: '', text: clip(unbullet(l), 500) });
     if (items.length >= 20) break;
   }
-  return { intro: clip(intro, 400), items: items.filter((x) => x.title || x.text), url };
+  const pub = /Published on ([A-Z][a-z]+ \d{1,2},? \d{4})/.exec(lines.join(' '));
+  const posted = pub && !Number.isNaN(Date.parse(`${pub[1]} 12:00 UTC`)) ? new Date(`${pub[1]} 12:00 UTC`).toISOString().slice(0, 10) : '';
+  return { intro: clip(intro, 400), items: items.filter((x) => x.title || x.text), url, posted };
 }
 
 export { MONTHS };

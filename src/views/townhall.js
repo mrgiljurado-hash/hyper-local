@@ -11,6 +11,7 @@ const dateText = (iso, withTime) => new Date(iso).toLocaleString(locale(), {
   weekday: 'long', month: 'long', day: 'numeric', ...(withTime ? { hour: 'numeric', minute: '2-digit' } : {}),
 });
 const shortDate = (iso) => new Date(iso).toLocaleDateString(locale(), { weekday: 'short', month: 'short', day: 'numeric' });
+const fullDate = (ymd) => new Date(`${ymd}T12:00:00`).toLocaleDateString(locale(), { month: 'long', day: 'numeric', year: 'numeric' });
 
 function linkBtn(href, label, iconName) {
   if (!href) return '';
@@ -30,6 +31,7 @@ function recapCard(r, town) {
   return html`
     <article class="card col recap">
       <span class="official-label">${icon('check', 14)} ${t('officialRecapFrom', { source: r.sourceLabel || town.sourceLabel })}</span>
+      ${r.posted ? html`<span class="meta recap-date">${t('postedOn', { date: fullDate(r.posted) })}</span>` : ''}
       ${r.intro ? html`<p class="recap-intro">${r.intro}</p>` : ''}
       ${r.items.length ? html`<ul class="recap-list">
         ${r.items.map((it) => html`<li>${it.title ? html`<b>${it.title}</b>${it.text ? html`<br>` : ''}` : ''}${it.text}</li>`)}
@@ -46,6 +48,9 @@ export async function townhall(ctx) {
   const active = towns.find((x) => x.id === ctx.filters.town) || towns[0];
   const next = active.upcoming.find((m) => !m.cancelled);
   const latestPast = active.past[0];
+  const recap = active.recaps[0];
+  // The town's latest recap is older than its latest meeting: say so, and show that meeting's links.
+  const recapIsBehind = Boolean(recap && recap.posted && latestPast && recap.posted < latestPast.date);
 
   return html`
     ${pageHead(t('townHall'), t('townHallLede'), ctx)}
@@ -62,14 +67,19 @@ export async function townhall(ctx) {
           ${next.location ? html`<span class="meta">${next.location}</span>` : ''}
           ${meetingLinks(next, linkBtn(active.watch, t('watchLive'), 'play'))}
         </div>`
-        : html`<div class="card col meeting"><span class="meta">${live ? t('noUpcoming') : t('meetingsOffline')}</span>
+        : html`<div class="card col meeting"><span class="meta">${live && active.meetingsOk !== false ? t('noUpcoming') : t('meetingsOffline')}</span>
             <span class="meta">${pick(active.schedule)}</span>
             ${linkBtn(active.portal, t('allMeetings'), 'calendar')}</div>`}
     </section>
 
     <section class="section" aria-labelledby="h-recap">
       <h2 id="h-recap" class="h2-plain">${t('whatTheyDecided')}</h2>
-      ${active.recaps.length ? recapCard(active.recaps[0], active) : html`
+      ${recapIsBehind ? html`
+        <div class="card col behind">
+          <span class="meta">${t('recapBehind', { town: active.name, date: shortDate(latestPast.start) })}</span>
+          ${meetingLinks(latestPast)}
+        </div>` : ''}
+      ${recap ? recapCard(recap, active) : html`
         <div class="card col">
           <span class="meta">${t('noRecapYet', { town: active.name })}</span>
           ${latestPast ? html`<span class="title">${shortDate(latestPast.start)}</span>${meetingLinks(latestPast)}` : ''}

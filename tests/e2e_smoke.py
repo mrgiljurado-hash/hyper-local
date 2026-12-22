@@ -213,7 +213,7 @@ def main():
                       "timeKnown": True, "location": "", "agendaUrl": "https://example.org/a0.pdf", "minutesUrl": "", "videoUrl": "https://example.org/v0", "detailUrl": "", "cancelled": False}],
             "recaps": [{"intro": f"The {name} Town Council met on Tuesday and took the following actions:", "source": "official", "sourceLabel": label,
                         "items": [{"text": "Approved the 2027 legislative agenda"}, {"title": "Greenway update", "text": "Received an update on the Bolin Creek Greenway"}],
-                        "url": "https://example.org/recap"}] if tid == "carrboro" else []}
+                        "url": "https://example.org/recap", "posted": (_dt.date.today() - _dt.timedelta(days=30)).isoformat()}] if tid == "carrboro" else []}
         th = {"towns": [town("carrboro", "Carrboro", "Town of Carrboro"), town("chapel-hill", "Chapel Hill", "Town of Chapel Hill")]}
         ctx.route("**/api/townhall", lambda route: route.fulfill(json=th))
         page = ctx.new_page()
@@ -222,6 +222,8 @@ def main():
         expect(page.locator(".card.meeting.next")).to_be_visible()
         expect(page.locator(".official-label")).to_contain_text("Official recap from the Town of Carrboro")
         expect(page.locator(".recap-list li")).to_have_count(2)
+        expect(page.locator(".recap-date")).to_contain_text("Posted")
+        expect(page.locator(".card.behind")).to_be_visible()  # recap older than the last meeting: say so
         if args.shots:
             page.screenshot(path=os.path.join(args.shots, "townhall.png"), full_page=True)
         page.locator("[data-group=town][data-value=chapel-hill]").click()
