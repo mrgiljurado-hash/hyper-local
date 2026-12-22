@@ -1,6 +1,6 @@
 // Service worker: makes the app installable and opens instantly on repeat
 // visits. Bump VERSION whenever you change files in the app shell.
-const VERSION = 'hl-v14';
+const VERSION = 'hl-v15';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'src/styles.css', 'src/app.js', 'src/ui.js', 'src/i18n.js', 'src/geo.js', 'src/store.js', 'src/player.js',
@@ -22,6 +22,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   // Only handle our own GET requests. Audio streams, Radio Browser and fonts go straight to the network.
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  if (url.pathname.startsWith('/_vercel/')) return; // analytics: never cache
   if (e.request.headers.has('range')) return;
 
   // Data and API: network first, fall back to the last copy when offline.
