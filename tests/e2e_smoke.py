@@ -146,6 +146,7 @@ def main():
             assert "google.com/maps" in page.locator(".info-row").first.get_attribute("href")
             expect(page.locator(".hours > span")).to_have_count(7)
             expect(page.locator(".deal-box")).to_have_count(0)  # free listing: no deal
+            assert "mailto:admin@taolproject.com" in page.locator(".cta").first.get_attribute("href")  # claim button reaches Gabriel
             expect(page.locator(".tabs a[aria-current=page]")).to_have_attribute("href", "#/events")  # Explore tab
             shot("spot-page")
 

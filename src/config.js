@@ -1,8 +1,8 @@
-// App-wide settings. Change these before launch.
+// App-wide settings.
 export const config = {
-  // Where "Submit your event" and "Post a deal" requests go.
-  // TODO before launch: replace with a real inbox you check.
-  contactEmail: 'hello@example.com',
+  // Where "Claim your listing", "Get Featured", "Own a local business?" and
+  // event submissions go.
+  contactEmail: 'admin@taolproject.com',
 };
 
 export function mailto(subject) {
