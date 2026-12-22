@@ -19,13 +19,7 @@ export function topbar(ctx) {
   return html`
     <header class="topbar">
       <a class="brand" href="#/">${logo}<span>Hyper Local</span></a>
-      <div class="top-actions">
-        <a class="heart" href="#/saved" aria-label="${t('openSaved')}" title="${t('openSaved')}">${icon('heart')}</a>
-        <div class="lang" role="group" aria-label="${t('language')}">
-          <button type="button" data-action="lang" data-lang="en" aria-pressed="${String(lang === 'en')}">EN</button>
-          <button type="button" data-action="lang" data-lang="es" aria-pressed="${String(lang === 'es')}">ES</button>
-        </div>
-      </div>
+      <a class="you-link" href="#/you" aria-label="${t('you')}">${lang.toUpperCase()} · ${icon('user', 18)}</a>
     </header>
     <div class="locline">
       <span>${icon('pin', 16)} <strong>${place}</strong> · ${t('near', { r: RADIUS_MI })}</span>
@@ -34,8 +28,65 @@ export function topbar(ctx) {
     ${ctx.notice ? html`<p class="note" role="status">${ctx.notice}</p>` : ''}`;
 }
 
-export function pageHead(title, lede, ctx) {
-  return html`${topbar(ctx)}<h1>${title}</h1>${lede ? html`<p class="lede">${lede}</p>` : ''}`;
+// One tab, two or three views: Listen (Live | Shows), Explore (Events | Places |
+// Outdoors), Town (Council | Schools & libraries | Getting around).
+export const SEGMENTS = {
+  listen: [{ route: 'radio', label: 'segLive' }, { route: 'podcasts', label: 'segShows' }],
+  explore: [{ route: 'events', label: 'segEvents' }, { route: 'spots', label: 'segPlaces' }, { route: 'outdoors', label: 'segOutdoors' }],
+  town: [{ route: 'townhall', label: 'segCouncil' }, { route: 'schools', label: 'segSchools' }, { route: 'around', label: 'segAround' }],
+};
+
+export function segmented(group, active) {
+  const items = SEGMENTS[group];
+  if (!items) return '';
+  return html`<nav class="seg" aria-label="${t(group)}">${items.map((s) => html`
+    <a href="#/${s.route}" ${s.route === active ? html`aria-current="page"` : ''}>${t(s.label)}</a>`)}</nav>`;
+}
+
+export function pageHead(title, lede, ctx, group, active) {
+  return html`${topbar(ctx)}<h1>${title}</h1>${group ? segmented(group, active) : ''}${lede ? html`<p class="lede">${lede}</p>` : ''}`;
+}
+
+/* ---------- Official headlines and resources ---------- */
+
+export function newsList(items, { limit = 8, emptyText } = {}) {
+  if (!items.length) return emptyText ? html`<p class="note">${emptyText}</p>` : '';
+  return html`<ul class="news-list">${items.slice(0, limit).map((it) => html`
+    <li><a href="${safeUrl(it.url)}" target="_blank" rel="noopener">
+      ${it.urgent ? html`<span class="urgent-dot" aria-label="${t('heads_up')}"></span>` : ''}
+      <span class="grow"><span class="title">${it.title}</span><span class="meta">${it.source}</span></span>
+      ${icon('ext', 16)}
+    </a></li>`)}</ul>`;
+}
+
+export function resourceList(list) {
+  return html`<div class="stack">${list.map((r) => html`
+    <a class="card resource" href="${safeUrl(r.url)}" target="_blank" rel="noopener">
+      <span class="grow"><span class="title">${r.name}</span><span class="meta">${pick(r.area)}</span></span>${icon('ext', 16)}
+    </a>`)}</div>`;
+}
+
+export function trailCard(tr, alerts = []) {
+  const key = `trail:${tr.id}`;
+  registry.set(key, { heart: { type: 'trail', id: tr.id, title: tr.name, sub: tr.city, href: '#/outdoors' } });
+  const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${tr.name}, ${tr.city}, NC`)}`;
+  return html`
+    <div class="card col trail">
+      <span style="display:flex;gap:12px;align-items:flex-start">
+        <span class="tile trail-tile">${icon('tree', 24)}</span>
+        <span class="grow">
+          <span class="title">${tr.name}</span>
+          <span class="meta">${[pick(tr.length), pick(tr.surface), tr.city, tr.miles != null ? milesText(tr.miles) : ''].filter(Boolean).join(' · ')}</span>
+        </span>
+        ${heartButton(key, tr.name)}
+      </span>
+      <span class="desc">${pick(tr.about)}</span>
+      ${alerts.length ? html`<a class="trail-alert" href="${safeUrl(alerts[0].url)}" target="_blank" rel="noopener">${icon('alert', 14)} ${t('checkStatus')}: ${alerts[0].title}</a>` : ''}
+      <span class="mini-links">
+        <a class="mini-link" href="${safeUrl(maps)}" target="_blank" rel="noopener">${icon('route', 16)} ${t('directions')}</a>
+        <a class="mini-link" href="${safeUrl(tr.url)}" target="_blank" rel="noopener">${icon('ext', 16)} ${tr.source}</a>
+      </span>
+    </div>`;
 }
 
 export function chips(group, options, active) {

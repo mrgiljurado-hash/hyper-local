@@ -24,7 +24,7 @@ export async function podcasts(ctx) {
   const shown = expanded ? matching : matching.slice(0, FIRST_PAGE);
   registry.clear();
   return html`
-    ${pageHead(t('podcasts'), t('podcastsLede'), ctx)}
+    ${pageHead(t('listen'), t('podcastsLede'), ctx, 'listen', 'podcasts')}
     ${chips('podcasts', [
       { id: 'all', label: `${t('all')} · ${all.length}` },
       { id: 'en', label: t('english') },

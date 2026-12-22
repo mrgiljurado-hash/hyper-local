@@ -1,0 +1,65 @@
+{
+  "schools": [
+    {
+      "name": "Chapel Hill-Carrboro City Schools",
+      "short": "CHCCS",
+      "area": "Carrboro & Chapel Hill",
+      "url": "https://www.chccs.org"
+    },
+    {
+      "name": "Wake County Public School System",
+      "short": "WCPSS",
+      "area": "Raleigh & Wake County",
+      "url": "https://www.wcpss.net"
+    },
+    {
+      "name": "Durham Public Schools",
+      "short": "DPS",
+      "area": "Durham",
+      "url": "https://www.dpsnc.net"
+    }
+  ],
+  "libraries": [
+    {
+      "name": "Southern Branch Library (Orange County)",
+      "area": "Drakeford Library Complex, 203 S. Greensboro St., Carrboro",
+      "url": "https://www.orangecountync.gov/321/ABOUT"
+    },
+    {
+      "name": "Chapel Hill Public Library",
+      "area": "100 Library Dr., Chapel Hill",
+      "url": "https://chapelhillpubliclibrary.org"
+    },
+    {
+      "name": "Durham County Library",
+      "area": "Durham",
+      "url": "https://durhamcountylibrary.org"
+    }
+  ],
+  "around": [
+    {
+      "name": "Carrboro alerts",
+      "area": {
+        "en": "Road closures and town alerts",
+        "es": "Cierres de calles y alertas del pueblo"
+      },
+      "url": "https://www.carrboronc.gov/AlertCenter.aspx"
+    },
+    {
+      "name": "Park on the Hill",
+      "area": {
+        "en": "Downtown Chapel Hill parking options",
+        "es": "Opciones de estacionamiento en el centro de Chapel Hill"
+      },
+      "url": "https://parkonthehill.com"
+    },
+    {
+      "name": "Raleigh alerts",
+      "area": {
+        "en": "Street closures, park status, bus alerts",
+        "es": "Cierres de calles, estado de parques, alertas de autobús"
+      },
+      "url": "https://raleighnc.gov/apps-maps-and-open-data/alerts"
+    }
+  ]
+}

@@ -26,7 +26,7 @@ export async function radio(ctx) {
 
   registry.clear();
   return html`
-    ${pageHead(t('radio'), t('radioLede'), ctx)}
+    ${pageHead(t('listen'), t('radioLede'), ctx, 'listen', 'radio')}
     <section class="section" aria-labelledby="h-st">
       ${sectionHead('radio', 'radio', expanded ? t('allLocalStations') : t('featuredStations'), 'h-st')}
       ${shown.map(stationCard)}

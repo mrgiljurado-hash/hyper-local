@@ -27,7 +27,7 @@ export async function events(ctx) {
 
   registry.clear();
   return html`
-    ${pageHead(t('events'), t('eventsLede'), ctx)}
+    ${pageHead(t('explore'), t('eventsLede'), ctx, 'explore', 'events')}
     ${chips('events', [
       { id: 'all', label: `${t('all')} · ${all.length}` },
       { id: 'free', label: t('free') },

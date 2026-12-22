@@ -34,7 +34,7 @@ export async function spots(ctx) {
 
   registry.clear();
   return html`
-    ${pageHead(t('spots'), t('spotsLede'), ctx)}
+    ${pageHead(t('explore'), t('spotsLede'), ctx, 'explore', 'spots')}
     <div class="chips cat-chips" role="group" aria-label="${t('categories')}">
       <button type="button" class="chip-btn" data-action="filter" data-group="spotsCat" data-value="all" aria-pressed="${String(cat === 'all')}">${t('all')} · ${all.length}</button>
       ${CATEGORIES.map((c) => html`

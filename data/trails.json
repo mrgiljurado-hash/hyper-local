@@ -1,0 +1,195 @@
+[
+  {
+    "id": "bolin-creek-trail-chapel-hill",
+    "name": "Bolin Creek Trail",
+    "city": "Chapel Hill",
+    "lat": 35.9283,
+    "lng": -79.0476,
+    "surface": {
+      "en": "Paved",
+      "es": "Pavimentado"
+    },
+    "length": {
+      "en": "1.5–2 mi (2.5 mi with Tanyard Branch Trail)",
+      "es": "2.4–3.2 km (4 km con Tanyard Branch Trail)"
+    },
+    "about": {
+      "en": "A 10-foot-wide paved trail through meadow and wooded floodplain, from the Chapel Hill Community Center to Umstead Park.",
+      "es": "Sendero pavimentado de 3 metros de ancho entre pradera y bosque junto al arroyo, del Chapel Hill Community Center a Umstead Park."
+    },
+    "url": "https://www.chapelhillnc.gov/Events-and-Activities/Find-a-Park-or-Greenway/Greenways/Bolin-Creek-Trail",
+    "source": "Town of Chapel Hill",
+    "match": [
+      "Bolin Creek"
+    ],
+    "_note": "Facts copied from the linked source. Confirm before launch."
+  },
+  {
+    "id": "morgan-creek-trail",
+    "name": "Morgan Creek Trail",
+    "city": "Chapel Hill",
+    "lat": 35.8925,
+    "lng": -79.061,
+    "surface": {
+      "en": "Paved",
+      "es": "Pavimentado"
+    },
+    "length": {
+      "en": "0.85 mi",
+      "es": "1.4 km"
+    },
+    "about": {
+      "en": "A 10-foot-wide paved woodland trail. It has one steep slope at a boardwalk section.",
+      "es": "Sendero pavimentado de 3 metros de ancho en el bosque. Tiene una pendiente pronunciada en una pasarela de madera."
+    },
+    "url": "https://www.chapelhillnc.gov/Events-and-Activities/Find-a-Park-or-Greenway/Greenways",
+    "source": "Town of Chapel Hill",
+    "match": [
+      "Morgan Creek"
+    ],
+    "_note": "Facts copied from the linked source. Confirm before launch."
+  },
+  {
+    "id": "fan-branch-trail",
+    "name": "Fan Branch Trail & Fitness Course",
+    "city": "Chapel Hill",
+    "lat": 35.8836,
+    "lng": -79.0656,
+    "surface": {
+      "en": "Paved",
+      "es": "Pavimentado"
+    },
+    "length": {
+      "en": "About 1.6 mi",
+      "es": "Unos 2.6 km"
+    },
+    "about": {
+      "en": "Runs from Southern Community Park to Culbreth Road, with an outdoor fitness course.",
+      "es": "Va de Southern Community Park a Culbreth Road, con un circuito de ejercicio al aire libre."
+    },
+    "url": "https://www.chapelhillnc.gov/Events-and-Activities/Find-a-Park-or-Greenway/Greenways",
+    "source": "Town of Chapel Hill",
+    "match": [
+      "Fan Branch"
+    ],
+    "_note": "Facts copied from the linked source. Confirm before launch."
+  },
+  {
+    "id": "battle-branch-trail",
+    "name": "Battle Branch Trail",
+    "city": "Chapel Hill",
+    "lat": 35.918,
+    "lng": -79.041,
+    "surface": {
+      "en": "Natural surface",
+      "es": "Superficie natural"
+    },
+    "about": {
+      "en": "A natural-surface trail in the woods near the UNC campus.",
+      "es": "Sendero de tierra en el bosque cerca del campus de UNC."
+    },
+    "url": "https://www.chapelhillnc.gov/Events-and-Activities/Find-a-Park-or-Greenway/Greenways",
+    "source": "Town of Chapel Hill",
+    "match": [
+      "Battle Branch"
+    ],
+    "_note": "Facts copied from the linked source. Confirm before launch."
+  },
+  {
+    "id": "bolin-creek-greenway-carrboro",
+    "name": "Bolin Creek Greenway (Carrboro)",
+    "city": "Carrboro",
+    "lat": 35.923,
+    "lng": -79.082,
+    "surface": {
+      "en": "Paved",
+      "es": "Pavimentado"
+    },
+    "about": {
+      "en": "Carrboro's completed greenway sections along Bolin Creek, part of a longer planned route.",
+      "es": "Los tramos terminados del sendero de Carrboro junto al arroyo Bolin, parte de una ruta más larga en planes."
+    },
+    "url": "https://www.townofcarrboro.org/2762/Bolin-Creek-Greenway",
+    "source": "Town of Carrboro",
+    "match": [
+      "Bolin Creek Greenway",
+      "Bolin Creek"
+    ],
+    "_note": "Facts copied from the linked source. Confirm before launch."
+  },
+  {
+    "id": "libba-cotten-bikeway",
+    "name": "Libba Cotten Bikeway",
+    "city": "Carrboro",
+    "lat": 35.9095,
+    "lng": -79.07,
+    "surface": {
+      "en": "Paved",
+      "es": "Pavimentado"
+    },
+    "length": {
+      "en": "0.38 mi",
+      "es": "0.6 km"
+    },
+    "about": {
+      "en": "A short paved path from downtown Carrboro to just west of the UNC campus. Parking at either end.",
+      "es": "Un camino corto y pavimentado del centro de Carrboro hasta el oeste del campus de UNC. Estacionamiento en ambos extremos."
+    },
+    "url": "https://www.traillink.com/trail/libba-cotten-bikeway",
+    "source": "TrailLink",
+    "match": [
+      "Libba Cotten"
+    ],
+    "_note": "Facts copied from the linked source. Confirm before launch."
+  },
+  {
+    "id": "american-tobacco-trail",
+    "name": "American Tobacco Trail",
+    "city": "Durham",
+    "lat": 35.989,
+    "lng": -78.905,
+    "surface": {
+      "en": "Paved and crushed stone",
+      "es": "Pavimentado y grava"
+    },
+    "length": {
+      "en": "22.2 mi",
+      "es": "35.7 km"
+    },
+    "about": {
+      "en": "A long rail-trail heading south from downtown Durham. Good for long runs and bike rides.",
+      "es": "Un largo sendero sobre una antigua vía de tren, al sur del centro de Durham. Ideal para correr o andar en bici."
+    },
+    "url": "https://www.traillink.com/trail/american-tobacco-trail/",
+    "source": "TrailLink",
+    "match": [
+      "American Tobacco"
+    ],
+    "_note": "Facts copied from the linked source. Confirm before launch."
+  },
+  {
+    "id": "neuse-river-greenway",
+    "name": "Neuse River Greenway Trail",
+    "city": "Raleigh",
+    "lat": 35.825,
+    "lng": -78.56,
+    "surface": {
+      "en": "Paved and boardwalk",
+      "es": "Pavimentado y pasarelas"
+    },
+    "length": {
+      "en": "34.6 mi",
+      "es": "55.7 km"
+    },
+    "about": {
+      "en": "Raleigh's longest greenway, following the Neuse River.",
+      "es": "El sendero más largo de Raleigh, a lo largo del río Neuse."
+    },
+    "url": "https://www.traillink.com/trail/neuse-river-greenway-trail/",
+    "source": "TrailLink",
+    "match": [
+      "Neuse River"
+    ],
+    "_note": "Facts copied from the linked source. Confirm before launch."
+  }
+]

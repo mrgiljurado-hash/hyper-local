@@ -13,16 +13,21 @@ import { podcasts, podcast } from './views/podcasts.js';
 import { events } from './views/events.js';
 import { spots, spot } from './views/spots.js';
 import { townhall } from './views/townhall.js';
+import { outdoors } from './views/outdoors.js';
+import { schools, around } from './views/civic.js';
+import { you } from './views/you.js';
+import { toggleInterest, setInterests } from './prefs.js';
 import { saved } from './views/saved.js';
 
-const ROUTES = { '': home, radio, podcasts, podcast, events, spots, spot, townhall, saved };
-const ALIASES = { listen: 'radio', deals: 'spots' }; // old links keep working
+const ROUTES = { '': home, radio, podcasts, podcast, events, spots, spot, outdoors, townhall, schools, around, you, saved };
+const ALIASES = { listen: 'radio', deals: 'spots', explore: 'events', town: 'townhall', today: '' }; // old and short links keep working
+// Five tabs: Today · Listen · Explore · Town · You
 const TABS = [
-  { route: '', icon: 'home', label: 'home' },
-  { route: 'radio', icon: 'radio', label: 'radio' },
-  { route: 'podcasts', icon: 'mic', label: 'podcasts', also: ['podcast'] },
-  { route: 'events', icon: 'calendar', label: 'events' },
-  { route: 'spots', icon: 'store', label: 'spotsTab', also: ['spot'] },
+  { route: '', icon: 'sun', label: 'today' },
+  { route: 'radio', icon: 'headphones', label: 'listen', also: ['podcasts', 'podcast'] },
+  { route: 'events', icon: 'compass', label: 'explore', also: ['spots', 'spot', 'outdoors'] },
+  { route: 'townhall', icon: 'landmark', label: 'town', also: ['schools', 'around'] },
+  { route: 'you', icon: 'user', label: 'you', also: ['saved'] },
 ];
 
 const ctx = { loc: getLocation(), filters: { events: 'all', podcasts: 'all', spotsCat: 'all', spotsOn: new Set(), town: 'carrboro' }, notice: null, query: new URLSearchParams(), expanded: {} };
@@ -100,6 +105,15 @@ document.addEventListener('click', async (e) => {
     renderPlayer(getPlayer());
   } else if (action === 'filter') {
     ctx.filters[el.dataset.group] = el.dataset.value;
+    render({ quiet: true });
+  } else if (action === 'interest') {
+    toggleInterest(el.dataset.value);
+    el.setAttribute('aria-pressed', String(el.getAttribute('aria-pressed') !== 'true'));
+  } else if (action === 'interest-pick') {
+    el.setAttribute('aria-pressed', String(el.getAttribute('aria-pressed') !== 'true'));
+  } else if (action === 'interests-done') {
+    const picked = [...document.querySelectorAll('[data-action="interest-pick"][aria-pressed="true"]')].map((b) => b.dataset.value);
+    setInterests(picked);
     render({ quiet: true });
   } else if (action === 'toggle') {
     const set = ctx.filters[el.dataset.group] || new Set();

@@ -6,6 +6,7 @@ Live third-party sources (Radio Browser, fonts) are blocked on purpose, so the
 test also proves the app degrades gracefully when they are down.
 """
 import argparse
+import re
 import functools
 import http.server
 import os
@@ -53,16 +54,18 @@ def main():
                 if args.shots:
                     page.screenshot(path=os.path.join(args.shots, f"{lang}-{name}.png"), full_page=True)
 
-            # Home
+            # Today: a friendly greeting, the promise, live radio, what's on, five tabs
             page.goto(base + "#/")
-            expect(page.locator("h1")).to_have_text("Only local. Only here." if lang == "en" else "Solo local. Solo aquí.")
-            expect(page.locator(".hero-sub")).to_contain_text("locally owned" if lang == "en" else "negocios locales")
-            expect(page.locator(".live")).to_be_visible()
+            expect(page.locator("h1")).to_have_text(re.compile(r"^(Good (morning|afternoon|evening)|Buenos días|Buenas (tardes|noches))$"))
+            expect(page.locator(".kicker-tag")).to_have_text("Only local. Only here." if lang == "en" else "Solo local. Solo aquí.")
             expect(page.locator(".tabs a")).to_have_count(5)
-            # Home has one clearly labeled section per kind of content
-            for sid in ("#h-radio", "#h-pods", "#h-up", "#h-spots"):
+            expect(page.locator(".tabs a").nth(0)).to_contain_text("Today" if lang == "en" else "Hoy")
+            expect(page.locator(".tabs a").nth(4)).to_contain_text("You" if lang == "en" else "Tú")
+            expect(page.locator(".live")).to_be_visible()
+            for sid in ("#h-live", "#h-up", "#h-spot", "#h-pods"):
                 expect(page.locator(sid)).to_be_visible()
-            expect(page.locator("#h-up")).to_contain_text("Upcoming events" if lang == "en" else "Próximos eventos")
+            expect(page.locator(".onboard")).to_be_visible()  # first visit: "What do you love?"
+            expect(page.locator(".trail-mini")).to_be_visible()
             expect(page.locator(".pod-tile")).to_have_count(3)
             expect(page.locator(".live .sub").first).to_contain_text("Volunteer-powered" if lang == "en" else "hecha por voluntarios")
             shot("home")
@@ -74,9 +77,10 @@ def main():
             page.locator("[data-action=player-stop]").click()
             expect(page.locator("#player")).to_be_hidden()
 
-            # Radio (old #/listen links still land here)
+            # Listen › Live (old #/listen links still land here)
             page.goto(base + "#/listen")
-            expect(page.locator("h1")).to_have_text("Radio")
+            expect(page.locator("h1")).to_have_text("Listen" if lang == "en" else "Escuchar")
+            expect(page.locator(".seg a[aria-current=page]")).to_have_text("Live" if lang == "en" else "En vivo")
             expect(page.locator("#h-st")).to_be_visible()
             expect(page.locator(".more-btn")).to_have_count(0)  # 4 stations: nothing more to load
             expect(page.locator("#view .note").first).to_be_visible()  # directory offline note
@@ -84,8 +88,9 @@ def main():
             expect(page.locator("a.round[target=_blank]")).to_have_count(2)  # http-only stations link to their website
             shot("radio")
 
-            # Podcasts: a grid of show covers, then a show page with its episodes
-            page.goto(base + "#/podcasts")
+            # Listen › Shows: a grid of show covers, then a show page with its episodes
+            page.locator(".seg a").nth(1).click()
+            expect(page).to_have_url(re.compile(r"#/podcasts$"))
             cards = page.locator(".pod-grid-item")
             expect(cards).to_have_count(3)
             expect(page.locator(".more-btn")).to_have_count(0)  # only 3 shows: nothing more to load
@@ -97,11 +102,13 @@ def main():
             page.locator(".pod-grid-item").first.click()
             expect(page.locator(".pod-head h1")).to_be_visible()
             expect(page.locator(".back-link")).to_be_visible()
-            expect(page.locator(".tabs a[aria-current=page]")).to_have_attribute("href", "#/podcasts")
+            expect(page.locator(".tabs a[aria-current=page]")).to_have_attribute("href", "#/radio")  # Listen tab
             shot("podcast-show")
 
-            # Events: Spanish filter shows only Spanish-language events
+            # Explore › Things to do: Spanish filter shows only Spanish-language events
             page.goto(base + "#/events")
+            expect(page.locator("h1")).to_have_text("Explore" if lang == "en" else "Explorar")
+            expect(page.locator(".seg a")).to_have_count(3)
             expect(page.locator(".card").first).to_be_visible()
             total = page.locator(".card").count()
             page.locator("[data-group=events][data-value=es]").click()
@@ -112,7 +119,7 @@ def main():
 
             # Local spots (old #/deals links land here): categories, filters, place page
             page.goto(base + "#/deals")
-            expect(page.locator("h1")).to_have_text("Local spots" if lang == "en" else "Lugares locales")
+            expect(page.locator(".seg a[aria-current=page]")).to_have_text("Places" if lang == "en" else "Lugares")
             expect(page.locator(".card.spot")).to_have_count(12)  # first page
             expect(page.locator(".more-btn")).to_be_visible()
             expect(page.locator(".card.spot.featured").first).to_be_visible()  # paid levels on top
@@ -139,7 +146,7 @@ def main():
             assert "google.com/maps" in page.locator(".info-row").first.get_attribute("href")
             expect(page.locator(".hours > span")).to_have_count(7)
             expect(page.locator(".deal-box")).to_have_count(0)  # free listing: no deal
-            expect(page.locator(".tabs a[aria-current=page]")).to_have_attribute("href", "#/spots")
+            expect(page.locator(".tabs a[aria-current=page]")).to_have_attribute("href", "#/events")  # Explore tab
             shot("spot-page")
 
             # Sponsored placements are labeled
@@ -147,10 +154,27 @@ def main():
             page.goto(base + "#/events")
             expect(page.locator(".card.sponsored .sponsored-label")).to_have_text("Sponsored" if lang == "en" else "Patrocinado")
 
-            # Town Hall without its live data: still shows schedule, how to comment, links
+            # Explore › Outdoors: trails, closest first, with directions and the official page
+            page.locator(".seg a").nth(2).click() if page.locator(".seg a").count() == 3 else page.goto(base + "#/outdoors")
+            page.goto(base + "#/outdoors")
+            expect(page.locator(".card.trail")).to_have_count(8)
+            assert "google.com/maps" in page.locator(".card.trail .mini-link").first.get_attribute("href")
+            shot("outdoors")
+
+            # Town › Schools & libraries and › Getting around: official places to check
+            page.goto(base + "#/schools")
+            expect(page.locator("h1")).to_have_text("Town" if lang == "en" else "Comunidad")
+            expect(page.locator(".card.resource")).to_have_count(6)  # 3 districts + 3 libraries
+            expect(page.locator(".tabs a[aria-current=page]")).to_have_attribute("href", "#/townhall")
+            page.goto(base + "#/around")
+            expect(page.locator(".card.resource")).to_have_count(3)
+            shot("around")
+
+            # Town › Council without its live data: still shows schedule, how to comment, links
             page.goto(base + "#/")
             page.locator(".townhall-card").click()
-            expect(page.locator("h1")).to_have_text("Town Hall" if lang == "en" else "Gobierno local")
+            expect(page.locator("h1")).to_have_text("Town" if lang == "en" else "Comunidad")
+            expect(page.locator(".seg a[aria-current=page]")).to_have_text("Council" if lang == "en" else "Concejo")
             expect(page.locator(".card.say")).to_contain_text("publiccomment@carrboronc.gov")
             page.locator("[data-group=town][data-value=chapel-hill]").click()
             expect(page.locator(".card.say")).to_contain_text("405 Martin Luther King")
@@ -160,11 +184,23 @@ def main():
             expect(page.locator(".card")).to_have_count(1)  # the spot hearted above
             shot("saved")
 
-            # Language toggle switches the UI live
+            # You: saved items, interests, and the language switch
+            page.goto(base + "#/you")
+            expect(page.locator("#h-saved")).to_be_visible()
+            expect(page.locator(".stack .card")).to_have_count(1)  # the hearted spot
+            expect(page.locator("[data-action=interest]")).to_have_count(6)
             other = "es" if lang == "en" else "en"
-            page.goto(base + "#/")
             page.locator(f"[data-action=lang][data-lang={other}]").click()
-            expect(page.locator("h1")).to_have_text("Solo local. Solo aquí." if other == "es" else "Only local. Only here.")
+            expect(page.locator("h1")).to_have_text("Tú" if other == "es" else "You")
+            shot("you")
+
+            # First-visit card on Today: pick what you love, then it goes away
+            page.goto(base + "#/")
+            page.locator("[data-action=interest-pick][data-value=outdoors]").click()
+            page.locator("[data-action=interests-done]").click()
+            expect(page.locator(".onboard")).to_have_count(0)
+            expect(page.locator(".trail-mini")).to_be_visible()   # outdoors: picked
+            expect(page.locator("#h-pods")).to_have_count(0)       # music: not picked
             ctx.close()
         # "Load more" with longer lists: 12 nearby stations and 9 podcasts (stubbed)
         ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
@@ -216,6 +252,11 @@ def main():
                         "url": "https://example.org/recap", "posted": (_dt.date.today() - _dt.timedelta(days=30)).isoformat()}] if tid == "carrboro" else []}
         th = {"towns": [town("carrboro", "Carrboro", "Town of Carrboro"), town("chapel-hill", "Chapel Hill", "Town of Chapel Hill")]}
         ctx.route("**/api/townhall", lambda route: route.fulfill(json=th))
+        nw = {"items": [
+            {"id": 1, "title": "Bolin Creek Trail closed past Estes Dr.", "url": "https://example.org/n1", "source": "Town of Chapel Hill", "topics": ["trails"], "urgent": True},
+            {"id": 2, "title": "Traffic Alert: E. Main St. lane closure", "url": "https://example.org/n2", "source": "Town of Carrboro", "topics": ["around"], "urgent": True},
+            {"id": 3, "title": "Southern Branch Library holiday hours", "url": "https://example.org/n3", "source": "Orange County", "topics": ["libraries"], "urgent": False}]}
+        ctx.route("**/api/news", lambda route: route.fulfill(json=nw))
         page = ctx.new_page()
         page.on("pageerror", lambda e: errors.append(f"[townhall] pageerror: {e}"))
         page.goto(base + "#/townhall")
@@ -231,6 +272,18 @@ def main():
         expect(page.get_by_text("hasn't posted its recap")).to_be_visible()
         page.goto(base + "#/events")
         expect(page.get_by_text("Carrboro Town Council").first).to_be_visible()
+        # Official headlines: heads-up on Today, sorted into Town and trail cards
+        page.goto(base + "#/")
+        expect(page.locator(".heads-up a")).to_have_count(2)  # urgent only
+        expect(page.locator(".townhall-card")).to_contain_text("Approved the 2027 legislative agenda")  # latest official recap
+        if args.shots:
+            page.screenshot(path=os.path.join(args.shots, "today-live.png"), full_page=True)
+        page.goto(base + "#/around")
+        expect(page.locator(".news-list li")).to_have_count(1)
+        page.goto(base + "#/schools")
+        expect(page.locator(".news-list li")).to_contain_text("Southern Branch Library")
+        page.goto(base + "#/outdoors")
+        expect(page.locator(".trail-alert")).to_have_count(2)  # both Bolin Creek trails mention it
 
         ctx.close()
 

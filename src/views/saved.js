@@ -3,14 +3,14 @@ import { t } from '../i18n.js';
 import { allHearts } from '../store.js';
 import { pageHead, heartButton, empty, registry } from '../components.js';
 
-const ICON = { station: 'radio', episode: 'mic', event: 'calendar', deal: 'tag', spot: 'store' };
+const ICON = { station: 'radio', episode: 'mic', event: 'calendar', deal: 'tag', spot: 'store', trail: 'tree' };
 
-export async function saved(ctx) {
+// Saved items. Shown inside You (embedded) and at #/saved for old links.
+export async function saved(ctx, { embedded = false } = {}) {
   const items = allHearts();
-  registry.clear();
+  if (!embedded) registry.clear();
   items.forEach((it) => registry.set(`${it.type}:${it.id}`, { heart: it }));
-  return html`
-    ${pageHead(t('saved'), t('savedLede'), ctx)}
+  const list = html`
     <div class="stack">
       ${items.length ? items.map((it) => html`
         <div class="card">
@@ -22,4 +22,5 @@ export async function saved(ctx) {
           ${heartButton(`${it.type}:${it.id}`, it.title)}
         </div>`) : empty(t('savedEmpty'))}
     </div>`;
+  return embedded ? list : html`${pageHead(t('saved'), t('savedLede'), ctx)}${list}`;
 }

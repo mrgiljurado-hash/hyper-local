@@ -235,3 +235,30 @@ export async function spot(id) {
 export async function sponsor(loc) {
   return (await spots(loc)).find((s) => s.level === 'sponsor') || null;
 }
+
+/* ---------- Town news, trails, civic resources ---------- */
+
+// Official headlines from /api/news (Carrboro, Chapel Hill, Orange County),
+// tagged: around (parking, roads), trails, schools, libraries, council.
+export async function news() {
+  try {
+    const res = await once('api:news', () => fetchJSON('api/news', 12000));
+    return Array.isArray(res.items) ? res.items : [];
+  } catch {
+    return [];
+  }
+}
+export const newsFor = (items, ...topics) => items.filter((it) => (it.topics || []).some((x) => topics.includes(x)));
+
+export async function trails(loc) {
+  return withMiles(await local('trails'), loc).sort((a, b) => (a.miles ?? 99) - (b.miles ?? 99));
+}
+export async function trail(id) {
+  return (await local('trails')).find((x) => x.id === id) || null;
+}
+// Headlines that mention a trail by name (e.g. a closure).
+export const trailNews = (trailItem, items) => items.filter((it) => (trailItem.match || [trailItem.name]).some((m) => it.title.toLowerCase().includes(m.toLowerCase())));
+
+export async function civic() {
+  return local('civic');
+}

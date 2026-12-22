@@ -8,6 +8,18 @@ Starting in the Triangle (Raleigh, Durham, Chapel Hill, Carrboro, Cary).
 This is **Phase 1**: a web app that works in any phone browser and can be
 installed to the home screen. There is no build step and no dependencies to install.
 
+## Layout (five tabs)
+
+| Tab | What's inside |
+|---|---|
+| Today | Greeting, heads-ups (urgent official news), live radio, tonight's events, a spot, the latest council recap, a trail and local shows, matched to what the person loves |
+| Listen | Live (radio) · Shows (podcasts) |
+| Explore | Things to do (events) · Places (local spots) · Outdoors (trails) |
+| Town | Council (official recaps) · Schools (school districts, libraries) · Getting around (parking, road closures) |
+| You | Language, area, interests, saved items |
+
+Official headlines for Town and heads-ups come from `/api/news` (Carrboro, Chapel Hill, Orange County news pages). Trails are in `data/trails.json`; school, library and parking links in `data/civic.json`.
+
 ## What's in Phase 1
 
 | Screen | What it does |

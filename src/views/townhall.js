@@ -44,7 +44,7 @@ function recapCard(r, town) {
 export async function townhall(ctx) {
   const { towns, live } = await loadTownHall();
   registry.clear();
-  if (!towns.length) return html`${pageHead(t('townHall'), t('townHallLede'), ctx)}${empty(t('error'))}`;
+  if (!towns.length) return html`${pageHead(t('town'), t('townHallLede'), ctx, 'town', 'townhall')}${empty(t('error'))}`;
   const active = towns.find((x) => x.id === ctx.filters.town) || towns[0];
   const next = active.upcoming.find((m) => !m.cancelled);
   const latestPast = active.past[0];
@@ -53,7 +53,7 @@ export async function townhall(ctx) {
   const recapIsBehind = Boolean(recap && recap.posted && latestPast && recap.posted < latestPast.date);
 
   return html`
-    ${pageHead(t('townHall'), t('townHallLede'), ctx)}
+    ${pageHead(t('town'), t('townHallLede'), ctx, 'town', 'townhall')}
     <div class="chips" role="group" aria-label="${t('town')}">
       ${towns.map((x) => html`<button type="button" class="chip-btn" data-action="filter" data-group="town" data-value="${x.id}" aria-pressed="${String(x.id === active.id)}">${x.name}</button>`)}
     </div>
