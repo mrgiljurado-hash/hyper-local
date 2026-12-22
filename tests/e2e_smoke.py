@@ -147,6 +147,14 @@ def main():
             page.goto(base + "#/events")
             expect(page.locator(".card.sponsored .sponsored-label")).to_have_text("Sponsored" if lang == "en" else "Patrocinado")
 
+            # Town Hall without its live data: still shows schedule, how to comment, links
+            page.goto(base + "#/")
+            page.locator(".townhall-card").click()
+            expect(page.locator("h1")).to_have_text("Town Hall" if lang == "en" else "Gobierno local")
+            expect(page.locator(".card.say")).to_contain_text("publiccomment@carrboronc.gov")
+            page.locator("[data-group=town][data-value=chapel-hill]").click()
+            expect(page.locator(".card.say")).to_contain_text("405 Martin Luther King")
+
             # The hearted spot shows in Saved
             page.goto(base + "#/saved")
             expect(page.locator(".card")).to_have_count(1)  # the spot hearted above
@@ -190,6 +198,38 @@ def main():
         page.goto(base + "#/")
         page.goto(base + "#/podcasts")
         expect(page.locator(".pod-grid-item")).to_have_count(6)  # short again on the next visit
+        # Town Hall with live data (stubbed): next meeting, official recap, meeting in Events
+        import datetime as _dt
+        soon = (_dt.date.today() + _dt.timedelta(days=5)).isoformat()
+        last = (_dt.date.today() - _dt.timedelta(days=7)).isoformat()
+        town = lambda tid, name, label: {"id": tid, "name": name, "body": "Town Council", "sourceLabel": label,
+            "portal": "https://example.org/portal", "watch": "https://example.org/watch",
+            "schedule": {"en": "Most Tuesdays at 6 p.m.", "es": "Casi todos los martes a las 6 p.m."},
+            "comment": {"en": "Speak for up to 3 minutes.", "es": "Habla hasta 3 minutos."},
+            "upcoming": [{"id": f"{tid}-1", "town": tid, "body": "Town Council", "kind": "", "date": soon,
+                          "start": soon + "T23:00:00.000Z", "timeKnown": True, "location": "Council Chambers",
+                          "agendaUrl": "https://example.org/agenda.pdf", "minutesUrl": "", "videoUrl": "", "detailUrl": "https://example.org/d", "cancelled": False}],
+            "past": [{"id": f"{tid}-0", "town": tid, "body": "Town Council", "kind": "", "date": last, "start": last + "T23:00:00.000Z",
+                      "timeKnown": True, "location": "", "agendaUrl": "https://example.org/a0.pdf", "minutesUrl": "", "videoUrl": "https://example.org/v0", "detailUrl": "", "cancelled": False}],
+            "recaps": [{"intro": f"The {name} Town Council met on Tuesday and took the following actions:", "source": "official", "sourceLabel": label,
+                        "items": [{"text": "Approved the 2027 legislative agenda"}, {"title": "Greenway update", "text": "Received an update on the Bolin Creek Greenway"}],
+                        "url": "https://example.org/recap"}] if tid == "carrboro" else []}
+        th = {"towns": [town("carrboro", "Carrboro", "Town of Carrboro"), town("chapel-hill", "Chapel Hill", "Town of Chapel Hill")]}
+        ctx.route("**/api/townhall", lambda route: route.fulfill(json=th))
+        page = ctx.new_page()
+        page.on("pageerror", lambda e: errors.append(f"[townhall] pageerror: {e}"))
+        page.goto(base + "#/townhall")
+        expect(page.locator(".card.meeting.next")).to_be_visible()
+        expect(page.locator(".official-label")).to_contain_text("Official recap from the Town of Carrboro")
+        expect(page.locator(".recap-list li")).to_have_count(2)
+        if args.shots:
+            page.screenshot(path=os.path.join(args.shots, "townhall.png"), full_page=True)
+        page.locator("[data-group=town][data-value=chapel-hill]").click()
+        expect(page.locator(".official-label")).to_have_count(0)  # no recap yet: no AI stand-in
+        expect(page.get_by_text("hasn't posted its recap")).to_be_visible()
+        page.goto(base + "#/events")
+        expect(page.get_by_text("Carrboro Town Council").first).to_be_visible()
+
         ctx.close()
 
         browser.close()

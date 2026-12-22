@@ -1,0 +1,163 @@
+// Town Hall: council meetings and the towns' OWN official recaps.
+//
+// Meetings come from Legistar's public data service (the system behind
+// carrboro.legistar.com and chapelhill.legistar.com): date, agenda, minutes, video.
+//
+// Recaps are the towns' own words, never AI-written:
+//   - Carrboro posts a "Town Council Update" news item with a "Past Meeting Recap"
+//     ("The Carrboro Town Council met on Tuesday, March 10 and took the following actions: …").
+//   - Chapel Hill posts "Council Meeting Highlights from <date> Meeting" news pages.
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+/* ---------- Legistar meetings ---------- */
+
+export function legistarUrl(client, fromISO, toISO) {
+  const filter = `EventDate ge datetime'${fromISO}' and EventDate lt datetime'${toISO}'`;
+  return `https://webapi.legistar.com/v1/${encodeURIComponent(client)}/events?$filter=${encodeURIComponent(filter)}&$orderby=${encodeURIComponent('EventDate desc')}&$top=40`;
+}
+
+const https = (u) => (typeof u === 'string' && /^https?:\/\//i.test(u) ? u.replace(/^http:/i, 'https:') : '');
+
+// "2026-12-09T00:00:00" + "6:00 PM" -> wall-clock parts (Eastern time)
+export function meetingStart(dateStr, timeStr) {
+  const d = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(dateStr || ''));
+  if (!d) return null;
+  const t = /(\d{1,2}):(\d{2})\s*([AP]M)/i.exec(String(timeStr || ''));
+  let h = 0; let m = 0;
+  if (t) { h = (+t[1] % 12) + (t[3].toUpperCase() === 'PM' ? 12 : 0); m = +t[2]; }
+  return { y: +d[1], mo: +d[2], d: +d[3], h, m, hasTime: Boolean(t), date: `${d[1]}-${d[2]}-${d[3]}` };
+}
+
+export function normalizeMeetings(events, town, zonedToUtc) {
+  return (Array.isArray(events) ? events : [])
+    .filter((e) => !town.legistarBody || String(e.EventBodyName || '').trim() === town.legistarBody)
+    .filter((e) => !/not a meeting|test/i.test(String(e.EventComment || '')))
+    .map((e) => {
+      const s = meetingStart(e.EventDate, e.EventTime);
+      if (!s) return null;
+      const startISO = new Date(zonedToUtc(s.y, s.mo, s.d, s.hasTime ? s.h : 12, s.m, 0, 'America/New_York')).toISOString();
+      return {
+        id: `${town.id}-${e.EventId}`,
+        town: town.id,
+        townName: town.name,
+        body: String(e.EventBodyName || town.body).trim(),
+        kind: String(e.EventComment || '').trim(),
+        date: s.date,
+        start: startISO,
+        timeKnown: s.hasTime,
+        location: String(e.EventLocation || '').trim(),
+        agendaUrl: https(e.EventAgendaFile),
+        minutesUrl: https(e.EventMinutesFile),
+        videoUrl: https(e.EventVideoPath),
+        detailUrl: https(e.EventInSiteURL) || town.portal,
+        cancelled: /cancel/i.test(`${e.EventComment || ''} ${e.EventAgendaStatusName || ''}`),
+      };
+    })
+    .filter(Boolean);
+}
+
+/* ---------- Turning a web page into plain lines ---------- */
+
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', ndash: '–', mdash: '—', hellip: '…' };
+
+export function decode(s) {
+  return String(s)
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&([a-z]+);/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? m);
+}
+
+// Keeps list items as "• …" lines and headings as their own lines.
+export function htmlToLines(html) {
+  const text = String(html || '')
+    .replace(/<(script|style|noscript|svg|nav|header|footer)[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<p[^>]*>\s*<(strong|b)\b[^>]*>([\s\S]*?)<\/\1>\s*<\/p>/gi, '\n## $2\n') // bold-only paragraph = heading
+    .replace(/<h[1-6][^>]*>/gi, '\n## ')
+    .replace(/<li[^>]*>/gi, '\n• ')
+    .replace(/<(br|\/p|\/div|\/h[1-6]|\/li|\/ul|\/ol|\/tr|p|div|h[1-6]|ul|ol|tr)\b[^>]*>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ');
+  return decode(text)
+    .split('\n')
+    .map((l) => l.replace(/[ \t\u00a0]+/g, ' ').trim())
+    .filter((l) => l && l !== '##');
+}
+
+const clip = (s, n) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
+const isBullet = (l) => /^[•\-–*·]\s*/.test(l);
+const isHeading = (l) => l.startsWith('## ');
+const unheading = (l) => l.replace(/^##\s*/, '').trim();
+const unbullet = (l) => l.replace(/^[•\-–*·]\s*/, '').trim();
+
+/* ---------- Carrboro: "Town Council Update" news items ---------- */
+
+export function parseRssItems(xml) {
+  const items = [];
+  for (const m of String(xml || '').matchAll(/<item\b[\s\S]*?<\/item>/gi)) {
+    const get = (tag) => {
+      const r = new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`, 'i').exec(m[0]);
+      return r ? decode(r[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')).trim() : '';
+    };
+    items.push({ title: get('title'), link: get('link'), date: get('pubDate') });
+  }
+  return items;
+}
+
+// From the full news page, keep only the official recap of the last meeting.
+export function parseCarrboroRecap(html, url) {
+  const lines = htmlToLines(html);
+  const metRe = /The Carrboro Town Council met (?:for an? [\w\s]+? )?on ([A-Z][a-z]+day,? [A-Z][a-z]{2,9}\.? \d{1,2}(?:, \d{4})?)/;
+  const i = lines.findIndex((l) => metRe.test(l) && !isHeading(l));
+  if (i < 0) return null;
+  const intro = lines[i];
+  const when = metRe.exec(intro)[1];
+  const items = [];
+  for (let j = i + 1; j < lines.length && items.length < 20; j += 1) {
+    const l = lines[j];
+    if (isBullet(l)) { items.push({ text: clip(unbullet(l), 400) }); continue; }
+    if (isHeading(l) && items.length) break;
+    if (items.length) break; // the list ended
+    if (/^(Watch|ABOUT|Questions|You can reach|Sign up)/i.test(l)) break;
+  }
+  const nextLine = lines.find((l) => /will meet next/i.test(l));
+  const next = nextLine ? /will meet next (?:for [\w\s]+? )?at (.+?\d{4})/i.exec(nextLine)?.[1] || '' : '';
+  return {
+    meetingWhen: when,
+    intro: clip(intro, 400),
+    items,
+    next,
+    url,
+  };
+}
+
+/* ---------- Chapel Hill: "Council Meeting Highlights" pages ---------- */
+
+export function highlightsUrl(pattern, dateYMD) {
+  const [y, mo, d] = dateYMD.split('-').map(Number);
+  return pattern.replace('{Month}', MONTHS[mo - 1]).replace('{d}', String(d)).replace('{yyyy}', String(y));
+}
+
+export function parseChapelHillHighlights(html, url) {
+  const lines = htmlToLines(html);
+  const start = lines.findIndex((l) => /Town Council met for a [\w\s-]*meeting on/i.test(l));
+  if (start < 0) return null;
+  const intro = lines[start]
+    .replace(/\s*Full agenda.*?\bhere\b\s*\.?/i, '')
+    .replace(/\s*Highlights of (the|last night’s|last night's) meeting include:?/i, '')
+    .trim();
+  const end = lines.findIndex((l, k) => k > start && /^(## )?(Tagged as|Share|Related|Back to top|Contact Us)/i.test(l));
+  const body = lines.slice(start + 1, end > 0 ? end : undefined).filter((l) => !/^(## )?(Highlights of|Published on)/i.test(l));
+  const hasHeadings = body.some(isHeading);
+  const items = [];
+  for (const l of body) {
+    // Prefer the page's own headings; otherwise guess: short line with no end punctuation.
+    const title = hasHeadings ? isHeading(l) : (l.length <= 110 && !/[.:;!?]$/.test(l) && !isBullet(l));
+    if (title) items.push({ title: unheading(l), text: '' });
+    else if (items.length) items[items.length - 1].text = clip(`${items[items.length - 1].text} ${unbullet(l)}`.trim(), 500);
+    else items.push({ title: '', text: clip(unbullet(l), 500) });
+    if (items.length >= 20) break;
+  }
+  return { intro: clip(intro, 400), items: items.filter((x) => x.title || x.text), url };
+}
+
+export { MONTHS };

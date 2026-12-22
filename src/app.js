@@ -12,9 +12,10 @@ import { radio } from './views/radio.js';
 import { podcasts, podcast } from './views/podcasts.js';
 import { events } from './views/events.js';
 import { spots, spot } from './views/spots.js';
+import { townhall } from './views/townhall.js';
 import { saved } from './views/saved.js';
 
-const ROUTES = { '': home, radio, podcasts, podcast, events, spots, spot, saved };
+const ROUTES = { '': home, radio, podcasts, podcast, events, spots, spot, townhall, saved };
 const ALIASES = { listen: 'radio', deals: 'spots' }; // old links keep working
 const TABS = [
   { route: '', icon: 'home', label: 'home' },
@@ -24,7 +25,7 @@ const TABS = [
   { route: 'spots', icon: 'store', label: 'spotsTab', also: ['spot'] },
 ];
 
-const ctx = { loc: getLocation(), filters: { events: 'all', podcasts: 'all', spotsCat: 'all', spotsOn: new Set() }, notice: null, query: new URLSearchParams(), expanded: {} };
+const ctx = { loc: getLocation(), filters: { events: 'all', podcasts: 'all', spotsCat: 'all', spotsOn: new Set(), town: 'carrboro' }, notice: null, query: new URLSearchParams(), expanded: {} };
 const viewEl = document.getElementById('view');
 const tabsEl = document.getElementById('tabs');
 const playerEl = document.getElementById('player');

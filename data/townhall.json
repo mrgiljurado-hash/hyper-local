@@ -1,0 +1,54 @@
+[
+  {
+    "id": "carrboro",
+    "name": "Carrboro",
+    "body": "Town Council",
+    "legistar": "carrboro",
+    "legistarBody": "Town Council",
+    "portal": "https://carrboro.legistar.com/Calendar.aspx",
+    "watch": "https://www.youtube.com/CarrboroNC",
+    "schedule": {
+      "en": "Most Tuesdays at 6 p.m. at Town Hall, 301 W. Main St. Usually no meetings in July, August or over the winter holidays.",
+      "es": "Casi todos los martes a las 6 p.m. en el Ayuntamiento, 301 W. Main St. Normalmente no hay reuniones en julio, agosto ni en las fiestas de invierno."
+    },
+    "comment": {
+      "en": "At most meetings anyone can speak for up to 3 minutes on any topic. You can also email publiccomment@carrboronc.gov.",
+      "es": "En la mayoría de las reuniones cualquier persona puede hablar hasta 3 minutos sobre cualquier tema. También puedes escribir a publiccomment@carrboronc.gov."
+    },
+    "contactEmail": "council@carrboronc.gov",
+    "language": {
+      "en": "The Town offers free translation and interpretation: 919-918-7391 or info@carrboronc.gov.",
+      "es": "El Ayuntamiento ofrece traducción e interpretación gratuitas: 919-918-7391 o info@carrboronc.gov."
+    },
+    "recaps": {
+      "type": "carrboro-newsflash",
+      "feed": "https://www.carrboronc.gov/RSSFeed.aspx?ModID=1&CID=All-newsflash.xml",
+      "titleMatch": "Town Council Update",
+      "newsPage": "https://www.carrboronc.gov/CivicAlerts.aspx"
+    },
+    "sourceLabel": "Town of Carrboro"
+  },
+  {
+    "id": "chapel-hill",
+    "name": "Chapel Hill",
+    "body": "Town Council",
+    "legistar": "chapelhill",
+    "legistarBody": "Town Council",
+    "portal": "https://chapelhill.legistar.com/Calendar.aspx",
+    "watch": "https://townofchapelhill.org/GovTV",
+    "schedule": {
+      "en": "Regular meetings are usually on Wednesdays at 6 p.m. at Town Hall, 405 Martin Luther King Jr. Blvd. Videos are posted the day after.",
+      "es": "Las reuniones regulares suelen ser los miércoles a las 6 p.m. en el Ayuntamiento, 405 Martin Luther King Jr. Blvd. Los videos se publican al día siguiente."
+    },
+    "comment": {
+      "en": "Public comment is welcome at the start of each meeting for items not on the agenda, and during each agenda item when it's discussed.",
+      "es": "Se aceptan comentarios del público al inicio de cada reunión sobre temas fuera de la agenda, y en cada tema de la agenda cuando se discute."
+    },
+    "recaps": {
+      "type": "chapelhill-highlights",
+      "urlPattern": "https://www.chapelhillnc.gov/News/Council-Meeting-Highlights-{Month}-{d}-{yyyy}",
+      "newsPage": "https://www.chapelhillnc.gov/News"
+    },
+    "sourceLabel": "Town of Chapel Hill"
+  }
+]

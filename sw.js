@@ -1,11 +1,11 @@
 // Service worker: makes the app installable and opens instantly on repeat
 // visits. Bump VERSION whenever you change files in the app shell.
-const VERSION = 'hl-v10';
+const VERSION = 'hl-v11';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'src/styles.css', 'src/app.js', 'src/ui.js', 'src/i18n.js', 'src/geo.js', 'src/store.js', 'src/player.js',
   'src/data.js', 'src/components.js', 'src/config.js', 'src/recurrence.js', 'src/hours.js',
-  'src/views/home.js', 'src/views/radio.js', 'src/views/podcasts.js', 'src/views/events.js', 'src/views/spots.js', 'src/views/saved.js',
+  'src/views/home.js', 'src/views/radio.js', 'src/views/podcasts.js', 'src/views/events.js', 'src/views/spots.js', 'src/views/townhall.js', 'src/views/saved.js',
 ];
 
 self.addEventListener('install', (e) => {

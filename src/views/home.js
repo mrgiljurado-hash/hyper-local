@@ -56,6 +56,12 @@ export async function home(ctx) {
       ${upcoming.length ? upcoming.map(eventCard) : html`<p class="empty">${t('noResults')}</p>`}
     </section>
 
+    <a class="card townhall-card" href="#/townhall">
+      <span class="tile th-tile">${icon('landmark', 24)}</span>
+      <span class="grow"><span class="title">${t('thisWeekTownHall')}</span><span class="meta">${t('townHallCardSub')}</span></span>
+      ${icon('back', 18, 'style="transform:rotate(180deg)"')}
+    </a>
+
     ${sponsor ? sponsoredCard(sponsor) : ''}
 
     <section class="section" aria-labelledby="h-spots">

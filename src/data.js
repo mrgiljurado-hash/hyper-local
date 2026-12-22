@@ -132,6 +132,47 @@ export async function podcasts() {
   }
 }
 
+/* ---------- Town Hall ---------- */
+
+const TOWN_LOC = { carrboro: [35.9101, -79.0753], 'chapel-hill': [35.9132, -79.0558] };
+
+// Meetings and official recaps from /api/townhall. If it's unavailable the page
+// still shows each town's schedule, how to comment and links (data/townhall.json).
+export async function townhall() {
+  try {
+    const res = await once('api:townhall', () => fetchJSON('api/townhall', 15000));
+    if (Array.isArray(res.towns) && res.towns.length) return { towns: res.towns, live: true };
+  } catch { /* fall back below */ }
+  const towns = (await local('townhall')).map(({ recaps, legistar, legistarBody, ...t }) => ({ ...t, upcoming: [], past: [], recaps: [] }));
+  return { towns, live: false };
+}
+
+// Upcoming council meetings, shaped like events (tag "Government").
+async function meetingEvents() {
+  try {
+    const { towns, live } = await townhall();
+    if (!live) return [];
+    return towns.flatMap((t) => t.upcoming.filter((m) => !m.cancelled).map((m) => ({
+      id: m.id,
+      title: `${t.name} ${t.body}${m.kind ? ` · ${m.kind.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())}` : ''}`,
+      start: m.start,
+      timeTbd: !m.timeKnown || undefined,
+      venue: m.location || t.name,
+      city: t.name,
+      lat: TOWN_LOC[t.id]?.[0] ?? null,
+      lng: TOWN_LOC[t.id]?.[1] ?? null,
+      free: true,
+      tags: ['Government'],
+      languages: ['en'],
+      url: m.agendaUrl || m.detailUrl,
+      sourceLabel: t.sourceLabel,
+      source: 'townhall',
+    })));
+  } catch {
+    return [];
+  }
+}
+
 /* ---------- Events ---------- */
 
 export const EVENT_HORIZON_DAYS = 30;
@@ -152,6 +193,7 @@ export async function events(loc) {
       fetchJSON(`api/events?lat=${loc.lat}&lng=${loc.lng}&radius=${RADIUS_MI}`, 10000));
     live = res.events || [];
   } catch { /* live events are optional */ }
+  live = [...live, ...(await meetingEvents())];
 
   const now = Date.now();
   const horizon = now + EVENT_HORIZON_DAYS * 864e5;

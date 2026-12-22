@@ -242,3 +242,17 @@ h2 { font-family: var(--display); font-size: 19px; font-weight: 600; margin: 0; 
 .cat-chips .chip-btn, .filter-chips .chip-btn { flex-shrink: 0; white-space: nowrap; }
 .filter-chips { margin-top: 8px; }
 .filter-chips .chip-btn { min-height: 44px; font-size: 14px; }
+
+/* ---------- Town Hall ---------- */
+.h2-plain { font-size: 18px; margin: 4px 0 10px; }
+.townhall-card { text-decoration: none; color: var(--ink); border: 1.5px solid var(--ink); }
+.th-tile { background: var(--ink) !important; color: #fff !important; }
+.card.meeting .kicker { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+.card.meeting.next { border-left: 4px solid var(--ink); }
+.mini-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.mini-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; background: var(--surface); width: fit-content; }
+.official-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--deal-ink); background: var(--deal-tint); padding: 4px 10px; border-radius: 999px; width: fit-content; }
+.recap-intro { margin: 4px 0 0; font-weight: 600; }
+.recap-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; line-height: 1.45; overflow-wrap: anywhere; }
+.more-recaps summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+.card.say { gap: 8px; line-height: 1.45; }
