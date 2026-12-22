@@ -72,7 +72,8 @@ export function decode(s) {
 export function htmlToLines(html) {
   const text = String(html || '')
     .replace(/<(script|style|noscript|svg|nav|header|footer)[\s\S]*?<\/\1>/gi, ' ')
-    .replace(/<p[^>]*>\s*<(strong|b)\b[^>]*>([\s\S]*?)<\/\1>\s*<\/p>/gi, '\n## $2\n') // bold-only paragraph = heading
+    .replace(/<p[^>]*>\s*<(strong|b|em|i)\b[^>]*>([\s\S]*?)<\/\1>\s*<\/p>/gi, '\n## $2\n') // bold/italic-only paragraph = heading
+    .replace(/<p[^>]*>\s*<(strong|b)\b[^>]*>([\s\S]*?)<\/\1>\s*<br\s*\/?>/gi, '\n## $2\n<p>') // bold line, then text
     .replace(/<h[1-6][^>]*>/gi, '\n## ')
     .replace(/<li[^>]*>/gi, '\n• ')
     .replace(/<(br|\/p|\/div|\/h[1-6]|\/li|\/ul|\/ol|\/tr|p|div|h[1-6]|ul|ol|tr)\b[^>]*>/gi, '\n')
@@ -125,20 +126,30 @@ export function postedDate(html) {
 }
 
 // From the full news page, keep only the official recap of the last meeting.
+// Handles both wordings the town has used:
+//   "The Carrboro Town Council met on Tuesday, March 10 and took the following actions:"
+//   "The Council met on Tuesday, Dec. 1, and took the following actions:"
+// and recaps written as bullets, as paragraphs under a heading, or both.
+const MET_RE = /The (?:Carrboro )?(?:Town )?Council met (?:for an? [\w\s-]+? )?on ([A-Z][a-z]+day,? [A-Z][a-z]{2,9}\.? \d{1,2}(?:, \d{4})?)/;
+const RECAP_END = /^(## )?(###|Related News|ABOUT CARRBORO|You can reach|Sign up|Questions\?|Learn more about your Town Council|Meetings are open to the public)/i;
+
 export function parseCarrboroRecap(html, url) {
   const lines = htmlToLines(html);
-  const metRe = /The Carrboro Town Council met (?:for an? [\w\s]+? )?on ([A-Z][a-z]+day,? [A-Z][a-z]{2,9}\.? \d{1,2}(?:, \d{4})?)/;
-  const i = lines.findIndex((l) => metRe.test(l) && !isHeading(l));
+  const i = lines.findIndex((l) => MET_RE.test(l) && !isHeading(l));
   if (i < 0) return null;
   const intro = lines[i];
-  const when = metRe.exec(intro)[1];
+  const when = MET_RE.exec(intro)[1];
   const items = [];
   for (let j = i + 1; j < lines.length && items.length < 20; j += 1) {
     const l = lines[j];
-    if (isBullet(l)) { items.push({ text: clip(unbullet(l), 400) }); continue; }
-    if (isHeading(l) && items.length) break;
-    if (items.length) break; // the list ended
-    if (/^(Watch|ABOUT|Questions|You can reach|Sign up)/i.test(l)) break;
+    if (RECAP_END.test(l)) break;
+    if (/^([•\-–*·]\s*)?Watch (the|this)\b/i.test(l)) continue; // livestream links, not decisions
+    if (isHeading(l)) items.push({ title: clip(unheading(l), 200), text: '' });
+    else if (isBullet(l)) items.push({ title: '', text: clip(unbullet(l), 400) });
+    else if (items.length && items[items.length - 1].title) {
+      const last = items[items.length - 1];
+      last.text = clip(`${last.text} ${l}`.trim(), 700);
+    } else items.push({ title: '', text: clip(l, 400) });
   }
   const nextLine = lines.find((l) => /will meet next/i.test(l));
   const next = nextLine ? /will meet next (?:for [\w\s]+? )?at (.+?\d{4})/i.exec(nextLine)?.[1] || '' : '';
@@ -146,7 +157,7 @@ export function parseCarrboroRecap(html, url) {
     posted: postedDate(html),
     meetingWhen: when,
     intro: clip(intro, 400),
-    items,
+    items: items.filter((x) => x.title || x.text),
     next,
     url,
   };
@@ -154,10 +165,15 @@ export function parseCarrboroRecap(html, url) {
 
 /* ---------- Chapel Hill: "Council Meeting Highlights" pages ---------- */
 
-export function highlightsUrl(pattern, dateYMD) {
+// The town has used both "Council-Meeting-Highlights-April-29-2026" and
+// "Council-Meeting-Highlights-Dec-9-2026", so try each spelling of the month.
+export function highlightsUrls(pattern, dateYMD) {
   const [y, mo, d] = dateYMD.split('-').map(Number);
-  return pattern.replace('{Month}', MONTHS[mo - 1]).replace('{d}', String(d)).replace('{yyyy}', String(y));
+  const full = MONTHS[mo - 1];
+  const months = [...new Set([full, full.slice(0, 3), ...(mo === 9 ? ['Sept'] : [])])];
+  return months.map((m) => pattern.replace('{Month}', m).replace('{d}', String(d)).replace('{yyyy}', String(y)));
 }
+export const highlightsUrl = (pattern, dateYMD) => highlightsUrls(pattern, dateYMD)[0];
 
 export function parseChapelHillHighlights(html, url) {
   const lines = htmlToLines(html);
@@ -165,6 +181,7 @@ export function parseChapelHillHighlights(html, url) {
   if (start < 0) return null;
   const intro = lines[start]
     .replace(/\s*Full agenda.*?\bhere\b\s*\.?/i, '')
+    .replace(/\s*View the full agenda[^.]*\.?/i, '')
     .replace(/\s*Highlights of (the|last night’s|last night's) meeting include:?/i, '')
     .trim();
   const end = lines.findIndex((l, k) => k > start && /^(## )?(Tagged as|Share|Related|Back to top|Contact Us)/i.test(l));

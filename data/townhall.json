@@ -24,7 +24,11 @@
       "type": "carrboro-newsflash",
       "feed": "https://www.carrboronc.gov/RSSFeed.aspx?ModID=1&CID=All-newsflash.xml",
       "titleMatch": "Town Council Update",
-      "newsPage": "https://www.carrboronc.gov/CivicAlerts.aspx"
+      "newsPage": "https://www.carrboronc.gov/CivicAlerts.aspx",
+      "pages": [
+        "https://www.carrboronc.gov/",
+        "https://www.carrboronc.gov/CivicAlerts.aspx"
+      ]
     },
     "sourceLabel": "Town of Carrboro"
   },

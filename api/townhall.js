@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { fetchJSON, fetchText } from './_lib/http.js';
 import { zonedToUtc } from './_lib/ics.js';
 import {
-  legistarUrl, normalizeMeetings, parseRssItems, parseCarrboroRecap, highlightsUrl, parseChapelHillHighlights, newsPageLinks, aidOf,
+  legistarUrl, normalizeMeetings, parseRssItems, parseCarrboroRecap, highlightsUrls, parseChapelHillHighlights, newsPageLinks, aidOf,
 } from './_lib/townhall.js';
 
 const TOWNS = JSON.parse(readFileSync(new URL('../data/townhall.json', import.meta.url), 'utf8'));
@@ -31,11 +31,14 @@ async function carrboroRecaps(town, getText) {
       if (aid) found.set(aid, { aid, link, title: it.title, date: it.date });
     }
   } catch { /* feed is optional */ }
-  try {
-    for (const c of newsPageLinks(await getText(base, { timeout: 8000 }), base, match)) {
-      if (!found.has(c.aid)) found.set(c.aid, c);
-    }
-  } catch { /* news page is optional */ }
+  // The home page lists the newest updates; the news page lists more.
+  for (const page of town.recaps.pages || [base]) {
+    try {
+      for (const c of newsPageLinks(await getText(page, { timeout: 8000 }), base, match)) {
+        if (!found.has(c.aid)) found.set(c.aid, c);
+      }
+    } catch { /* each page is optional */ }
+  }
 
   const newest = [...found.values()].sort((a, b) => b.aid - a.aid).slice(0, 3);
   const out = [];
@@ -58,11 +61,12 @@ async function chapelHillRecaps(town, meetings, now, getText) {
     .slice(0, 3);
   const out = [];
   for (const date of past) {
-    const url = highlightsUrl(town.recaps.urlPattern, date);
-    try {
-      const recap = parseChapelHillHighlights(await getText(url, { timeout: 8000 }), url);
-      if (recap && recap.items.length) out.push({ ...recap, meetingDate: date, posted: recap.posted || date });
-    } catch { /* not posted (yet) */ }
+    for (const url of highlightsUrls(town.recaps.urlPattern, date)) {
+      try {
+        const recap = parseChapelHillHighlights(await getText(url, { timeout: 8000 }), url);
+        if (recap && recap.items.length) { out.push({ ...recap, meetingDate: date, posted: recap.posted || date }); break; }
+      } catch { /* not at this address; try the next spelling */ }
+    }
   }
   return out;
 }

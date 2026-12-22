@@ -67,6 +67,13 @@ export async function townhall(ctx) {
           ${next.location ? html`<span class="meta">${next.location}</span>` : ''}
           ${meetingLinks(next, linkBtn(active.watch, t('watchLive'), 'play'))}
         </div>`
+        : recap?.next ? html`
+        <div class="card col meeting next">
+          <span class="kicker">${active.name} ${active.body}</span>
+          <span class="title" style="font-size:18px">${recap.next}</span>
+          <span class="meta">${t('nextFromUpdate')}</span>
+          <span class="mini-links">${linkBtn(active.watch, t('watchLive'), 'play')}${linkBtn(active.portal, t('allMeetings'), 'calendar')}</span>
+        </div>`
         : html`<div class="card col meeting"><span class="meta">${live && active.meetingsOk !== false ? t('noUpcoming') : t('meetingsOffline')}</span>
             <span class="meta">${pick(active.schedule)}</span>
             ${linkBtn(active.portal, t('allMeetings'), 'calendar')}</div>`}

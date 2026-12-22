@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  normalizeMeetings, parseRssItems, parseCarrboroRecap, parseChapelHillHighlights, highlightsUrl, legistarUrl, htmlToLines,
+  normalizeMeetings, parseRssItems, parseCarrboroRecap, parseChapelHillHighlights, highlightsUrl, highlightsUrls, legistarUrl, htmlToLines, newsPageLinks,
 } from '../api/_lib/townhall.js';
 import { zonedToUtc } from '../api/_lib/ics.js';
 import { loadTownHall } from '../api/townhall.js';
@@ -97,4 +97,35 @@ test('JSON requests ask for JSON (Legistar answers in XML otherwise)', async () 
   globalThis.fetch = async (url, opts) => { seen = opts.headers; return new Response('[1]', { status: 200 }); };
   try { assert.deepEqual(await fetchJSON('https://example.org/x'), [1]); } finally { globalThis.fetch = orig; }
   assert.equal(seen.Accept, 'application/json');
+});
+
+test('Carrboro, new wording ("The Council met…"): headings, paragraphs and bullets', () => {
+  const r = parseCarrboroRecap(fx('carrboro-update-2026-12.html'), 'https://www.carrboronc.gov/CivicAlerts.aspx?AID=3369');
+  assert.equal(r.meetingWhen, 'Tuesday, Dec. 1');
+  assert.equal(r.posted, '2026-12-15');
+  assert.equal(r.next, '6 p.m. Tuesday, Jan. 19, 2027');
+  assert.equal(r.items[0].title, 'Carrboro Town Council Adopts Resolution of Intent to Advance Police Services Merger Discussions');
+  assert.equal(r.items[0].text, 'The Council voted 7-0 to adopt a resolution of intent authorizing the Town Manager to continue discussions with Chapel Hill. The resolution does not approve a merger.');
+  assert.equal(r.items[1].title, 'News Flash Update (Dec. 9, 2026)');
+  const texts = r.items.map((i) => i.text).join(' | ');
+  assert.match(texts, /603 Jones Ferry Road/);
+  assert.match(texts, /Affordable Housing Special Revenue Fund/);
+  assert.ok(!/Watch the Dec/.test(texts), 'livestream links are not decisions');
+  assert.ok(!/Kwanzaa|###/.test(texts), 'stops before Related News');
+});
+
+test('Carrboro home page lists the newest updates', () => {
+  const links = newsPageLinks(fx('carrboro-home.html'), 'https://www.carrboronc.gov/CivicAlerts.aspx', 'Town Council Update');
+  assert.deepEqual(links.map((l) => l.aid), [3369, 3359]);
+  assert.equal(links[0].link, 'https://www.carrboronc.gov/CivicAlerts.aspx?AID=3369');
+});
+
+test('Chapel Hill: both address spellings, bold headings', () => {
+  assert.deepEqual(highlightsUrls('https://x/Council-Meeting-Highlights-{Month}-{d}-{yyyy}', '2026-12-09'),
+    ['https://x/Council-Meeting-Highlights-December-9-2026', 'https://x/Council-Meeting-Highlights-Dec-9-2026']);
+  assert.ok(highlightsUrls('https://x/{Month}-{d}-{yyyy}', '2026-09-02').includes('https://x/Sept-2-2026'));
+  const r = parseChapelHillHighlights(fx('chapelhill-highlights-bold.html'), 'u');
+  assert.deepEqual(r.items.map((i) => i.title), ['Conditional Zoning Modification Application for 742 Gimghoul Rd.', 'FY2026 Excess Fund Balance Approrpriation']);
+  assert.equal(r.items[1].text, 'Council received a presentation from staff about possible uses for the funds.');
+  assert.ok(!/View the full agenda/.test(r.intro));
 });
