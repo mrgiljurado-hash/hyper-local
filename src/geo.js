@@ -1,8 +1,14 @@
-// Location helpers. Default is the center of the Triangle so the app works
-// before (or without) the user sharing their location.
+// Location helpers. The pilot covers Carrboro and Chapel Hill, so the default
+// is between the two downtowns, and the app works before (or without) the
+// user sharing their location.
 
-export const DEFAULT_LOCATION = { lat: 35.8436, lng: -78.7851, label: 'Triangle, NC', precise: false };
-export const RADIUS_MI = 25;
+export const DEFAULT_LOCATION = { lat: 35.9115, lng: -79.0650, label: 'Carrboro & Chapel Hill', precise: false };
+export const RADIUS_MI = 10;
+
+// Places, trails and events outside these towns are kept in the data but not
+// shown until we expand (next: Durham, then Raleigh). Items with no city show.
+export const PILOT_CITIES = ['Carrboro', 'Chapel Hill'];
+export const inPilot = (item) => !item.city || PILOT_CITIES.includes(item.city);
 
 export function milesBetween(a, b) {
   if (!a || !b || a.lat == null || b.lat == null) return null;

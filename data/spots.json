@@ -8,16 +8,16 @@
       "en": "Neighborhood coffee shop",
       "es": "Cafetería de barrio"
     },
-    "address": "Downtown Raleigh",
-    "city": "Raleigh",
-    "lat": 35.7746,
-    "lng": -78.6601,
+    "address": "Downtown Carrboro",
+    "city": "Carrboro",
+    "lat": 35.9104,
+    "lng": -79.0745,
     "hours": {
       "daily": "07:00-19:00"
     },
     "description": {
-      "en": "Small-batch coffee roasted in Raleigh, big tables for studying, and live acoustic sets on Friday nights.",
-      "es": "Café tostado en Raleigh, mesas grandes para estudiar y música acústica en vivo los viernes por la noche."
+      "en": "Small-batch coffee roasted in Carrboro, big tables for studying, and live acoustic sets on Friday nights.",
+      "es": "Café tostado en Carrboro, mesas grandes para estudiar y música acústica en vivo los viernes por la noche."
     },
     "deal": {
       "title": {
@@ -96,16 +96,16 @@
       "en": "Pizza by the slice",
       "es": "Pizza por rebanada"
     },
-    "address": "Near NC State, Raleigh",
-    "city": "Raleigh",
-    "lat": 35.7871,
-    "lng": -78.6705,
+    "address": "Franklin Street, Chapel Hill",
+    "city": "Chapel Hill",
+    "lat": 35.9128,
+    "lng": -79.056,
     "hours": {
       "daily": "11:00-02:00"
     },
     "description": {
-      "en": "New York–style slices until 2 am, five minutes from campus.",
-      "es": "Pizza estilo Nueva York hasta las 2 am, a cinco minutos del campus."
+      "en": "New York–style slices until 2 am, a short walk from UNC.",
+      "es": "Pizza estilo Nueva York hasta las 2 am, a pocos pasos de UNC."
     },
     "deal": {
       "title": {
@@ -132,10 +132,10 @@
       "en": "Mexican bakery",
       "es": "Panadería mexicana"
     },
-    "address": "Garner",
-    "city": "Garner",
-    "lat": 35.7113,
-    "lng": -78.6142,
+    "address": "Jones Ferry Road, Carrboro",
+    "city": "Carrboro",
+    "lat": 35.906,
+    "lng": -79.086,
     "hours": {
       "daily": "06:00-20:00"
     },
@@ -174,10 +174,10 @@
       "en": "Bilingual yoga studio",
       "es": "Estudio de yoga bilingüe"
     },
-    "address": "Durham",
-    "city": "Durham",
-    "lat": 35.994,
-    "lng": -78.8986,
+    "address": "Chapel Hill",
+    "city": "Chapel Hill",
+    "lat": 35.93,
+    "lng": -79.038,
     "hours": {
       "mon": "06:30-20:30",
       "tue": "06:30-20:30",
@@ -221,10 +221,10 @@
       "en": "Barbershop",
       "es": "Barbería"
     },
-    "address": "Downtown Durham",
-    "city": "Durham",
-    "lat": 35.996,
-    "lng": -78.902,
+    "address": "Downtown Carrboro",
+    "city": "Carrboro",
+    "lat": 35.91,
+    "lng": -79.073,
     "hours": {
       "mon": "closed",
       "tue": "10:00-19:00",

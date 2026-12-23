@@ -5,7 +5,7 @@
 //   - /api/events for Ticketmaster events near the user
 // Every live source is optional: if it fails, the app falls back to curated data.
 
-import { milesBetween, RADIUS_MI } from './geo.js';
+import { milesBetween, RADIUS_MI, inPilot } from './geo.js';
 import { occurrences } from './recurrence.js';
 
 // Radio Browser runs several mirror servers; try them in turn so one being
@@ -209,7 +209,7 @@ export async function events(loc) {
   return withMiles(unique, loc)
     .filter((e) => {
       const ts = Date.parse(e.start);
-      return ts >= now - 2 * 3600e3 && ts <= horizon && (e.miles == null || e.miles <= RADIUS_MI + 5);
+      return ts >= now - 2 * 3600e3 && ts <= horizon && inPilot(e) && (e.miles == null || e.miles <= RADIUS_MI + 5);
     })
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
 }
@@ -223,7 +223,7 @@ export const isPaid = (s) => s.level === 'sponsor' || s.level === 'featured';
 export async function spots(loc) {
   const list = await local('spots');
   return withMiles(list, loc)
-    .filter((s) => s.miles == null || s.miles <= RADIUS_MI + 5)
+    .filter((s) => inPilot(s) && (s.miles == null || s.miles <= RADIUS_MI + 5))
     .sort((a, b) => (LEVEL_RANK[a.level] ?? 2) - (LEVEL_RANK[b.level] ?? 2) || (a.miles ?? 99) - (b.miles ?? 99));
 }
 
@@ -251,7 +251,7 @@ export async function news() {
 export const newsFor = (items, ...topics) => items.filter((it) => (it.topics || []).some((x) => topics.includes(x)));
 
 export async function trails(loc) {
-  return withMiles(await local('trails'), loc).sort((a, b) => (a.miles ?? 99) - (b.miles ?? 99));
+  return withMiles((await local('trails')).filter(inPilot), loc).sort((a, b) => (a.miles ?? 99) - (b.miles ?? 99));
 }
 export async function trail(id) {
   return (await local('trails')).find((x) => x.id === id) || null;

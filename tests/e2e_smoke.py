@@ -158,7 +158,7 @@ def main():
             # Explore › Outdoors: trails, closest first, with directions and the official page
             page.locator(".seg a").nth(2).click() if page.locator(".seg a").count() == 3 else page.goto(base + "#/outdoors")
             page.goto(base + "#/outdoors")
-            expect(page.locator(".card.trail")).to_have_count(8)
+            expect(page.locator(".card.trail")).to_have_count(6)  # pilot towns: Carrboro & Chapel Hill
             assert "google.com/maps" in page.locator(".card.trail .mini-link").first.get_attribute("href")
             shot("outdoors")
 
@@ -285,6 +285,7 @@ def main():
         expect(page.locator(".news-list li")).to_contain_text("Southern Branch Library")
         page.goto(base + "#/outdoors")
         expect(page.locator(".trail-alert")).to_have_count(2)  # both Bolin Creek trails mention it
+        expect(page.locator(".locline")).to_contain_text("Carrboro & Chapel Hill")
 
         ctx.close()
 
